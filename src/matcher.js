@@ -17,7 +17,13 @@ const STEM_SYNONYMS = {
   ibadah: ["salat", "shalat", "dzikir", "puasa", "sujud", "syukur"],
   ampunan: ["tobat", "taubat", "maaf", "istighfar", "rahmat"],
   pemimpin: ["amanah", "adil", "tanggung jawab", "jabatan"],
-  kehidupan: ["dunia", "akhirat", "ujian", "syukur"]
+  kehidupan: ["dunia", "akhirat", "ujian", "syukur"],
+  burnout: ["lelah", "kelelahan", "kewalahan", "beban", "sabar", "tenang", "istirahat"],
+  kelelahan: ["burnout", "lelah", "kewalahan", "beban", "sabar"],
+  overthinking: ["gelisah", "cemas", "takut", "tenang", "dzikir"],
+  menyesal: ["taubat", "tobat", "ampunan", "istighfar", "maaf"],
+  suudzon: ["prasangka", "curiga", "ghibah", "gosip"],
+  jalan buntu: ["mentok", "buntu", "solusi", "harapan", "sabar"]
 };
 
 const FALLBACK_TAG_PRIORITY = [
@@ -29,6 +35,15 @@ const FALLBACK_TAG_PRIORITY = [
   "ibadah",
   "rezeki"
 ];
+const hay = normalizeText([
+        entry.id || "",
+        entry.surah || "",
+        entry.judul || "",
+        entry.situasi || "",
+        tags.join(" "),
+        entry.terjemahan || "",
+        entry.note || ""
+      ].join(" "));
 
 function normalizeText(text) {
   return String(text || "")
@@ -50,17 +65,23 @@ function stemIndonesianToken(token) {
   return t.length >= 3 ? t : normalizeText(token);
 }
 
-function expandStemSynonyms(tokens) {
+function expandStemSynonyms(tokens, fullQuery = "") {
   const expanded = new Set(tokens);
+  const normQuery = normalizeText(fullQuery);
+
+  if (normQuery && Array.isArray(STEM_SYNONYMS[normQuery])) {
+    STEM_SYNONYMS[normQuery].forEach((s) => expanded.add(normalizeText(s)));
+  }
+
   for (const tok of tokens) {
     const stemmed = stemIndonesianToken(tok);
-    if (stemmed && stemmed !== tok) {
-      expanded.add(stemmed);
-    }
+    if (stemmed && stemmed !== tok) expanded.add(stemmed);
+
     const direct = STEM_SYNONYMS[tok];
     if (Array.isArray(direct)) {
       direct.forEach((s) => expanded.add(normalizeText(s)));
     }
+
     const stemmedHits = STEM_SYNONYMS[stemmed];
     if (Array.isArray(stemmedHits)) {
       stemmedHits.forEach((s) => expanded.add(normalizeText(s)));

@@ -78,11 +78,14 @@
       "surah": "Ar-Ra'd",
       "ayah": 28,
       "tags": [
+        "cemas",
         "dzikir",
         "gelisah",
-        "tenang",
         "hati",
-        "sabar"
+        "overthinking",
+        "pikiran",
+        "sabar",
+        "tenang"
       ],
       "audio_key": "013028",
       "note": "Hati menjadi tenteram dengan mengingat Allah."
@@ -164,9 +167,13 @@
       "surah": "Ash-Sharh",
       "ayah": 6,
       "tags": [
-        "sabar",
-        "lapang",
+        "buntu",
         "harapan",
+        "jalan buntu",
+        "lapang",
+        "mentok",
+        "sabar",
+        "solusi",
         "tenang",
         "ujian"
       ],
@@ -345,11 +352,14 @@
       "surah": "Az-Zumar",
       "ayah": 53,
       "tags": [
-        "taubat",
         "ampunan",
+        "bersalah",
         "dosa",
+        "kembali",
+        "menyesal",
         "putus asa",
-        "rahmat"
+        "rahmat",
+        "taubat"
       ],
       "audio_key": "039053",
       "note": "Larangan berputus asa dari rahmat Allah dan luasnya ampunan."
@@ -639,11 +649,15 @@
       "surah": "Al-Hujurat",
       "ayah": 12,
       "tags": [
+        "akhlak",
         "buruk sangka",
+        "curiga",
         "ghibah",
-        "tajassus",
+        "gosip",
         "overthinking",
-        "akhlak"
+        "prasangka",
+        "suudzon",
+        "tajassus"
       ],
       "audio_key": "049012",
       "note": "Menjauhi prasangka buruk, mencari kesalahan, dan menggunjing."
@@ -681,10 +695,14 @@
       "surah": "Al-Baqarah",
       "ayah": 286,
       "tags": [
-        "beban",
-        "kemampuan",
-        "doa",
         "ampunan",
+        "beban",
+        "burnout",
+        "doa",
+        "kelelahan",
+        "kemampuan",
+        "kewalahan",
+        "lelah",
         "tawakal"
       ],
       "audio_key": "002286",
