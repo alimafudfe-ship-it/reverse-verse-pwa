@@ -23,7 +23,7 @@ const STEM_SYNONYMS = {
   overthinking: ["gelisah", "cemas", "takut", "tenang", "dzikir"],
   menyesal: ["taubat", "tobat", "ampunan", "istighfar", "maaf"],
   suudzon: ["prasangka", "curiga", "ghibah", "gosip"],
-  jalan buntu: ["mentok", "buntu", "solusi", "harapan", "sabar"]
+  "jalan buntu": ["mentok", "buntu", "solusi", "harapan", "sabar"]
 };
 
 const FALLBACK_TAG_PRIORITY = [
