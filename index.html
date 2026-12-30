@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Reverse Verse - Pencari Ayat dari Situasi</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="data:," />
+    <style>
+      :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--primary:#0f766e;--primary-soft:#ccfbf1;--border:#e2e8f0;--danger:#b91c1c}
+      *{box-sizing:border-box}
+      body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+      .app{max-width:680px;margin:0 auto;padding:16px 16px 40px}
+      header h1{margin:0;font-size:1.35rem} header p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+      .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
+      .search-row{display:flex;gap:8px}
+      input[type="text"]{flex:1;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:.95rem}
+      button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:600;cursor:pointer}
+      button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+      button.chip{padding:6px 10px;font-size:.82rem;font-weight:500;border-radius:999px}
+      button.chip.active{background:var(--primary-soft);border-color:var(--primary);color:#115e59}
+      .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      .status{font-size:.85rem;color:var(--muted);margin:8px 0 0}.status.error{color:var(--danger)}
+      .verse-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:.9rem;color:var(--muted)}
+      .arabic{direction:rtl;text-align:right;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:1.9rem;line-height:2.2;margin:8px 0 14px;color:#020617}
+      .translation{margin:0 0 10px;font-size:.96rem}
+      .note{background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#334155;margin-bottom:12px}
+      .audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+      .audio-controls audio{width:100%;margin-top:6px}
+      .actions-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .disclaimer{font-size:.78rem;color:var(--muted);margin-top:14px}.hidden{display:none}
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header><h1>Reverse Verse</h1><p>Cari ayat dari situasi sehari-hari atau lompat langsung (contoh: <strong>2:200</strong>).</p></header>
+      <section class="panel">
+        <form id="searchForm" class="search-row">
+          <input id="situationInput" type="text" placeholder="Contoh: gelisah rezeki, sabar, atau 2:200" autocomplete="off" />
+          <button type="submit" class="primary">Cari</button>
+        </form>
+        <div class="chips" id="quickChips">
+          <button type="button" class="chip" data-query="rezeki">Gelisah rezeki</button>
+          <button type="button" class="chip" data-query="sabar">Butuh sabar</button>
+          <button type="button" class="chip" data-query="syukur">Syukur</button>
+          <button type="button" class="chip" data-query="keluarga">Keluarga</button>
+          <button type="button" class="chip" data-query="amanah">Amanah</button>
+          <button type="button" class="chip" data-query="dzikir">Dzikir</button>
+        </div>
+        <p id="statusMsg" class="status">Memuat indeks ayat terverifikasi...</p>
+      </section>
+      <section id="resultCard" class="panel hidden" aria-live="polite">
+        <div class="verse-meta"><strong id="verseRef">QS. - : -</strong><span id="resultCounter">1 / 1</span></div>
+        <div id="arabicText" class="arabic" lang="ar" dir="rtl"></div>
+        <p id="translationText" class="translation"></p>
+        <div id="noteText" class="note hidden"></div>
+        <div class="audio-controls">
+          <button type="button" id="playBtn" class="primary">Putar Audio</button>
+          <button type="button" id="loopBtn">Loop: Mati</button>
+          <label style="font-size:.84rem;color:var(--muted)">Kecepatan: <select id="rateSelect"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select></label>
+          <audio id="audioPlayer" preload="none" controls></audio>
+        </div>
+        <div class="actions-row">
+          <button type="button" id="nextCandidateBtn">Sudut pandang lain</button>
+          <button type="button" id="copyBtn">Salin rujukan</button>
+          <button type="button" id="reportBtn">Lapor salah teks/audio</button>
+        </div>
+        <p class="disclaimer">Alat bantu refleksi, bukan fatwa. Silakan verifikasi ke guru/ustaz atau mushaf resmi.</p>
+      </section>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

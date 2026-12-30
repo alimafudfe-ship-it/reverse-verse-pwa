@@ -1,0 +1,1882 @@
+{
+  "poligami": [
+    "sinonim_poligami_keadilan_istri",
+    "sinonim_konflik_poligami_takut_tidak_adil"
+  ],
+  "istri lebih dari satu": [
+    "sinonim_poligami_keadilan_istri"
+  ],
+  "adil terhadap istri": [
+    "sinonim_poligami_keadilan_istri"
+  ],
+  "menikah lagi": [
+    "sinonim_poligami_keadilan_istri"
+  ],
+  "madu": [
+    "sinonim_poligami_keadilan_istri",
+    "sinonim_fenomena_lebah_madu_sains"
+  ],
+  "monogami": [
+    "sinonim_poligami_keadilan_istri"
+  ],
+  "anak angkat": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "adopsi": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "nasab": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "bin": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "binti": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "ayah kandung": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "zaid bin haritsah": [
+    "sinonim_anak_angkat_adopsi"
+  ],
+  "mahram": [
+    "sinonim_mahram_larangan_nikah"
+  ],
+  "muhrim": [
+    "sinonim_mahram_larangan_nikah"
+  ],
+  "perempuan yang haram dinikahi": [
+    "sinonim_mahram_larangan_nikah"
+  ],
+  "incest": [
+    "sinonim_mahram_larangan_nikah"
+  ],
+  "sedarah": [
+    "sinonim_mahram_larangan_nikah"
+  ],
+  "mertua": [
+    "sinonim_mahram_larangan_nikah",
+    "sinonim_konflik_menantu_mertua_keluarga_besar"
+  ],
+  "ipar": [
+    "sinonim_mahram_larangan_nikah",
+    "sinonim_konflik_menantu_mertua_keluarga_besar"
+  ],
+  "saudara tiri": [
+    "sinonim_mahram_larangan_nikah"
+  ],
+  "murtad": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "keluar dari islam": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "pindah agama": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "kufur": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "ingkar": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "ragu terhadap agama": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "memperolok agama": [
+    "sinonim_murtad_kemunafikan_akidah"
+  ],
+  "flexing": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "pamer kekayaan": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "pamer harta": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "bermegah-megahan": [
+    "sinonim_pamer_harta_flexing",
+    "sinonim_larangan_bermegah_megahan_sampai_kubur"
+  ],
+  "hedon": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "hedonisme": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "gaya hidup mewah": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "takatsur": [
+    "sinonim_pamer_harta_flexing"
+  ],
+  "curang timbangan": [
+    "sinonim_kurang_timbangan_curang_dagang",
+    "sinonim_kisah_kaum_madyan_syuaib"
+  ],
+  "mengurangi takaran": [
+    "sinonim_kurang_timbangan_curang_dagang"
+  ],
+  "nipu takaran": [
+    "sinonim_kurang_timbangan_curang_dagang"
+  ],
+  "curang bisnis": [
+    "sinonim_kurang_timbangan_curang_dagang"
+  ],
+  "manipulasi harga": [
+    "sinonim_kurang_timbangan_curang_dagang"
+  ],
+  "celaka orang curang": [
+    "sinonim_kurang_timbangan_curang_dagang"
+  ],
+  "menyakiti hati": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "menyinggung": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "perkataan menyakitkan": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "body shaming": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "julid": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "nyinyir": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "mempermalukan": [
+    "sinonim_menyakiti_perasaan_orang"
+  ],
+  "bertanya kepada ahli": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "ulama": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "ustaz": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "ustadz": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "fatwa": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "tidak tahu": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "belajar agama": [
+    "sinonim_kepatuhan_hukum_ulama_ahli"
+  ],
+  "tabayyun": [
+    "sinonim_kepatuhan_hukum_ulama_ahli",
+    "sinonim_sikap_menghadapi_fitnah_berita"
+  ],
+  "klarifikasi": [
+    "sinonim_kepatuhan_hukum_ulama_ahli",
+    "sinonim_sikap_menghadapi_fitnah_berita",
+    "sinonim_783_konflik_dengan_rekan_kerja_atau_tetangga_karena_salah_paham"
+  ],
+  "insomnia": [
+    "sinonim_masalah_tidur_insomnia"
+  ],
+  "susah tidur": [
+    "sinonim_masalah_tidur_insomnia"
+  ],
+  "begadang": [
+    "sinonim_masalah_tidur_insomnia"
+  ],
+  "istirahat malam": [
+    "sinonim_masalah_tidur_insomnia"
+  ],
+  "ketenangan malam": [
+    "sinonim_masalah_tidur_insomnia"
+  ],
+  "kantuk": [
+    "sinonim_masalah_tidur_insomnia"
+  ],
+  "lupa": [
+    "sinonim_lupa_daya_ingat"
+  ],
+  "pelupa": [
+    "sinonim_lupa_daya_ingat"
+  ],
+  "pikun": [
+    "sinonim_lupa_daya_ingat"
+  ],
+  "susah menghafal": [
+    "sinonim_lupa_daya_ingat"
+  ],
+  "daya ingat": [
+    "sinonim_lupa_daya_ingat"
+  ],
+  "hilang ingatan": [
+    "sinonim_lupa_daya_ingat"
+  ],
+  "lalai": [
+    "sinonim_lupa_daya_ingat",
+    "sinonim_perumpamaan_orang_kafir_seperti_binatang_ternak"
+  ],
+  "ujian harta": [
+    "sinonim_fitnah_harta_dan_anak"
+  ],
+  "ujian anak": [
+    "sinonim_fitnah_harta_dan_anak"
+  ],
+  "anak menjadi musuh": [
+    "sinonim_fitnah_harta_dan_anak"
+  ],
+  "keluarga melalaikan": [
+    "sinonim_fitnah_harta_dan_anak"
+  ],
+  "terlalu cinta harta": [
+    "sinonim_fitnah_harta_dan_anak"
+  ],
+  "cinta keluarga": [
+    "sinonim_fitnah_harta_dan_anak"
+  ],
+  "gugup": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "demam panggung": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "public speaking": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "susah bicara": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "gagap": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "presentasi": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "ujian sekolah": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "skripsi": [
+    "sinonim_kesulitan_belajar_berbicara"
+  ],
+  "doa nabi musa": [
+    "sinonim_kesulitan_belajar_berbicara",
+    "sinonim_doa_nabi_musa_kebaikan_rezeki",
+    "sinonim_doa_memohon_kemudahan_urusan_dan_kelapangan",
+    "sinonim_629_doa_memohon_kebaikan_dan_petunjuk_sebelum_bertindak",
+    "sinonim_630_doa_memohon_perlindungan_dari_sifat_zalim_dan_sesat",
+    "sinonim_659_doa_memohon_ampunan_saat_terjerumus_kesalahan",
+    "sinonim_751_doa_nabi_musa_memohon_ampunan_dan_rahmat_saat_kaumnya_tersesat",
+    "sinonim_832_doa_memohon_kebaikan_dan_keselamatan_saat_menghadapi_ujian",
+    "sinonim_933_doa_memohon_perlindungan_dari_keburukan_kaum_yang_zalim_al_qashash"
+  ],
+  "darurat": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "terpaksa makan haram": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "kelaparan ekstrem": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "babi": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "bangkai": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "darah": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "sembelihan tanpa bismillah": [
+    "sinonim_makanan_haram_darurat",
+    "sinonim_852_fikih_hukum_makanan_yang_disembelih_tanpa_menyebut_nama_allah"
+  ],
+  "keringanan": [
+    "sinonim_makanan_haram_darurat"
+  ],
+  "rezeki seret": [
+    "sinonim_syukur_nikmat_bertambah"
+  ],
+  "kurang bersyukur": [
+    "sinonim_syukur_nikmat_bertambah",
+    "sinonim_491_merasa_tidak_cukup_selalu_kurang"
+  ],
+  "mengeluh": [
+    "sinonim_syukur_nikmat_bertambah"
+  ],
+  "tidak pernah puas": [
+    "sinonim_syukur_nikmat_bertambah",
+    "sinonim_491_merasa_tidak_cukup_selalu_kurang"
+  ],
+  "qanaah": [
+    "sinonim_syukur_nikmat_bertambah"
+  ],
+  "merasa cukup": [
+    "sinonim_syukur_nikmat_bertambah"
+  ],
+  "nikmat ditambah": [
+    "sinonim_syukur_nikmat_bertambah"
+  ],
+  "menyembunyikan kesaksian": [
+    "sinonim_kejujuran_saksi_hukum"
+  ],
+  "saksi berat sebelah": [
+    "sinonim_kejujuran_saksi_hukum"
+  ],
+  "membela keluarga yang salah": [
+    "sinonim_kejujuran_saksi_hukum"
+  ],
+  "nepotisme": [
+    "sinonim_kejujuran_saksi_hukum"
+  ],
+  "kolusi": [
+    "sinonim_kejujuran_saksi_hukum"
+  ],
+  "keadilan sosial": [
+    "sinonim_kejujuran_saksi_hukum",
+    "sinonim_hukum_bergaul_dengan_ahli_kitab_dan_non_muslim"
+  ],
+  "dosa terlalu banyak": [
+    "sinonim_merasa_berdosa_besar"
+  ],
+  "merasa tidak diampuni": [
+    "sinonim_merasa_berdosa_besar"
+  ],
+  "dosa besar": [
+    "sinonim_merasa_berdosa_besar",
+    "sinonim_759_merasa_tidak_punya_harapan_karena_dosa_masa_lalu"
+  ],
+  "masa lalu kelam": [
+    "sinonim_merasa_berdosa_besar",
+    "sinonim_trauma_masa_lalu_penyesalan"
+  ],
+  "pendosa": [
+    "sinonim_merasa_berdosa_besar"
+  ],
+  "putus asa dari ampunan": [
+    "sinonim_merasa_berdosa_besar"
+  ],
+  "kuliah": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "sekolah": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "menuntut ilmu": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "motivasi belajar": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "derajat orang berilmu": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "peneliti": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "cendekiawan": [
+    "sinonim_keutamaan_ilmu_derajat"
+  ],
+  "pinjol": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "pinjaman online": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "galbay": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "gagal bayar": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "bunga cicilan": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "kpr": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "leasing": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "perang dari allah": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "harta tidak berkah": [
+    "sinonim_bahaya_riba_ekonomi"
+  ],
+  "pacaran": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "khalwat": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "ikhtilat": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "berdua-duaan": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "mendekati zina": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "menjaga mata": [
+    "sinonim_menjaga_pandangan_pergaulan",
+    "sinonim_keutamaan_menahan_pandangan_hati_bersih"
+  ],
+  "tundukkan pandangan": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "pelecehan": [
+    "sinonim_menjaga_pandangan_pergaulan"
+  ],
+  "hak wanita": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "perempuan": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "kesetaraan": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "memuliakan wanita": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "kekerasan terhadap perempuan": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "warisan wanita": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "mahar wanita": [
+    "sinonim_perlakuan_terhadap_wanita"
+  ],
+  "tetangga": [
+    "sinonim_masalah_tetangga_sosial"
+  ],
+  "konflik tetangga": [
+    "sinonim_masalah_tetangga_sosial"
+  ],
+  "bertetangga": [
+    "sinonim_masalah_tetangga_sosial"
+  ],
+  "hak tetangga": [
+    "sinonim_masalah_tetangga_sosial"
+  ],
+  "rumah sebelah": [
+    "sinonim_masalah_tetangga_sosial"
+  ],
+  "sosial kemasyarakatan": [
+    "sinonim_masalah_tetangga_sosial"
+  ],
+  "terancam": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "intimidasi": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "teror": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "takut musuh": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "dzikir perlindungan": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "hasbunallah": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "cukuplah allah": [
+    "sinonim_mengatasi_ketakutan_ancaman"
+  ],
+  "mati mendadak": [
+    "sinonim_kematian_mendadak_kesiapan"
+  ],
+  "ajal tidak bisa ditunda": [
+    "sinonim_kematian_mendadak_kesiapan"
+  ],
+  "persiapan mati": [
+    "sinonim_kematian_mendadak_kesiapan"
+  ],
+  "bekal akhirat": [
+    "sinonim_kematian_mendadak_kesiapan"
+  ],
+  "umur habis": [
+    "sinonim_kematian_mendadak_kesiapan"
+  ],
+  "penyesalan saat mati": [
+    "sinonim_kematian_mendadak_kesiapan"
+  ],
+  "syafaat": [
+    "sinonim_syafaat_pertolongan_akhirat"
+  ],
+  "pertolongan nabi": [
+    "sinonim_syafaat_pertolongan_akhirat"
+  ],
+  "penolong di akhirat": [
+    "sinonim_syafaat_pertolongan_akhirat"
+  ],
+  "siapa yang bisa memberi syafaat": [
+    "sinonim_syafaat_pertolongan_akhirat"
+  ],
+  "izin allah": [
+    "sinonim_syafaat_pertolongan_akhirat"
+  ],
+  "mukjizat": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "karamah": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "keajaiban": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "bukti kenabian": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "bulan terbelah": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "isra miraj": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "isra' mi'raj": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "tongkat jadi ular": [
+    "sinonim_kejadian_luar_biasa_mukjizat"
+  ],
+  "asal usul jin": [
+    "sinonim_penciptaan_jin_iblis_sombong"
+  ],
+  "iblis dari api": [
+    "sinonim_penciptaan_jin_iblis_sombong"
+  ],
+  "kenapa iblis dilaknat": [
+    "sinonim_penciptaan_jin_iblis_sombong"
+  ],
+  "iblis menolak sujud": [
+    "sinonim_penciptaan_jin_iblis_sombong"
+  ],
+  "godaan iblis": [
+    "sinonim_penciptaan_jin_iblis_sombong"
+  ],
+  "quran sebagai obat": [
+    "sinonim_keutamaan_alquran_obat_hati"
+  ],
+  "syifa": [
+    "sinonim_keutamaan_alquran_obat_hati"
+  ],
+  "terapi alquran": [
+    "sinonim_keutamaan_alquran_obat_hati"
+  ],
+  "penenang jiwa": [
+    "sinonim_keutamaan_alquran_obat_hati"
+  ],
+  "baca quran dapat pahala": [
+    "sinonim_keutamaan_alquran_obat_hati"
+  ],
+  "mendengarkan quran": [
+    "sinonim_keutamaan_alquran_obat_hati"
+  ],
+  "ekstrem": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "radikal": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "fanatik": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "berlebihan dalam agama": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "ghuluw": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "wasathiyah": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "moderasi beragama": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "umat pertengahan": [
+    "sinonim_larangan_berlebih_lebihan_agama"
+  ],
+  "jabatan": [
+    "sinonim_menjaga_amanah_jabatan"
+  ],
+  "amanah jabatan": [
+    "sinonim_menjaga_amanah_jabatan",
+    "sinonim_795_kisah_nabi_yusuf_dan_kesetiaan_kepada_amanah_raja"
+  ],
+  "pejabat": [
+    "sinonim_menjaga_amanah_jabatan"
+  ],
+  "korupsi jabatan": [
+    "sinonim_menjaga_amanah_jabatan"
+  ],
+  "menyalahgunakan wewenang": [
+    "sinonim_menjaga_amanah_jabatan"
+  ],
+  "tanggung jawab pemimpin": [
+    "sinonim_menjaga_amanah_jabatan",
+    "sinonim_788_fikih_kewajiban_menunaikan_amanah_dan_keadilan_pemimpin"
+  ],
+  "doa sapu jagat": [
+    "sinonim_doa_sapu_jagat_kebaikan"
+  ],
+  "kebaikan dunia akhirat": [
+    "sinonim_doa_sapu_jagat_kebaikan"
+  ],
+  "selamat dari neraka": [
+    "sinonim_doa_sapu_jagat_kebaikan"
+  ],
+  "doa sehari-hari": [
+    "sinonim_doa_sapu_jagat_kebaikan"
+  ],
+  "doa pendek": [
+    "sinonim_doa_sapu_jagat_kebaikan"
+  ],
+  "doa mustajab": [
+    "sinonim_doa_sapu_jagat_kebaikan"
+  ],
+  "kasih sayang allah": [
+    "sinonim_asma_ar_rahman_rahim"
+  ],
+  "maha pengasih": [
+    "sinonim_asma_ar_rahman_rahim"
+  ],
+  "maha penyayang": [
+    "sinonim_asma_ar_rahman_rahim",
+    "sinonim_doa_memohon_ampunan_dan_rahmat_sebaik_baik_penyayang"
+  ],
+  "rahman": [
+    "sinonim_asma_ar_rahman_rahim"
+  ],
+  "rahim": [
+    "sinonim_asma_ar_rahman_rahim"
+  ],
+  "rahmat allah": [
+    "sinonim_asma_ar_rahman_rahim"
+  ],
+  "cinta allah": [
+    "sinonim_asma_ar_rahman_rahim"
+  ],
+  "maha pengampun": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "maha penerima tobat": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "maha pemaaf": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "ghaffar": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "ghafur": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "tawwab": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "afuww": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "ampunan luas": [
+    "sinonim_asma_al_ghaffar_tawwab"
+  ],
+  "maha pemberi rezeki": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "razzaq": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "maha kaya": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "ghani": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "maha mencukupi": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "kafi": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "pemilik kekayaan": [
+    "sinonim_asma_ar_razzaq_ghani"
+  ],
+  "maha mengetahui": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "alim": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "maha teliti": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "khabir": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "maha melihat": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "basir": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "maha mendengar": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "sami": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "allah tahu segalanya": [
+    "sinonim_asma_al_alim_khabir"
+  ],
+  "maha perkasa": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "aziz": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "maha kuasa": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "qadir": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "qawiy": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "maha kuat": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "maha agung": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "azim": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "kekuasaan allah": [
+    "sinonim_asma_al_aziz_jabbar_qadir"
+  ],
+  "maha pelindung": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "wali": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "maha pemelihara": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "wakil": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "hafiz": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "maha penolong": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "nasir": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "penjaga": [
+    "sinonim_asma_al_wakil_wali_hasib"
+  ],
+  "maha bijaksana": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "hakim": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "maha adil": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "hikmah allah": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "rencana allah": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "skenario allah": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "ketetapan bijak": [
+    "sinonim_asma_al_hakim_adl"
+  ],
+  "perumpamaan laba-laba": [
+    "sinonim_perumpamaan_laba_laba_lalat"
+  ],
+  "sarang laba-laba": [
+    "sinonim_perumpamaan_laba_laba_lalat"
+  ],
+  "rumah paling rapuh": [
+    "sinonim_perumpamaan_laba_laba_lalat"
+  ],
+  "perumpamaan lalat": [
+    "sinonim_perumpamaan_laba_laba_lalat"
+  ],
+  "kelemahan berhala": [
+    "sinonim_perumpamaan_laba_laba_lalat"
+  ],
+  "perumpamaan pohon": [
+    "sinonim_perumpamaan_kalimat_baik_buruk"
+  ],
+  "kalimat thayyibah": [
+    "sinonim_perumpamaan_kalimat_baik_buruk",
+    "sinonim_646_perumpamaan_amal_baik_seperti_pohon_berakar_teguh"
+  ],
+  "kalimat baik": [
+    "sinonim_perumpamaan_kalimat_baik_buruk"
+  ],
+  "kalimat buruk": [
+    "sinonim_perumpamaan_kalimat_baik_buruk"
+  ],
+  "akar menghujam": [
+    "sinonim_perumpamaan_kalimat_baik_buruk"
+  ],
+  "cabang ke langit": [
+    "sinonim_perumpamaan_kalimat_baik_buruk"
+  ],
+  "perumpamaan sedekah": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "sebutir benih": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "tujuh tangkai": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "seratus biji": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "lipat ganda pahala": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "batu licin": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "debu": [
+    "sinonim_perumpamaan_infak_benih"
+  ],
+  "perumpamaan fatamorgana": [
+    "sinonim_perumpamaan_air_buih_fatamorgana"
+  ],
+  "buih di lautan": [
+    "sinonim_perumpamaan_air_buih_fatamorgana"
+  ],
+  "kebenaran dan kebatilan": [
+    "sinonim_perumpamaan_air_buih_fatamorgana"
+  ],
+  "amal sia-sia": [
+    "sinonim_perumpamaan_air_buih_fatamorgana"
+  ],
+  "debu beterbangan": [
+    "sinonim_perumpamaan_air_buih_fatamorgana"
+  ],
+  "ayat cahaya": [
+    "sinonim_perumpamaan_cahaya_allah_misykat"
+  ],
+  "an-nur": [
+    "sinonim_perumpamaan_cahaya_allah_misykat"
+  ],
+  "misykat": [
+    "sinonim_perumpamaan_cahaya_allah_misykat"
+  ],
+  "pelita dalam kaca": [
+    "sinonim_perumpamaan_cahaya_allah_misykat"
+  ],
+  "minyak zaitun": [
+    "sinonim_perumpamaan_cahaya_allah_misykat"
+  ],
+  "cahaya di atas cahaya": [
+    "sinonim_perumpamaan_cahaya_allah_misykat",
+    "sinonim_969_perumpamaan_amal_baik_dan_buruk_seperti_cahaya_pelita"
+  ],
+  "kegelapan berlapis": [
+    "sinonim_perumpamaan_cahaya_allah_misykat",
+    "sinonim_620_perumpamaan_kegelapan_di_atas_kegelapan"
+  ],
+  "ibadurrahman": [
+    "sinonim_ciri_ibadurrahman"
+  ],
+  "hamba tuhan yang maha pengasih": [
+    "sinonim_ciri_ibadurrahman"
+  ],
+  "ciri orang baik": [
+    "sinonim_ciri_ibadurrahman"
+  ],
+  "rendah hati": [
+    "sinonim_ciri_ibadurrahman",
+    "sinonim_fenomena_penciptaan_manusia_dari_setetes_mani"
+  ],
+  "salam keselamatan": [
+    "sinonim_ciri_ibadurrahman"
+  ],
+  "tidak boros dan tidak kikir": [
+    "sinonim_ciri_ibadurrahman"
+  ],
+  "orang beruntung": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "mukmin sejati": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "al-mu'minun": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "khusyuk dalam salat": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "menjauhi sia-sia": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "menjaga amanah": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "firdaus": [
+    "sinonim_ciri_orang_beriman_sukses"
+  ],
+  "ulul albab": [
+    "sinonim_ciri_ulul_albab"
+  ],
+  "orang berakal": [
+    "sinonim_ciri_ulul_albab"
+  ],
+  "pemikir": [
+    "sinonim_ciri_ulul_albab"
+  ],
+  "cendekiawan muslim": [
+    "sinonim_ciri_ulul_albab"
+  ],
+  "zikir dan pikir": [
+    "sinonim_ciri_ulul_albab"
+  ],
+  "merenungi ciptaan": [
+    "sinonim_ciri_ulul_albab"
+  ],
+  "penyakit hati": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "hati sakit": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "hati mati": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "hati terkunci": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "tertutup hatinya": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "keras hati": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "buta hati": [
+    "sinonim_penyakit_hati_syahwat_syubhat"
+  ],
+  "nasihat luqman": [
+    "sinonim_wasiat_luqman_hakim"
+  ],
+  "wasiat luqman": [
+    "sinonim_wasiat_luqman_hakim"
+  ],
+  "jangan syirik": [
+    "sinonim_wasiat_luqman_hakim"
+  ],
+  "berbakti kepada orang tua": [
+    "sinonim_wasiat_luqman_hakim"
+  ],
+  "balasan sekecil biji sawi": [
+    "sinonim_wasiat_luqman_hakim"
+  ],
+  "dirikan salat": [
+    "sinonim_wasiat_luqman_hakim",
+    "sinonim_644_kisah_luqman_dan_kewajiban_mendirikan_salat_sabar"
+  ],
+  "jangan sombong": [
+    "sinonim_wasiat_luqman_hakim"
+  ],
+  "ayat kursi": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "al-fatihah": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "ummul quran": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "tujuh ayat berulang": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "al-ikhlas": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "al-falaq": [
+    "sinonim_keutamaan_surah_alfatihah_kursi",
+    "sinonim_keutamaan_malam_dan_waktu_subuh"
+  ],
+  "an-nas": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "muawwidzatain": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "perlindungan": [
+    "sinonim_keutamaan_surah_alfatihah_kursi"
+  ],
+  "hukum pidana": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "qisas": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "nyawa dibalas nyawa": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "potong tangan": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "pencuri": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "perampok": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "hirabah": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "dera": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "cambuk": [
+    "sinonim_hukum_kisas_hukuman_pidana"
+  ],
+  "amal kekal": [
+    "sinonim_sedekah_jariyah_amal_kekal"
+  ],
+  "amal saleh abadi": [
+    "sinonim_sedekah_jariyah_amal_kekal"
+  ],
+  "baqiyatus shalihat": [
+    "sinonim_sedekah_jariyah_amal_kekal"
+  ],
+  "investasi akhirat": [
+    "sinonim_sedekah_jariyah_amal_kekal"
+  ],
+  "bekal mati": [
+    "sinonim_sedekah_jariyah_amal_kekal"
+  ],
+  "keuntungan tidak merugi": [
+    "sinonim_sedekah_jariyah_amal_kekal"
+  ],
+  "menghina agama lain": [
+    "sinonim_larangan_menghina_sesembahan"
+  ],
+  "mencaci tuhan lain": [
+    "sinonim_larangan_menghina_sesembahan"
+  ],
+  "toleransi beragama": [
+    "sinonim_larangan_menghina_sesembahan"
+  ],
+  "menjaga kerukunan": [
+    "sinonim_larangan_menghina_sesembahan",
+    "sinonim_922_larangan_menghina_dan_berbuat_zalim_dalam_kehidupan_sosial"
+  ],
+  "provokasi agama": [
+    "sinonim_larangan_menghina_sesembahan"
+  ],
+  "lebah": [
+    "sinonim_fenomena_lebah_madu_sains"
+  ],
+  "obat dari lebah": [
+    "sinonim_fenomena_lebah_madu_sains"
+  ],
+  "wahyu kepada lebah": [
+    "sinonim_fenomena_lebah_madu_sains"
+  ],
+  "sarang lebah": [
+    "sinonim_fenomena_lebah_madu_sains"
+  ],
+  "minuman beraneka warna": [
+    "sinonim_fenomena_lebah_madu_sains"
+  ],
+  "susu": [
+    "sinonim_fenomena_susu_hewan_ternak"
+  ],
+  "susu murni": [
+    "sinonim_fenomena_susu_hewan_ternak"
+  ],
+  "hewan ternak": [
+    "sinonim_fenomena_susu_hewan_ternak",
+    "sinonim_tanda_kebesaran_allah_alam"
+  ],
+  "proses susu": [
+    "sinonim_fenomena_susu_hewan_ternak"
+  ],
+  "kotoran dan darah": [
+    "sinonim_fenomena_susu_hewan_ternak"
+  ],
+  "nikmat makanan": [
+    "sinonim_fenomena_susu_hewan_ternak"
+  ],
+  "besi diturunkan": [
+    "sinonim_fenomena_besi_manfaat"
+  ],
+  "al-hadid": [
+    "sinonim_fenomena_besi_manfaat"
+  ],
+  "kekuatan hebat": [
+    "sinonim_fenomena_besi_manfaat"
+  ],
+  "manfaat besi": [
+    "sinonim_fenomena_besi_manfaat"
+  ],
+  "teknologi logam": [
+    "sinonim_fenomena_besi_manfaat"
+  ],
+  "baju besi": [
+    "sinonim_fenomena_besi_manfaat",
+    "sinonim_kisah_thalut_jalut_daud"
+  ],
+  "lailatul qadar": [
+    "sinonim_keutamaan_lailatul_qadar"
+  ],
+  "malam kemuliaan": [
+    "sinonim_keutamaan_lailatul_qadar"
+  ],
+  "lebih baik dari seribu bulan": [
+    "sinonim_keutamaan_lailatul_qadar"
+  ],
+  "malam diturunkan quran": [
+    "sinonim_keutamaan_lailatul_qadar"
+  ],
+  "malaikat turun": [
+    "sinonim_keutamaan_lailatul_qadar"
+  ],
+  "malam penuh berkah": [
+    "sinonim_keutamaan_lailatul_qadar"
+  ],
+  "hari jumat": [
+    "sinonim_keutamaan_hari_jumat"
+  ],
+  "salat jumat": [
+    "sinonim_keutamaan_hari_jumat"
+  ],
+  "azan jumat": [
+    "sinonim_keutamaan_hari_jumat"
+  ],
+  "tinggalkan jual beli": [
+    "sinonim_keutamaan_hari_jumat"
+  ],
+  "khutbah": [
+    "sinonim_keutamaan_hari_jumat"
+  ],
+  "berzikir hari jumat": [
+    "sinonim_keutamaan_hari_jumat"
+  ],
+  "pengemis": [
+    "sinonim_larangan_menghardik_peminta"
+  ],
+  "peminta-minta": [
+    "sinonim_larangan_menghardik_peminta"
+  ],
+  "menghardik": [
+    "sinonim_larangan_menghardik_peminta"
+  ],
+  "membentak orang susah": [
+    "sinonim_larangan_menghardik_peminta"
+  ],
+  "menolak dengan halus": [
+    "sinonim_larangan_menghardik_peminta"
+  ],
+  "ad-dhuha": [
+    "sinonim_larangan_menghardik_peminta"
+  ],
+  "cek fakta": [
+    "sinonim_sikap_menghadapi_fitnah_berita"
+  ],
+  "saring sebelum sharing": [
+    "sinonim_sikap_menghadapi_fitnah_berita"
+  ],
+  "berita palsu": [
+    "sinonim_sikap_menghadapi_fitnah_berita"
+  ],
+  "orang fasik membawa berita": [
+    "sinonim_sikap_menghadapi_fitnah_berita"
+  ],
+  "penyesalan salah informasi": [
+    "sinonim_sikap_menghadapi_fitnah_berita"
+  ],
+  "kapan pertolongan allah": [
+    "sinonim_pertolongan_allah_dekat"
+  ],
+  "pertolongan allah dekat": [
+    "sinonim_pertolongan_allah_dekat"
+  ],
+  "menolong agama allah": [
+    "sinonim_pertolongan_allah_dekat"
+  ],
+  "janji kemenangan": [
+    "sinonim_pertolongan_allah_dekat",
+    "sinonim_565_keutamaan_menolong_agama_allah_dan_sesama"
+  ],
+  "sabar menanti pertolongan": [
+    "sinonim_pertolongan_allah_dekat"
+  ],
+  "dua ayat terakhir al-baqarah": [
+    "sinonim_penutup_surah_albaqarah_doa"
+  ],
+  "amanarrasul": [
+    "sinonim_penutup_surah_albaqarah_doa"
+  ],
+  "tidak membebani di luar batas": [
+    "sinonim_penutup_surah_albaqarah_doa"
+  ],
+  "doa ampunan kesalahan": [
+    "sinonim_penutup_surah_albaqarah_doa"
+  ],
+  "beban berat": [
+    "sinonim_penutup_surah_albaqarah_doa"
+  ],
+  "rahmat dan pertolongan": [
+    "sinonim_penutup_surah_albaqarah_doa"
+  ],
+  "kerja sama bisnis": [
+    "sinonim_501_fikih_pembagian_harta_bersama_syirkah"
+  ],
+  "syirkah": [
+    "sinonim_501_fikih_pembagian_harta_bersama_syirkah"
+  ],
+  "kongsi dagang": [
+    "sinonim_501_fikih_pembagian_harta_bersama_syirkah"
+  ],
+  "partner bisnis curang": [
+    "sinonim_501_fikih_pembagian_harta_bersama_syirkah"
+  ],
+  "mengkhianati mitra": [
+    "sinonim_501_fikih_pembagian_harta_bersama_syirkah"
+  ],
+  "kisah dua pemilik domba nabi daud": [
+    "sinonim_501_fikih_pembagian_harta_bersama_syirkah"
+  ],
+  "mengelola harta yatim": [
+    "sinonim_502_fikih_larangan_memakan_harta_anak_yatim_secara_halus"
+  ],
+  "menukar harta bagus dengan jelek": [
+    "sinonim_502_fikih_larangan_memakan_harta_anak_yatim_secara_halus"
+  ],
+  "mencampur harta yatim": [
+    "sinonim_502_fikih_larangan_memakan_harta_anak_yatim_secara_halus"
+  ],
+  "mengurus yatim dengan jujur": [
+    "sinonim_502_fikih_larangan_memakan_harta_anak_yatim_secara_halus"
+  ],
+  "allah tahu niat pengelola": [
+    "sinonim_502_fikih_larangan_memakan_harta_anak_yatim_secara_halus"
+  ],
+  "perjanjian damai": [
+    "sinonim_503_fikih_kewajiban_menjaga_janji_damai_perjanjian",
+    "sinonim_697_fikih_hukum_kafarat_pembunuhan_orang_kafir_yang_berdamai"
+  ],
+  "gencatan senjata": [
+    "sinonim_503_fikih_kewajiban_menjaga_janji_damai_perjanjian"
+  ],
+  "tidak boleh berkhianat": [
+    "sinonim_503_fikih_kewajiban_menjaga_janji_damai_perjanjian"
+  ],
+  "menghormati kesepakatan": [
+    "sinonim_503_fikih_kewajiban_menjaga_janji_damai_perjanjian"
+  ],
+  "diplomasi islam": [
+    "sinonim_503_fikih_kewajiban_menjaga_janji_damai_perjanjian"
+  ],
+  "jangan bertanya hal menyusahkan": [
+    "sinonim_504_fikih_adab_bertanya_kepada_nabi_dan_guru"
+  ],
+  "bertanya hal tidak penting": [
+    "sinonim_504_fikih_adab_bertanya_kepada_nabi_dan_guru"
+  ],
+  "adab bertanya pada guru": [
+    "sinonim_504_fikih_adab_bertanya_kepada_nabi_dan_guru"
+  ],
+  "fokus pada ilmu bermanfaat": [
+    "sinonim_504_fikih_adab_bertanya_kepada_nabi_dan_guru"
+  ],
+  "menunggu penjelasan": [
+    "sinonim_504_fikih_adab_bertanya_kepada_nabi_dan_guru"
+  ],
+  "tahapan haramnya khamr": [
+    "sinonim_505_fikih_hukum_khamr_bertahap_dalam_quran"
+  ],
+  "dosa lebih besar dari manfaat": [
+    "sinonim_505_fikih_hukum_khamr_bertahap_dalam_quran"
+  ],
+  "jangan salat saat mabuk": [
+    "sinonim_505_fikih_hukum_khamr_bertahap_dalam_quran"
+  ],
+  "haram mutlak minuman keras": [
+    "sinonim_505_fikih_hukum_khamr_bertahap_dalam_quran"
+  ],
+  "jauhi agar beruntung": [
+    "sinonim_505_fikih_hukum_khamr_bertahap_dalam_quran"
+  ],
+  "berhala dihancurkan": [
+    "sinonim_506_kisah_nabi_ibrahim_menghancurkan_berhala"
+  ],
+  "berhala paling besar": [
+    "sinonim_506_kisah_nabi_ibrahim_menghancurkan_berhala"
+  ],
+  "tanyakan pada patung besar": [
+    "sinonim_506_kisah_nabi_ibrahim_menghancurkan_berhala"
+  ],
+  "berpikir logis tentang berhala": [
+    "sinonim_506_kisah_nabi_ibrahim_menghancurkan_berhala"
+  ],
+  "patung tidak bisa bicara": [
+    "sinonim_506_kisah_nabi_ibrahim_menghancurkan_berhala"
+  ],
+  "nabi musa memukul": [
+    "sinonim_507_kisah_nabi_musa_membunuh_tidak_sengaja_dan_tobat"
+  ],
+  "menyesal berbuat salah": [
+    "sinonim_507_kisah_nabi_musa_membunuh_tidak_sengaja_dan_tobat"
+  ],
+  "ini perbuatan setan": [
+    "sinonim_507_kisah_nabi_musa_membunuh_tidak_sengaja_dan_tobat"
+  ],
+  "doa minta ampun nabi musa": [
+    "sinonim_507_kisah_nabi_musa_membunuh_tidak_sengaja_dan_tobat"
+  ],
+  "rabbi inni zalamtu nafsi": [
+    "sinonim_507_kisah_nabi_musa_membunuh_tidak_sengaja_dan_tobat"
+  ],
+  "absensi pasukan": [
+    "sinonim_508_kisah_nabi_sulaiman_dan_burung_hudhud_intelijen"
+  ],
+  "burung hudhud terlambat": [
+    "sinonim_508_kisah_nabi_sulaiman_dan_burung_hudhud_intelijen"
+  ],
+  "disiplin pemimpin": [
+    "sinonim_508_kisah_nabi_sulaiman_dan_burung_hudhud_intelijen"
+  ],
+  "cek kebenaran informasi": [
+    "sinonim_508_kisah_nabi_sulaiman_dan_burung_hudhud_intelijen"
+  ],
+  "berita dari negeri saba": [
+    "sinonim_508_kisah_nabi_sulaiman_dan_burung_hudhud_intelijen"
+  ],
+  "pemuda beriman": [
+    "sinonim_509_kisah_ashabul_kahfi_sikap_tegas_pemuda_beriman"
+  ],
+  "menguatkan hati pemuda": [
+    "sinonim_509_kisah_ashabul_kahfi_sikap_tegas_pemuda_beriman"
+  ],
+  "berdiri di depan raja zalim": [
+    "sinonim_509_kisah_ashabul_kahfi_sikap_tegas_pemuda_beriman"
+  ],
+  "tuhan kami tuhan langit dan bumi": [
+    "sinonim_509_kisah_ashabul_kahfi_sikap_tegas_pemuda_beriman"
+  ],
+  "menjauh dari kemusyrikan": [
+    "sinonim_509_kisah_ashabul_kahfi_sikap_tegas_pemuda_beriman",
+    "sinonim_596_kisah_ashabul_kahfi_sikap_tawakal_saat_terkepung"
+  ],
+  "lelaki beriman keluarga firaun": [
+    "sinonim_510_kisah_mumin_keluarga_firaun_pembela_kebenaran"
+  ],
+  "menyembunyikan iman": [
+    "sinonim_510_kisah_mumin_keluarga_firaun_pembela_kebenaran"
+  ],
+  "membela nabi musa": [
+    "sinonim_510_kisah_mumin_keluarga_firaun_pembela_kebenaran"
+  ],
+  "menyerahkan urusan kepada allah": [
+    "sinonim_510_kisah_mumin_keluarga_firaun_pembela_kebenaran"
+  ],
+  "sepenuh bumi emas": [
+    "sinonim_511_perumpamaan_harta_yang_tidak_berguna_di_akhirat"
+  ],
+  "tebusan siksa neraka": [
+    "sinonim_511_perumpamaan_harta_yang_tidak_berguna_di_akhirat"
+  ],
+  "emas tidak diterima di akhirat": [
+    "sinonim_511_perumpamaan_harta_yang_tidak_berguna_di_akhirat"
+  ],
+  "kebenaran menghancurkan kebatilan": [
+    "sinonim_perumpamaan_512_kebenaran_dan_kebatilan_di_alam"
+  ],
+  "yang batil pasti lenyap": [
+    "sinonim_perumpamaan_512_kebenaran_dan_kebatilan_di_alam"
+  ],
+  "kebenaran bertahan lama": [
+    "sinonim_perumpamaan_512_kebenaran_dan_kebatilan_di_alam"
+  ],
+  "pohon yang baik": [
+    "sinonim_513_perumpamaan_orang_beriman_seperti_pohon_kurma"
+  ],
+  "memberikan buah setiap musim": [
+    "sinonim_513_perumpamaan_orang_beriman_seperti_pohon_kurma"
+  ],
+  "manfaat berkelanjutan": [
+    "sinonim_513_perumpamaan_orang_beriman_seperti_pohon_kurma"
+  ],
+  "muslim bermanfaat bagi sekitar": [
+    "sinonim_513_perumpamaan_orang_beriman_seperti_pohon_kurma"
+  ],
+  "jatuh dari langit": [
+    "sinonim_514_perumpamaan_orang_kafir_seperti_orang_jatuh_dari_langit"
+  ],
+  "disambar burung": [
+    "sinonim_514_perumpamaan_orang_kafir_seperti_orang_jatuh_dari_langit"
+  ],
+  "diterbangkan angin ke tempat jauh": [
+    "sinonim_514_perumpamaan_orang_kafir_seperti_orang_jatuh_dari_langit"
+  ],
+  "salat tepat waktu": [
+    "sinonim_515_keutamaan_menjaga_shalat_khusyuk_dan_waktu"
+  ],
+  "salat kewajiban berwaktu": [
+    "sinonim_515_keutamaan_menjaga_shalat_khusyuk_dan_waktu"
+  ],
+  "kitaban mauquta": [
+    "sinonim_515_keutamaan_menjaga_shalat_khusyuk_dan_waktu"
+  ],
+  "sedekah sebelum mati": [
+    "sinonim_516_keutamaan_berinfak_sebelum_kematian_datang"
+  ],
+  "penyesalan belum sedekah": [
+    "sinonim_516_keutamaan_berinfak_sebelum_kematian_datang"
+  ],
+  "jangan usir orang miskin": [
+    "sinonim_517_larangan_menghina_orang_miskin_karena_penampilan"
+  ],
+  "kemuliaan hati bukan harta": [
+    "sinonim_517_larangan_menghina_orang_miskin_karena_penampilan"
+  ],
+  "haters": [
+    "sinonim_518_sikap_menghadapi_orang_yang_suka_mencari_kesalahan"
+  ],
+  "orang nyinyir": [
+    "sinonim_518_sikap_menghadapi_orang_yang_suka_mencari_kesalahan"
+  ],
+  "hijr jamil": [
+    "sinonim_518_sikap_menghadapi_orang_yang_suka_mencari_kesalahan"
+  ],
+  "mengenal diri sendiri": [
+    "sinonim_519_keutamaan_berpikir_tentang_penciptaan_diri_sendiri"
+  ],
+  "tafakur penciptaan diri": [
+    "sinonim_519_keutamaan_berpikir_tentang_penciptaan_diri_sendiri"
+  ],
+  "mutiara dan marjan": [
+    "sinonim_520_fenomena_lautan_tidak_meluap_dan_mutiara"
+  ],
+  "hasil laut": [
+    "sinonim_520_fenomena_lautan_tidak_meluap_dan_mutiara"
+  ],
+  "biodiversitas": [
+    "sinonim_521_fenomena_sidik_tumbuhan_berpasangan_dan_beragam"
+  ],
+  "keanekaragaman hayati": [
+    "sinonim_521_fenomena_sidik_tumbuhan_berpasangan_dan_beragam",
+    "sinonim_824_fenomena_sidik_tumbuhan_dan_buah_yang_beraneka_ragam_di_bumi"
+  ],
+  "atmosfer bumi": [
+    "sinonim_522_fenomena_langit_sebagai_atap_yang_terpelihara"
+  ],
+  "lapisan ozon": [
+    "sinonim_522_fenomena_langit_sebagai_atap_yang_terpelihara"
+  ],
+  "saqfan mahfuzha": [
+    "sinonim_522_fenomena_langit_sebagai_atap_yang_terpelihara"
+  ],
+  "sakaratul maut orang zalim": [
+    "sinonim_523_keadaan_orang_kafir_saat_malaikat_mencabut_nyawa"
+  ],
+  "bumi bersaksi": [
+    "sinonim_524_keadaan_bumi_menceritakan_beritanya_kiamat"
+  ],
+  "al-qariah": [
+    "sinonim_525_keadaan_hari_kiamat_manusia_seperti_laron_beterbangan"
+  ],
+  "manusia seperti laron": [
+    "sinonim_525_keadaan_hari_kiamat_manusia_seperti_laron_beterbangan"
+  ],
+  "abasa": [
+    "sinonim_526_keadaan_hari_kiamat_keluarga_saling_lari"
+  ],
+  "lari dari saudara": [
+    "sinonim_526_keadaan_hari_kiamat_keluarga_saling_lari"
+  ],
+  "doa agar amal diridai": [
+    "sinonim_527_doa_nabi_sulaiman_agar_ucapan_dan_amal_diridai"
+  ],
+  "doa syukur usia 40 tahun": [
+    "sinonim_527_doa_nabi_sulaiman_agar_ucapan_dan_amal_diridai"
+  ],
+  "doa pasukan thalut": [
+    "sinonim_528_doa_memohon_kesabaran_dan_keteguhan_saat_berjuang"
+  ],
+  "doa ibadurrahman": [
+    "sinonim_529_doa_memohon_keselamatan_dari_azab_jahanam"
+  ],
+  "doa minta hujan": [
+    "sinonim_530_doa_memohon_hujan_dan_keberkahan_rezeki_alam"
+  ],
+  "kemarau panjang": [
+    "sinonim_530_doa_memohon_hujan_dan_keberkahan_rezeki_alam"
+  ],
+  "mampu bayar tapi menunda": [
+    "sinonim_531_konflik_hutang_piutang_dan_penundaan_bayar"
+  ],
+  "takut kehilangan pasangan": [
+    "sinonim_532_rasa_takut_kehilangan_orang_tercinta"
+  ],
+  "ayat seribu dinar": [
+    "sinonim_533_merasa_terhimpit_masalah_rumah_tangga_dan_ekonomi"
+  ],
+  "rezeki dari arah tak terduga": [
+    "sinonim_533_merasa_terhimpit_masalah_rumah_tangga_dan_ekonomi"
+  ],
+  "adu domba": [
+    "sinonim_534_sikap_terhadap_orang_yang_suka_mengadu_domba"
+  ],
+  "namimah": [
+    "sinonim_534_sikap_terhadap_orang_yang_suka_mengadu_domba"
+  ],
+  "mitsaqan ghalizha": [
+    "sinonim_535_keutamaan_menjaga_janji_pernikahan_mitsaqan_ghalizha"
+  ],
+  "dilarang salat": [
+    "sinonim_536_larangan_menghalangi_orang_berbuat_baik_dan_ibadah"
+  ],
+  "berbagi makanan": [
+    "sinonim_537_keutamaan_memberi_makan_orang_kelaparan"
+  ],
+  "ujian keimanan": [
+    "sinonim_538_sikap_menghadapi_perubahan_zaman_dan_cobaan_iman"
+  ],
+  "hablum minallah hablum minannas": [
+    "sinonim_539_keutamaan_menjaga_shalat_dan_zakat_sebagai_tiang"
+  ],
+  "nafsu amarah": [
+    "sinonim_540_doa_memohon_kebaikan_dan_perlindungan_dari_keburukan_diri"
+  ],
+  "hampa": [
+    "sinonim_541_merasa_terjebak_rutinitas_hampa"
+  ],
+  "bosan hidup": [
+    "sinonim_541_merasa_terjebak_rutinitas_hampa"
+  ],
+  "takut menegur": [
+    "sinonim_542_takut_berbicara_kebenaran_di_lingkungan"
+  ],
+  "sibuk kerja lupa salat": [
+    "sinonim_543_konflik_antara_pekerjaan_dan_ibadah"
+  ],
+  "cemburu buta": [
+    "sinonim_544_rasa_cemburu_berlebihan_pada_pasangan"
+  ],
+  "tetangga berisik": [
+    "sinonim_545_menghadapi_tetangga_yang_mengganggu"
+  ],
+  "belum menikah": [
+    "sinonim_546_perasaan_tertinggal_dalam_pernikahan_jodoh"
+  ],
+  "ditanya kapan nikah": [
+    "sinonim_546_perasaan_tertinggal_dalam_pernikahan_jodoh"
+  ],
+  "merasa tidak pantas bahagia": [
+    "sinonim_547_merasa_tidak_layak_menerima_nikmat"
+  ],
+  "keceplosan kata kasar": [
+    "sinonim_548_susah_mengontrol_lisan_saat_emosi"
+  ],
+  "bagian waris anak": [
+    "sinonim_549_fikih_pembagian_harta_waris_anak_laki_perempuan"
+  ],
+  "perbedaan jual beli dan riba": [
+    "sinonim_550_fikih_hukum_riba_dan_jual_beli_kredit"
+  ],
+  "zakat panen": [
+    "sinonim_551_fikih_kewajiban_zakat_hasil_pertanian_dan_usaha"
+  ],
+  "zakat profesi": [
+    "sinonim_551_fikih_kewajiban_zakat_hasil_pertanian_dan_usaha"
+  ],
+  "jual beli online tidak sesuai deskripsi": [
+    "sinonim_552_fikih_larangan_memakan_harta_secara_curang_timbangan"
+  ],
+  "bolehkah memakai pakaian bagus": [
+    "sinonim_553_fikih_adab_berpakaian_dan_perhiasan_halal"
+  ],
+  "batas waktu sahur": [
+    "sinonim_554_fikih_hukum_berpuasa_dan_waktu_imsak_sahur"
+  ],
+  "debat nabi ibrahim dan namrud": [
+    "sinonim_555_kisah_nabi_ibrahim_dan_raja_namrud_debat"
+  ],
+  "bayi musa dihanyutkan": [
+    "sinonim_556_kisah_nabi_musa_dan_ibunya_hanyut_di_sungai"
+  ],
+  "ma'adzallah": [
+    "sinonim_557_kisah_nabi_yusuf_mempertahankan_kesucian_dari_zulaikha"
+  ],
+  "mukjizat nabi sulaiman": [
+    "sinonim_558_kisah_nabi_sulaiman_dan_angin_serta_jin"
+  ],
+  "biji sawi": [
+    "sinonim_559_kisah_luqman_tentang_balasan_sekecil_biji_sawi"
+  ],
+  "tanah subur": [
+    "sinonim_560_perumpamaan_air_hujan_dan_tanah_subur_tandus"
+  ],
+  "kebingungan arah": [
+    "sinonim_561_perumpamaan_orang_kafir_seperti_orang_tersesat_di_padang_pasir"
+  ],
+  "dunia sementara": [
+    "sinonim_562_perumpamaan_kehidupan_dunia_seperti_tanaman_layu"
+  ],
+  "menjaga kesucian": [
+    "sinonim_563_keutamaan_menjaga_kehormatan_diri_dan_kemaluan"
+  ],
+  "penolong agama allah": [
+    "sinonim_565_keutamaan_menolong_agama_allah_dan_sesama"
+  ],
+  "surah quraisy": [
+    "sinonim_566_fenomena_pergantian_musim_dan_perjalanan_dagang_quraisy"
+  ],
+  "gunung agar bumi tidak guncang": [
+    "sinonim_567_fenomena_gunung_sebagai_penyeimbang_bumi"
+  ],
+  "air tawar segar": [
+    "sinonim_569_fenomena_keseimbangan_air_tawar_dan_air_asin"
+  ],
+  "barzakh air": [
+    "sinonim_569_fenomena_keseimbangan_air_tawar_dan_air_asin"
+  ],
+  "at-takwir": [
+    "sinonim_571_keadaan_hari_kiamat_matahari_digulung"
+  ],
+  "lembaran catatan amal": [
+    "sinonim_572_keadaan_hari_kiamat_catatan_amal_dibuka"
+  ],
+  "hati bersih di surga": [
+    "sinonim_573_keadaan_orang_beriman_di_surga_tidak_ada_dendam"
+  ],
+  "doa minta hikmah": [
+    "sinonim_575_doa_nabi_ibrahim_memohon_hikmah_dan_kebersamaan_orang_saleh"
+  ],
+  "doa menempati rumah baru": [
+    "sinonim_577_doa_ketika_mendarat_atau_menempati_tempat_baru"
+  ],
+  "surah al-falaq": [
+    "sinonim_580_doa_memohon_perlindungan_dari_segala_kejahatan_makhluk"
+  ],
+  "surah an-nas": [
+    "sinonim_581_doa_memohon_perlindungan_dari_bisikan_setan_dan_manusia"
+  ],
+  "dibanding-bandingkan keluarga": [
+    "sinonim_582_masalah_merasa_terbebani_oleh_kritik_keluarga"
+  ],
+  "takut masa tua": [
+    "sinonim_583_masalah_ketakutan_menghadapi_masa_pensiun_dan_tua"
+  ],
+  "korupsi waktu kerja": [
+    "sinonim_584_masalah_konflik_antara_hak_dan_kewajiban_di_tempat_kerja"
+  ],
+  "malu belajar quran di usia tua": [
+    "sinonim_585_masalah_rasa_malu_berlebihan_untuk_belajar_agama"
+  ],
+  "konsumtif": [
+    "sinonim_586_masalah_kecanduan_belanja_dan_gaya_hidup_konsumtif"
+  ],
+  "sumbu pendek": [
+    "sinonim_589_masalah_kesulitan_mengendalikan_hawa_nafsu_amarah"
+  ],
+  "takut mati": [
+    "sinonim_590_masalah_perasaan_takut_akan_kematian_dan_kubur"
+  ],
+  "salat berjamaah": [
+    "sinonim_591_keutamaan_menjaga_shalat_berjamaah_dan_masjid"
+  ],
+  "keunikan sidik jari": [
+    "sinonim_594_fenomena_sidik_jari_dan_kebangkitan_manusia"
+  ],
+  "penyihir firaun": [
+    "sinonim_597_kisah_nabi_musa_dan_tongkat_menelan_sihir"
+  ],
+  "ud'uni astajib lakum": [
+    "sinonim_599_hakikat_doa_yang_pasti_dikabulkan_allah"
+  ],
+  "dikucilkan di kantor": [
+    "sinonim_601_merasa_terasing_di_lingkungan_kerja"
+  ],
+  "stres utang": [
+    "sinonim_602_susah_tidur_karena_memikirkan_utang"
+  ],
+  "doomscrolling": [
+    "sinonim_603_merasa_cemas_berlebihan_terhadap_berita_buruk"
+  ],
+  "bertengkar soal uang": [
+    "sinonim_604_konflik_dengan_pasangan_karena_masalah_ekonomi"
+  ],
+  "bingung setelah lulus": [
+    "sinonim_605_merasa_tidak_punya_tujuan_setelah_pensiun_atau_lulus"
+  ],
+  "maksiat saat sendirian": [
+    "sinonim_606_sulit_menjaga_istiqamah_saat_sendirian"
+  ],
+  "inner child": [
+    "sinonim_607_merasa_terbebani_oleh_masa_lalu_orang_tua"
+  ],
+  "iktikaf": [
+    "sinonim_611_fikih_hukum_puasa_dan_iktikaf_di_masjid"
+  ],
+  "haji tamattu": [
+    "sinonim_612_fikih_hukum_haji_tamattu_dan_dam"
+  ],
+  "bukit sinai": [
+    "sinonim_614_kisah_nabi_musa_dan_bukit_thursina"
+  ],
+  "kalimullah": [
+    "sinonim_614_kisah_nabi_musa_dan_bukit_thursina"
+  ],
+  "rezeki maryam di mihrab": [
+    "sinonim_617_kisah_maryam_dan_zakariya_rezeki_di_mihrab"
+  ],
+  "ulul azmi": [
+    "sinonim_623_keutamaan_kesabaran_dan_keikhlasan_para_nabi"
+  ],
+  "kalender hijriah": [
+    "sinonim_651_fenomena_keseimbangan_matahari_dan_bulan_perhitungan_waktu"
+  ],
+  "rabbana atina fid dunya hasanah": [
+    "sinonim_657_doa_memohon_kebaikan_dunia_akhirat_dan_perlindungan_api_neraka"
+  ],
+  "kambuh maksiat": [
+    "sinonim_661_merasa_terjebak_dalam_lingkaran_dosa_yang_sama"
+  ],
+  "road rage": [
+    "sinonim_663_merasa_tidak_mampu_menahan_amarah_di_jalan"
+  ],
+  "merawat orang tua sakit": [
+    "sinonim_665_merasa_terbebani_oleh_penyakit_orang_tua"
+  ],
+  "tes cpns": [
+    "sinonim_666_kecemasan_menghadapi_ujian_sekolah_atau_seleksi"
+  ],
+  "nazar": [
+    "sinonim_672_fikih_kewajiban_menepati_nazar_dan_kafarat"
+  ],
+  "qalbun salim": [
+    "sinonim_698_kisah_nabi_ibrahim_dan_peringatan_hari_kiamat"
+  ],
+  "hisab yang mudah": [
+    "sinonim_711_keadaan_hari_kiamat_orang_beriman_menerima_kitab_dari_kanan"
+  ],
+  "iyyaka na'budu wa iyyaka nasta'in": [
+    "sinonim_719_doa_memohon_pertolongan_allah_dalam_setiap_urusan"
+  ],
+  "alhamdulillahi rabbil alamin": [
+    "sinonim_720_doa_memohon_kebaikan_dan_pujian_kepada_allah_tuhan_semesta_alam"
+  ],
+  "stres berat": [
+    "sinonim_721_merasa_tidak_sanggup_menghadapi_tekanan_hidup"
+  ],
+  "angin-anginan": [
+    "sinonim_725_sulit_menjaga_konsistensi_dalam_berbuat_baik"
+  ],
+  "workaholic": [
+    "sinonim_727_merasa_tidak_punya_waktu_untuk_keluarga_dan_ibadah"
+  ],
+  "talak tiga": [
+    "sinonim_729_fikih_larangan_menikahi_wanita_yang_ditalak_tiga_sebelum_nikah_lagi"
+  ],
+  "zihar": [
+    "sinonim_730_fikih_hukum_zihar_dan_kafaratnya"
+  ],
+  "zakat emas": [
+    "sinonim_731_fikih_kewajiban_menunaikan_zakat_emas_perak_dan_harta_simpanan"
+  ],
+  "masjid dhirar": [
+    "sinonim_738_perumpamaan_orang_kafir_seperti_orang_yang_membangun_di_tepi_jurang"
+  ],
+  "kena ain": [
+    "sinonim_776_merasa_terbebani_oleh_perasaan_iri_dan_dengki_orang_lain"
+  ],
+  "nafsul muthmainnah": [
+    "sinonim_780_sikap_menghadapi_akhir_kehidupan_dengan_tenang_dan_rida"
+  ],
+  "overthinking masa depan": [
+    "sinonim_781_merasa_terbebani_oleh_masa_depan_yang_belum_pasti"
+  ],
+  "abandonment issue": [
+    "sinonim_782_takut_kehilangan_kasih_sayang_orang_tua_atau_pasangan"
+  ],
+  "gengsi minta maaf": [
+    "sinonim_786_rasa_malu_berlebihan_saat_mengakui_kesalahan"
+  ],
+  "pohon zaqqum": [
+    "sinonim_810_keadaan_penghuni_neraka_memakan_buah_zaqqum"
+  ],
+  "surah al-ikhlas": [
+    "sinonim_815_doa_memohon_kebaikan_dan_pujian_kepada_allah_yang_maha_esa"
+  ],
+  "muhasabah akhir tahun": [
+    "sinonim_820_sikap_menghadapi_akhir_tahun_dan_perjalanan_waktu"
+  ],
+  "jalan buntu": [
+    "sinonim_841_merasa_tidak_punya_jalan_keluar_dari_masalah_rumit"
+  ],
+  "asnaf zakat": [
+    "sinonim_848_fikih_kewajiban_menunaikan_zakat_dan_sedekah_tepat_sasaran"
+  ],
+  "tata cara wudu": [
+    "sinonim_851_fikih_kewajiban_menjaga_kesucian_diri_sebelum_salat"
+  ],
+  "bismillahirrahmanirrahim": [
+    "sinonim_900_doa_memohon_kebaikan_dan_pujian_kepada_allah_yang_maha_pengasih"
+  ],
+  "diejek sok alim": [
+    "sinonim_904_merasa_tidak_sanggup_menghadapi_cemoohan_karena_hijrah"
+  ],
+  "sumpah li'an": [
+    "sinonim_910_fikih_hukum_persaksian_suami_istri_lian"
+  ],
+  "intrusive thoughts": [
+    "sinonim_952_kecemasan_akan_keselamatan_diri_dari_bisikan_negatif"
+  ],
+  "mediasi keluarga": [
+    "sinonim_953_konflik_dengan_pasangan_karena_masalah_komunikasi_dan_ego"
+  ],
+  "qardhan hasanan": [
+    "sinonim_987_merasa_terbebani_oleh_ujian_kemiskinan_dan_utang_piutang"
+  ],
+  "al-ashr": [
+    "sinonim_985_sulit_menjaga_shalat_dan_keteguhan_iman_di_akhir_zaman"
+  ],
+  "wa ja'alna minal ma'i kulla syai'in hayyin": [
+    "sinonim_996_fenomena_sidik_tumbuhan_dan_buah_yang_tumbuh_dari_air_surga"
+  ],
+  "khairul bariyyah": [
+    "sinonim_998_keadaan_penghuni_surga_tinggal_di_surga_yang_penuh_keridaan"
+  ],
+  "an-nashr": [
+    "sinonim_999_doa_memohon_kebaikan_dan_pujian_kepada_allah_yang_maha_pengampun"
+  ],
+  "wa qilal hamdulillahi rabbil alamin": [
+    "sinonim_1000_doa_penutup_segala_urusan_dengan_pujian_kepada_tuhan_semesta_alam"
+  ]
+}

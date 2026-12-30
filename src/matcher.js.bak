@@ -1,0 +1,219 @@
+const STOPWORDS = new Set([
+  "sinonim", "dan", "yang", "di", "ke", "dari", "dalam", "dengan",
+  "atau", "untuk", "pada", "karena", "saat", "tidak", "lebih", "seperti",
+  "orang", "merasa", "fikih", "kisah", "doa", "keutamaan", "larangan",
+  "fenomena", "perumpamaan", "keadaan", "sikap", "hukum", "masalah"
+]);
+
+const STEM_SYNONYMS = {
+  pernikahan: ["nikah", "keluarga", "pasangan", "mitsaqan", "mahar", "walimah"],
+  menikah: ["nikah", "pernikahan", "keluarga", "pasangan"],
+  jodoh: ["nikah", "pasangan", "keluarga"],
+  cerai: ["talak", "rumah tangga", "konflik", "keluarga"],
+  keuangan: ["rezeki", "uang", "harta", "nafkah", "utang", "riba"],
+  ketakutan: ["takut", "cemas", "gelisah", "perlindungan", "aman"],
+  kegelisahan: ["gelisah", "cemas", "takut", "tenang", "dzikir"],
+  kesabaran: ["sabar", "tabah", "ujian", "tawakal"],
+  ibadah: ["salat", "shalat", "dzikir", "puasa", "sujud", "syukur"],
+  ampunan: ["tobat", "taubat", "maaf", "istighfar", "rahmat"],
+  pemimpin: ["amanah", "adil", "tanggung jawab", "jabatan"],
+  kehidupan: ["dunia", "akhirat", "ujian", "syukur"]
+};
+
+const FALLBACK_TAG_PRIORITY = [
+  "keluarga",
+  "sabar",
+  "dzikir",
+  "syukur",
+  "amanah",
+  "ibadah",
+  "rezeki"
+];
+
+function normalizeText(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stemIndonesianToken(token) {
+  let t = normalizeText(token);
+  if (t.length <= 4) return t;
+
+  // Hapus awalan umum secara bertahap
+  t = t.replace(/^(meng|meny|men|mem|peng|peny|pen|pem|per|ber|ter|ke|se)-?/u, "");
+  // Hapus akhiran umum (-kan, -an, -i, -nya)
+  t = t.replace(/(kan|an|i|nya)$/u, "");
+
+  return t.length >= 3 ? t : normalizeText(token);
+}
+
+function expandStemSynonyms(tokens) {
+  const expanded = new Set(tokens);
+  for (const tok of tokens) {
+    const stemmed = stemIndonesianToken(tok);
+    if (stemmed && stemmed !== tok) {
+      expanded.add(stemmed);
+    }
+    const direct = STEM_SYNONYMS[tok];
+    if (Array.isArray(direct)) {
+      direct.forEach((s) => expanded.add(normalizeText(s)));
+    }
+    const stemmedHits = STEM_SYNONYMS[stemmed];
+    if (Array.isArray(stemmedHits)) {
+      stemmedHits.forEach((s) => expanded.add(normalizeText(s)));
+    }
+  }
+  return Array.from(expanded).filter(Boolean);
+}
+
+function getAliasData(query, aliasIndex = {}, searchTerms = []) {
+  const q = normalizeText(query);
+  const matchedIds = new Set();
+  const aliasTokens = new Set();
+
+  if (!q || !aliasIndex || typeof aliasIndex !== "object") {
+    return { matchedIds, aliasTokens };
+  }
+
+  const terms = Array.from(new Set([q, ...searchTerms.map(normalizeText).filter(Boolean)]));
+
+  for (const term of terms) {
+    if (Array.isArray(aliasIndex[term])) {
+      aliasIndex[term].forEach((id) => matchedIds.add(String(id).toLowerCase()));
+    }
+  }
+
+  for (const [alias, ids] of Object.entries(aliasIndex)) {
+    const normAlias = normalizeText(alias);
+    if (!normAlias) continue;
+
+    const idList = Array.isArray(ids) ? ids.map((x) => String(x).toLowerCase()) : [];
+    const hitAlias = terms.some(
+      (term) => term.length >= 3 && (normAlias.includes(term) || term.includes(normAlias))
+    );
+    const hitId = terms.some(
+      (term) => term.length >= 3 && idList.some((id) => id.includes(term))
+    );
+
+    if (hitAlias || hitId) {
+      normAlias.split(" ").forEach((t) => {
+        if (t.length >= 3 && !STOPWORDS.has(t)) aliasTokens.add(t);
+      });
+      idList.forEach((id) => matchedIds.add(id));
+    }
+  }
+
+  for (const id of matchedIds) {
+    id.split("_").forEach((tok) => {
+      if (tok.length >= 4 && !/^\d+$/.test(tok) && !STOPWORDS.has(tok)) {
+        aliasTokens.add(tok);
+      }
+    });
+  }
+
+  return { matchedIds, aliasTokens };
+}
+
+function buildFallbackCandidates(entries, limit) {
+  const scored = entries.map((entry, idx) => {
+    const tags = Array.isArray(entry.tags) ? entry.tags.map((t) => normalizeText(t)) : [];
+    let tagScore = 0;
+    FALLBACK_TAG_PRIORITY.forEach((prio, i) => {
+      if (tags.includes(prio)) tagScore += (FALLBACK_TAG_PRIORITY.length - i);
+    });
+    return { entry, tagScore, idx };
+  });
+
+  scored.sort((a, b) => (b.tagScore - a.tagScore) || (a.idx - b.idx));
+  return scored.slice(0, Math.min(limit, entries.length)).map((x) => x.entry);
+}
+
+function diversifyBySurah(entries) {
+  const buckets = new Map();
+  const surahOrder = [];
+
+  for (const entry of entries) {
+    const surahKey = String(entry?.surah ?? "");
+    if (!buckets.has(surahKey)) {
+      buckets.set(surahKey, []);
+      surahOrder.push(surahKey);
+    }
+    buckets.get(surahKey).push(entry);
+  }
+
+  const ordered = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const surahKey of surahOrder) {
+      const queue = buckets.get(surahKey);
+      if (queue && queue.length > 0) {
+        ordered.push(queue.shift());
+        added = true;
+      }
+    }
+  }
+
+  return ordered;
+}
+
+export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex = {}) {
+  const q = normalizeText(query);
+  const rawTokens = q.split(/\s+/).filter(Boolean);
+  if (!Array.isArray(entries) || entries.length === 0) return [];
+  if (!rawTokens.length) return buildFallbackCandidates(entries, limit);
+
+  const expandedTerms = expandStemSynonyms(rawTokens);
+  const { matchedIds, aliasTokens } = getAliasData(q, aliasIndex, expandedTerms);
+
+  const ranked = entries
+    .map((entry) => {
+      const entryId = String(entry.id || "").toLowerCase();
+      const entryTopic = String(entry.topic || entry.topic_id || entry.sinonim_id || "").toLowerCase();
+      const tags = Array.isArray(entry.tags) ? entry.tags.map((t) => normalizeText(t)) : [];
+      const hay = normalizeText([
+        entry.id || "",
+        entry.surah || "",
+        tags.join(" "),
+        entry.terjemahan || "",
+        entry.note || ""
+      ].join(" "));
+
+      let score = 0;
+
+      for (const t of rawTokens) {
+        if (hay.includes(t)) score += 3;
+        const stemmed = stemIndonesianToken(t);
+        if (stemmed && hay.includes(stemmed)) score += 2;
+      }
+
+      if (hay.includes(q)) score += 5;
+
+      for (const term of expandedTerms) {
+        if (tags.includes(term)) score += 4;
+        else if (hay.includes(term)) score += 2;
+      }
+
+      if (entryTopic && matchedIds.has(entryTopic)) score += 12;
+      if (entryId && matchedIds.has(entryId)) score += 12;
+
+      for (const at of aliasTokens) {
+        if (tags.includes(at)) score += 3;
+        else if (hay.includes(at)) score += 2;
+      }
+
+      return { entry, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.entry);
+
+  if (ranked.length > 0) return diversifyBySurah(ranked);
+
+  // Tier terakhir: selalu kembalikan kandidat rujukan terdekat agar tidak pernah kosong
+  return buildFallbackCandidates(entries, limit);
+}

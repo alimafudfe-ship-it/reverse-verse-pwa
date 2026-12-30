@@ -1,0 +1,24 @@
+Total entries: 391
+Surah ayah keys loaded: 6236
+Total alias keys: 613
+Total unique alias topics: 232
+Issues found: 0
+Uncovered alias topics (sample 20): [
+  'sinonim_menyakiti_perasaan_orang',
+  'sinonim_masalah_tidur_insomnia',
+  'sinonim_perlakuan_terhadap_wanita',
+  'sinonim_asma_al_ghaffar_tawwab',
+  'sinonim_asma_ar_razzaq_ghani',
+  'sinonim_asma_al_alim_khabir',
+  'sinonim_asma_al_aziz_jabbar_qadir',
+  'sinonim_asma_al_hakim_adl',
+  'sinonim_ciri_ulul_albab',
+  'sinonim_fenomena_susu_hewan_ternak',
+  'sinonim_fenomena_besi_manfaat',
+  'sinonim_522_fenomena_langit_sebagai_atap_yang_terpelihara',
+  'sinonim_534_sikap_terhadap_orang_yang_suka_mengadu_domba',
+  'sinonim_541_merasa_terjebak_rutinitas_hampa',
+  'sinonim_594_fenomena_sidik_jari_dan_kebangkitan_manusia',
+  'sinonim_663_merasa_tidak_mampu_menahan_amarah_di_jalan'
+]
+surah-meta.json loaded OK

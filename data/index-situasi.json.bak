@@ -1,0 +1,3550 @@
+{
+  "version": "1.2.0",
+  "entries": [
+    {
+      "id": "2:200",
+      "surah": "Al-Baqarah",
+      "ayah": 200,
+      "tags": ["dzikir", "syukur", "keluarga", "sabar", "ibadah"],
+      "audio_key": "002200",
+      "note": "Mengingat Allah dengan sungguh-sungguh setelah rangkaian ibadah."
+    },
+    {
+      "id": "2:153",
+      "surah": "Al-Baqarah",
+      "ayah": 153,
+      "tags": ["sabar", "shalat", "ujian", "keluarga", "tenang"],
+      "audio_key": "002153",
+      "note": "Meminta pertolongan lewat sabar dan shalat saat tertekan."
+    },
+    {
+      "id": "2:255",
+      "surah": "Al-Baqarah",
+      "ayah": 255,
+      "tags": ["dzikir", "perlindungan", "amanah", "tawakal", "tenang", "kursi"],
+      "audio_key": "002255",
+      "note": "Ayat Kursi: pengingat kekuasaan dan penjagaan Allah."
+    },
+    {
+      "id": "3:173",
+      "surah": "Ali 'Imran",
+      "ayah": 173,
+      "tags": ["tawakal", "rezeki", "gelisah", "sabar", "amanah"],
+      "audio_key": "003173",
+      "note": "Cukuplah Allah sebagai penolong saat menghadapi tekanan."
+    },
+    {
+      "id": "4:58",
+      "surah": "An-Nisa",
+      "ayah": 58,
+      "tags": ["amanah", "kerja", "tanggung jawab", "adil", "usaha", "jabatan"],
+      "audio_key": "004058",
+      "note": "Menunaikan amanah kepada yang berhak dan bersikap adil."
+    },
+    {
+      "id": "13:28",
+      "surah": "Ar-Ra'd",
+      "ayah": 28,
+      "tags": ["dzikir", "gelisah", "tenang", "hati", "sabar"],
+      "audio_key": "013028",
+      "note": "Hati menjadi tenteram dengan mengingat Allah."
+    },
+    {
+      "id": "14:7",
+      "surah": "Ibrahim",
+      "ayah": 7,
+      "tags": ["syukur", "rezeki", "nikmat", "usaha", "keluarga"],
+      "audio_key": "014007",
+      "note": "Syukur membuka tambahan nikmat; kufur mengundang azab."
+    },
+    {
+      "id": "25:74",
+      "surah": "Al-Furqan",
+      "ayah": 74,
+      "tags": ["keluarga", "doa", "pasangan", "anak", "syukur", "pernikahan"],
+      "audio_key": "025074",
+      "note": "Doa memohon pasangan dan keturunan yang menyejukkan mata."
+    },
+    {
+      "id": "65:2",
+      "surah": "At-Talaq",
+      "ayah": 2,
+      "tags": ["rezeki", "gelisah", "keluar", "takwa", "usaha"],
+      "audio_key": "065002",
+      "note": "Jalan keluar dan rezeki dari arah yang tak disangka."
+    },
+    {
+      "id": "65:3",
+      "surah": "At-Talaq",
+      "ayah": 3,
+      "tags": ["rezeki", "tawakal", "gelisah", "amanah", "usaha", "utang"],
+      "audio_key": "065003",
+      "note": "Bertawakal kepada Allah sebagai pencukup kebutuhan."
+    },
+    {
+      "id": "94:5",
+      "surah": "Ash-Sharh",
+      "ayah": 5,
+      "tags": ["sabar", "gelisah", "ujian", "lapang", "rezeki"],
+      "audio_key": "094005",
+      "note": "Bersama kesulitan ada kemudahan."
+    },
+    {
+      "id": "94:6",
+      "surah": "Ash-Sharh",
+      "ayah": 6,
+      "tags": ["sabar", "lapang", "harapan", "tenang", "ujian"],
+      "audio_key": "094006",
+      "note": "Penegasan berulang bahwa kemudahan menyertai kesulitan."
+    },
+    {
+      "id": "30:21",
+      "surah": "Ar-Rum",
+      "ayah": 21,
+      "tags": ["pernikahan", "nikah", "keluarga", "pasangan", "sakinah"],
+      "audio_key": "030021",
+      "note": "Pasangan hidup sebagai tempat tentram, kasih sayang, dan rahmat."
+    },
+    {
+      "id": "4:1",
+      "surah": "An-Nisa",
+      "ayah": 1,
+      "tags": ["pernikahan", "nikah", "keluarga", "nasab", "amanah"],
+      "audio_key": "004001",
+      "note": "Takwa kepada Allah dan menjaga hubungan kekerabatan serta rahim."
+    },
+    {
+      "id": "4:3",
+      "surah": "An-Nisa",
+      "ayah": 3,
+      "tags": ["poligami", "adil", "nikah", "pernikahan", "keluarga"],
+      "audio_key": "004003",
+      "note": "Peringatan untuk berlaku adil dalam pernikahan dan tanggung jawab."
+    },
+    {
+      "id": "4:19",
+      "surah": "An-Nisa",
+      "ayah": 19,
+      "tags": ["pasangan", "suami istri", "pernikahan", "akhlak", "sabar"],
+      "audio_key": "004019",
+      "note": "Mempergauli pasangan dengan ma'ruf dan sikap bijak dalam rumah tangga."
+    },
+    {
+      "id": "4:21",
+      "surah": "An-Nisa",
+      "ayah": 21,
+      "tags": ["mitsaqan ghalizha", "janji nikah", "pernikahan", "amanah"],
+      "audio_key": "004021",
+      "note": "Ikatan pernikahan sebagai perjanjian yang kokoh."
+    },
+    {
+      "id": "5:90",
+      "surah": "Al-Ma'idah",
+      "ayah": 90,
+      "tags": ["judi", "maisir", "khamr", "taruhan", "larangan"],
+      "audio_key": "005090",
+      "note": "Larangan khamr, judi (maisir), berhala, dan mengundi nasib."
+    },
+    {
+      "id": "5:91",
+      "surah": "Al-Ma'idah",
+      "ayah": 91,
+      "tags": ["judi", "maisir", "permusuhan", "lalai", "ibadah"],
+      "audio_key": "005091",
+      "note": "Judi dan khamr memicu permusuhan serta menghalangi dzikir dan shalat."
+    },
+    {
+      "id": "2:219",
+      "surah": "Al-Baqarah",
+      "ayah": 219,
+      "tags": ["judi", "maisir", "khamr", "dosa", "larangan"],
+      "audio_key": "002219",
+      "note": "Dosa besar pada khamr dan judi yang lebih besar daripada manfaatnya."
+    },
+    {
+      "id": "2:275",
+      "surah": "Al-Baqarah",
+      "ayah": 275,
+      "tags": ["riba", "pinjol", "utang", "jual beli", "keuangan"],
+      "audio_key": "002275",
+      "note": "Pembedaan antara jual beli yang halal dan riba."
+    },
+    {
+      "id": "2:278",
+      "surah": "Al-Baqarah",
+      "ayah": 278,
+      "tags": ["riba", "pinjol", "bunga", "keuangan", "takwa"],
+      "audio_key": "002278",
+      "note": "Perintah meninggalkan sisa riba jika benar-benar beriman."
+    },
+    {
+      "id": "2:280",
+      "surah": "Al-Baqarah",
+      "ayah": 280,
+      "tags": ["utang", "kesulitan", "kelapangan", "sedekah", "muamalah"],
+      "audio_key": "002280",
+      "note": "Keringanan waktu atau pemaafan bagi pengutang yang kesulitan."
+    },
+    {
+      "id": "2:282",
+      "surah": "Al-Baqarah",
+      "ayah": 282,
+      "tags": ["utang piutang", "akad", "pencatatan", "keuangan", "amanah"],
+      "audio_key": "002282",
+      "note": "Anjuran mencatat transaksi utang-piutang agar jelas dan adil."
+    },
+    {
+      "id": "39:53",
+      "surah": "Az-Zumar",
+      "ayah": 53,
+      "tags": ["taubat", "ampunan", "dosa", "putus asa", "rahmat"],
+      "audio_key": "039053",
+      "note": "Larangan berputus asa dari rahmat Allah dan luasnya ampunan."
+    },
+    {
+      "id": "66:8",
+      "surah": "At-Tahrim",
+      "ayah": 8,
+      "tags": ["taubat", "tobat nasuha", "ampunan", "hijrah", "iman"],
+      "audio_key": "066008",
+      "note": "Seruan bertaubat dengan sungguh-sungguh."
+    },
+    {
+      "id": "2:186",
+      "surah": "Al-Baqarah",
+      "ayah": 186,
+      "tags": ["doa", "dekat", "dikabulkan", "gelisah", "harapan"],
+      "audio_key": "002186",
+      "note": "Kedekatan Allah dan janji mengabulkan doa yang memohon."
+    },
+    {
+      "id": "40:60",
+      "surah": "Ghafir",
+      "ayah": 60,
+      "tags": ["doa", "memohon", "ibadah", "harapan", "tawakal"],
+      "audio_key": "040060",
+      "note": "Perintah berdoa kepada Allah dengan janji pengabulan."
+    },
+    {
+      "id": "3:139",
+      "surah": "Ali 'Imran",
+      "ayah": 139,
+      "tags": ["mental", "lemah", "sedih", "semangat", "iman"],
+      "audio_key": "003139",
+      "note": "Jangan bersikap lemah dan bersedih; orang beriman paling unggul."
+    },
+    {
+      "id": "9:51",
+      "surah": "At-Taubah",
+      "ayah": 51,
+      "tags": ["takdir", "tawakal", "pelindung", "ujian", "iman"],
+      "audio_key": "009051",
+      "note": "Tidak ada yang menimpa kecuali ketetapan Allah."
+    },
+    {
+      "id": "4:36",
+      "surah": "An-Nisa",
+      "ayah": 36,
+      "tags": ["orang tua", "tetangga", "sosial", "adab", "kerabat"],
+      "audio_key": "004036",
+      "note": "Berbuat baik kepada orang tua, kerabat, yatim, miskin, dan tetangga."
+    },
+    {
+      "id": "17:23",
+      "surah": "Al-Isra",
+      "ayah": 23,
+      "tags": ["orang tua", "bakti", "adab", "lisan", "keluarga"],
+      "audio_key": "017023",
+      "note": "Larangan berkata kasar dan perintah memuliakan orang tua."
+    },
+    {
+      "id": "31:14",
+      "surah": "Luqman",
+      "ayah": 14,
+      "tags": ["orang tua", "ibu", "syukur", "pengorbanan", "keluarga"],
+      "audio_key": "031014",
+      "note": "Wasiat berterima kasih kepada Allah dan kedua orang tua."
+    },
+    {
+      "id": "5:2",
+      "surah": "Al-Ma'idah",
+      "ayah": 2,
+      "tags": ["tolong menolong", "kebaikan", "takwa", "kerja sama", "larangan"],
+      "audio_key": "005002",
+      "note": "Saling menolong dalam kebaikan dan takwa, bukan dalam dosa."
+    },
+    {
+      "id": "7:31",
+      "surah": "Al-A'raf",
+      "ayah": 31,
+      "tags": ["boros", "konsumtif", "sederhana", "makan", "pakaian"],
+      "audio_key": "007031",
+      "note": "Berhias secara wajar dan larangan berlebih-lebihan."
+    },
+    {
+      "id": "17:27",
+      "surah": "Al-Isra",
+      "ayah": 27,
+      "tags": ["boros", "tabzir", "keuangan", "setan", "hemat"],
+      "audio_key": "017027",
+      "note": "Pemboros adalah saudara setan."
+    },
+    {
+      "id": "16:90",
+      "surah": "An-Nahl",
+      "ayah": 90,
+      "tags": ["adil", "ihsan", "kerabat", "keji", "kemungkaran"],
+      "audio_key": "016090",
+      "note": "Perintah adil, berbuat baik, dan menjauhi perbuatan keji/mungkar."
+    },
+    {
+      "id": "17:32",
+      "surah": "Al-Isra",
+      "ayah": 32,
+      "tags": ["zina", "pergaulan", "pacaran", "kehormatan", "larangan"],
+      "audio_key": "017032",
+      "note": "Larangan mendekati zina."
+    },
+    {
+      "id": "24:30",
+      "surah": "An-Nur",
+      "ayah": 30,
+      "tags": ["pandangan", "menjaga mata", "kehormatan", "adab", "kesucian"],
+      "audio_key": "024030",
+      "note": "Menundukkan pandangan dan menjaga kemaluan."
+    },
+    {
+      "id": "25:63",
+      "surah": "Al-Furqan",
+      "ayah": 63,
+      "tags": ["rendah hati", "akhlak", "salam", "ibadurrahman", "sosial"],
+      "audio_key": "025063",
+      "note": "Ciri hamba Rahman yang rendah hati dan membalas ejekan dengan damai."
+    },
+    {
+      "id": "31:18",
+      "surah": "Luqman",
+      "ayah": 18,
+      "tags": ["sombong", "flexing", "nasihat", "adab", "sosial"],
+      "audio_key": "031018",
+      "note": "Larangan memalingkan muka karena sombong dan berjalan angkuh."
+    },
+    {
+      "id": "33:70",
+      "surah": "Al-Ahzab",
+      "ayah": 70,
+      "tags": ["lisan", "jujur", "perkataan", "takwa", "komunikasi"],
+      "audio_key": "033070",
+      "note": "Perintah berkata benar dan tepat agar amal diperbaiki."
+    },
+    {
+      "id": "49:6",
+      "surah": "Al-Hujurat",
+      "ayah": 6,
+      "tags": ["tabayyun", "hoaks", "berita", "klarifikasi", "fitnah"],
+      "audio_key": "049006",
+      "note": "Meneliti kebenaran berita sebelum bertindak agar tidak menyesal."
+    },
+    {
+      "id": "49:10",
+      "surah": "Al-Hujurat",
+      "ayah": 10,
+      "tags": ["ukhuwah", "damai", "konflik", "keluarga", "islah"],
+      "audio_key": "049010",
+      "note": "Orang beriman bersaudara; damaikan bila terjadi perselisihan."
+    },
+    {
+      "id": "49:11",
+      "surah": "Al-Hujurat",
+      "ayah": 11,
+      "tags": ["ejekan", "julid", "body shaming", "adab", "sosial"],
+      "audio_key": "049011",
+      "note": "Larangan saling mengolok-olok atau memanggil dengan gelar buruk."
+    },
+    {
+      "id": "49:12",
+      "surah": "Al-Hujurat",
+      "ayah": 12,
+      "tags": ["buruk sangka", "ghibah", "tajassus", "overthinking", "akhlak"],
+      "audio_key": "049012",
+      "note": "Menjauhi prasangka buruk, mencari kesalahan, dan menggunjing."
+    },
+    {
+      "id": "66:6",
+      "surah": "At-Tahrim",
+      "ayah": 6,
+      "tags": ["keluarga", "pendidikan", "anak", "perlindungan", "amanah"],
+      "audio_key": "066006",
+      "note": "Menjaga diri dan keluarga dari api neraka."
+    },
+    {
+      "id": "83:1",
+      "surah": "Al-Mutaffifin",
+      "ayah": 1,
+      "tags": ["curang timbangan", "dagang", "bisnis", "takaran", "larangan"],
+      "audio_key": "083001",
+      "note": "Kecelakaan bagi orang-orang yang curang dalam menakar/menimbang."
+    },
+    {
+      "id": "2:286",
+      "surah": "Al-Baqarah",
+      "ayah": 286,
+      "tags": ["beban", "kemampuan", "doa", "ampunan", "tawakal"],
+      "audio_key": "002286",
+      "note": "Allah tidak membebani seseorang melainkan sesuai kesanggupannya."
+    },
+    {
+      "id": "107:1",
+      "surah": "Al-Ma'un",
+      "ayah": 1,
+      "tags": ["yatim", "sosial", "peduli", "sedekah", "ibadah"],
+      "audio_key": "107001",
+      "note": "Peringatan terhadap sikap mengabaikan anak yatim dan kepedulian sosial."
+    },
+    {
+      "id": "103:1",
+      "surah": "Al-'Asr",
+      "ayah": 1,
+      "tags": ["waktu", "rugi", "iman", "sabar", "nasihat"],
+      "audio_key": "103001",
+      "note": "Sumpah demi masa bahwa manusia berada dalam kerugian kecuali yang beriman dan beramal saleh."
+    },
+    {
+      "id": "112:1",
+      "surah": "Al-Ikhlas",
+      "ayah": 1,
+      "tags": ["tauhid", "esa", "akidah", "dzikir", "perlindungan"],
+      "audio_key": "112001",
+      "note": "Penegasan keesaan Allah."
+    
+    },
+    {
+      "id": "2:200",
+      "surah": "Al-Baqarah",
+      "ayah": 200,
+      "tags": ["dzikir", "syukur", "keluarga", "sabar", "ibadah"],
+      "audio_key": "002200",
+      "note": "Mengingat Allah dengan sungguh-sungguh setelah rangkaian ibadah."
+    },
+    {
+      "id": "2:153",
+      "surah": "Al-Baqarah",
+      "ayah": 153,
+      "tags": ["sabar", "shalat", "ujian", "keluarga", "tenang"],
+      "audio_key": "002153",
+      "note": "Meminta pertolongan lewat sabar dan shalat saat tertekan."
+    },
+    {
+      "id": "2:255",
+      "surah": "Al-Baqarah",
+      "ayah": 255,
+      "tags": ["dzikir", "perlindungan", "amanah", "tawakal", "tenang", "kursi"],
+      "audio_key": "002255",
+      "note": "Ayat Kursi: pengingat kekuasaan dan penjagaan Allah."
+    },
+    {
+      "id": "3:173",
+      "surah": "Ali 'Imran",
+      "ayah": 173,
+      "tags": ["tawakal", "rezeki", "gelisah", "sabar", "amanah"],
+      "audio_key": "003173",
+      "note": "Cukuplah Allah sebagai penolong saat menghadapi tekanan."
+    },
+    {
+      "id": "4:58",
+      "surah": "An-Nisa",
+      "ayah": 58,
+      "tags": ["amanah", "kerja", "tanggung jawab", "adil", "usaha", "jabatan"],
+      "audio_key": "004058",
+      "note": "Menunaikan amanah kepada yang berhak dan bersikap adil."
+    },
+    {
+      "id": "13:28",
+      "surah": "Ar-Ra'd",
+      "ayah": 28,
+      "tags": ["dzikir", "gelisah", "tenang", "hati", "sabar"],
+      "audio_key": "013028",
+      "note": "Hati menjadi tenteram dengan mengingat Allah."
+    },
+    {
+      "id": "14:7",
+      "surah": "Ibrahim",
+      "ayah": 7,
+      "tags": ["syukur", "rezeki", "nikmat", "usaha", "keluarga"],
+      "audio_key": "014007",
+      "note": "Syukur membuka tambahan nikmat; kufur mengundang azab."
+    },
+    {
+      "id": "25:74",
+      "surah": "Al-Furqan",
+      "ayah": 74,
+      "tags": ["keluarga", "doa", "pasangan", "anak", "syukur", "pernikahan"],
+      "audio_key": "025074",
+      "note": "Doa memohon pasangan dan keturunan yang menyejukkan mata."
+    },
+    {
+      "id": "65:2",
+      "surah": "At-Talaq",
+      "ayah": 2,
+      "tags": ["rezeki", "gelisah", "keluar", "takwa", "usaha"],
+      "audio_key": "065002",
+      "note": "Jalan keluar dan rezeki dari arah yang tak disangka."
+    },
+    {
+      "id": "65:3",
+      "surah": "At-Talaq",
+      "ayah": 3,
+      "tags": ["rezeki", "tawakal", "gelisah", "amanah", "usaha", "utang"],
+      "audio_key": "065003",
+      "note": "Bertawakal kepada Allah sebagai pencukup kebutuhan."
+    },
+    {
+      "id": "94:5",
+      "surah": "Ash-Sharh",
+      "ayah": 5,
+      "tags": ["sabar", "gelisah", "ujian", "lapang", "rezeki"],
+      "audio_key": "094005",
+      "note": "Bersama kesulitan ada kemudahan."
+    },
+    {
+      "id": "94:6",
+      "surah": "Ash-Sharh",
+      "ayah": 6,
+      "tags": ["sabar", "lapang", "harapan", "tenang", "ujian"],
+      "audio_key": "094006",
+      "note": "Penegasan berulang bahwa kemudahan menyertai kesulitan."
+    },
+    {
+      "id": "30:21",
+      "surah": "Ar-Rum",
+      "ayah": 21,
+      "tags": ["pernikahan", "nikah", "keluarga", "pasangan", "sakinah"],
+      "audio_key": "030021",
+      "note": "Pasangan hidup sebagai tempat tentram, kasih sayang, dan rahmat."
+    },
+    {
+      "id": "4:1",
+      "surah": "An-Nisa",
+      "ayah": 1,
+      "tags": ["pernikahan", "nikah", "keluarga", "nasab", "amanah"],
+      "audio_key": "004001",
+      "note": "Takwa kepada Allah dan menjaga hubungan kekerabatan serta rahim."
+    },
+    {
+      "id": "4:3",
+      "surah": "An-Nisa",
+      "ayah": 3,
+      "tags": ["poligami", "adil", "nikah", "pernikahan", "keluarga"],
+      "audio_key": "004003",
+      "note": "Peringatan untuk berlaku adil dalam pernikahan dan tanggung jawab."
+    },
+    {
+      "id": "4:19",
+      "surah": "An-Nisa",
+      "ayah": 19,
+      "tags": ["pasangan", "suami istri", "pernikahan", "akhlak", "sabar"],
+      "audio_key": "004019",
+      "note": "Mempergauli pasangan dengan ma'ruf dan sikap bijak dalam rumah tangga."
+    },
+    {
+      "id": "4:21",
+      "surah": "An-Nisa",
+      "ayah": 21,
+      "tags": ["mitsaqan ghalizha", "janji nikah", "pernikahan", "amanah"],
+      "audio_key": "004021",
+      "note": "Ikatan pernikahan sebagai perjanjian yang kokoh."
+    },
+    {
+      "id": "5:90",
+      "surah": "Al-Ma'idah",
+      "ayah": 90,
+      "tags": ["judi", "maisir", "khamr", "taruhan", "larangan"],
+      "audio_key": "005090",
+      "note": "Larangan khamr, judi (maisir), berhala, dan mengundi nasib."
+    },
+    {
+      "id": "5:91",
+      "surah": "Al-Ma'idah",
+      "ayah": 91,
+      "tags": ["judi", "maisir", "permusuhan", "lalai", "ibadah"],
+      "audio_key": "005091",
+      "note": "Judi dan khamr memicu permusuhan serta menghalangi dzikir dan shalat."
+    },
+    {
+      "id": "2:219",
+      "surah": "Al-Baqarah",
+      "ayah": 219,
+      "tags": ["judi", "maisir", "khamr", "dosa", "larangan"],
+      "audio_key": "002219",
+      "note": "Dosa besar pada khamr dan judi yang lebih besar daripada manfaatnya."
+    },
+    {
+      "id": "2:275",
+      "surah": "Al-Baqarah",
+      "ayah": 275,
+      "tags": ["riba", "pinjol", "utang", "jual beli", "keuangan"],
+      "audio_key": "002275",
+      "note": "Pembedaan antara jual beli yang halal dan riba."
+    },
+    {
+      "id": "2:278",
+      "surah": "Al-Baqarah",
+      "ayah": 278,
+      "tags": ["riba", "pinjol", "bunga", "keuangan", "takwa"],
+      "audio_key": "002278",
+      "note": "Perintah meninggalkan sisa riba jika benar-benar beriman."
+    },
+    {
+      "id": "2:280",
+      "surah": "Al-Baqarah",
+      "ayah": 280,
+      "tags": ["utang", "kesulitan", "kelapangan", "sedekah", "muamalah"],
+      "audio_key": "002280",
+      "note": "Keringanan waktu atau pemaafan bagi pengutang yang kesulitan."
+    },
+    {
+      "id": "2:282",
+      "surah": "Al-Baqarah",
+      "ayah": 282,
+      "tags": ["utang piutang", "akad", "pencatatan", "keuangan", "amanah"],
+      "audio_key": "002282",
+      "note": "Anjuran mencatat transaksi utang-piutang agar jelas dan adil."
+    },
+    {
+      "id": "39:53",
+      "surah": "Az-Zumar",
+      "ayah": 53,
+      "tags": ["taubat", "ampunan", "dosa", "putus asa", "rahmat"],
+      "audio_key": "039053",
+      "note": "Larangan berputus asa dari rahmat Allah dan luasnya ampunan."
+    },
+    {
+      "id": "66:8",
+      "surah": "At-Tahrim",
+      "ayah": 8,
+      "tags": ["taubat", "tobat nasuha", "ampunan", "hijrah", "iman"],
+      "audio_key": "066008",
+      "note": "Seruan bertaubat dengan sungguh-sungguh."
+    },
+    {
+      "id": "2:186",
+      "surah": "Al-Baqarah",
+      "ayah": 186,
+      "tags": ["doa", "dekat", "dikabulkan", "gelisah", "harapan"],
+      "audio_key": "002186",
+      "note": "Kedekatan Allah dan janji mengabulkan doa yang memohon."
+    },
+    {
+      "id": "40:60",
+      "surah": "Ghafir",
+      "ayah": 60,
+      "tags": ["doa", "memohon", "ibadah", "harapan", "tawakal"],
+      "audio_key": "040060",
+      "note": "Perintah berdoa kepada Allah dengan janji pengabulan."
+    },
+    {
+      "id": "3:139",
+      "surah": "Ali 'Imran",
+      "ayah": 139,
+      "tags": ["mental", "lemah", "sedih", "semangat", "iman"],
+      "audio_key": "003139",
+      "note": "Jangan bersikap lemah dan bersedih; orang beriman paling unggul."
+    },
+    {
+      "id": "9:51",
+      "surah": "At-Taubah",
+      "ayah": 51,
+      "tags": ["takdir", "tawakal", "pelindung", "ujian", "iman"],
+      "audio_key": "009051",
+      "note": "Tidak ada yang menimpa kecuali ketetapan Allah."
+    },
+    {
+      "id": "4:36",
+      "surah": "An-Nisa",
+      "ayah": 36,
+      "tags": ["orang tua", "tetangga", "sosial", "adab", "kerabat"],
+      "audio_key": "004036",
+      "note": "Berbuat baik kepada orang tua, kerabat, yatim, miskin, dan tetangga."
+    },
+    {
+      "id": "17:23",
+      "surah": "Al-Isra",
+      "ayah": 23,
+      "tags": ["orang tua", "bakti", "adab", "lisan", "keluarga"],
+      "audio_key": "017023",
+      "note": "Larangan berkata kasar dan perintah memuliakan orang tua."
+    },
+    {
+      "id": "31:14",
+      "surah": "Luqman",
+      "ayah": 14,
+      "tags": ["orang tua", "ibu", "syukur", "pengorbanan", "keluarga"],
+      "audio_key": "031014",
+      "note": "Wasiat berterima kasih kepada Allah dan kedua orang tua."
+    },
+    {
+      "id": "5:2",
+      "surah": "Al-Ma'idah",
+      "ayah": 2,
+      "tags": ["tolong menolong", "kebaikan", "takwa", "kerja sama", "larangan"],
+      "audio_key": "005002",
+      "note": "Saling menolong dalam kebaikan dan takwa, bukan dalam dosa."
+    },
+    {
+      "id": "7:31",
+      "surah": "Al-A'raf",
+      "ayah": 31,
+      "tags": ["boros", "konsumtif", "sederhana", "makan", "pakaian"],
+      "audio_key": "007031",
+      "note": "Berhias secara wajar dan larangan berlebih-lebihan."
+    },
+    {
+      "id": "17:27",
+      "surah": "Al-Isra",
+      "ayah": 27,
+      "tags": ["boros", "tabzir", "keuangan", "setan", "hemat"],
+      "audio_key": "017027",
+      "note": "Pemboros adalah saudara setan."
+    },
+    {
+      "id": "16:90",
+      "surah": "An-Nahl",
+      "ayah": 90,
+      "tags": ["adil", "ihsan", "kerabat", "keji", "kemungkaran"],
+      "audio_key": "016090",
+      "note": "Perintah adil, berbuat baik, dan menjauhi perbuatan keji/mungkar."
+    },
+    {
+      "id": "17:32",
+      "surah": "Al-Isra",
+      "ayah": 32,
+      "tags": ["zina", "pergaulan", "pacaran", "kehormatan", "larangan"],
+      "audio_key": "017032",
+      "note": "Larangan mendekati zina."
+    },
+    {
+      "id": "24:30",
+      "surah": "An-Nur",
+      "ayah": 30,
+      "tags": ["pandangan", "menjaga mata", "kehormatan", "adab", "kesucian"],
+      "audio_key": "024030",
+      "note": "Menundukkan pandangan dan menjaga kemaluan."
+    },
+    {
+      "id": "25:63",
+      "surah": "Al-Furqan",
+      "ayah": 63,
+      "tags": ["rendah hati", "akhlak", "salam", "ibadurrahman", "sosial"],
+      "audio_key": "025063",
+      "note": "Ciri hamba Rahman yang rendah hati dan membalas ejekan dengan damai."
+    },
+    {
+      "id": "31:18",
+      "surah": "Luqman",
+      "ayah": 18,
+      "tags": ["sombong", "flexing", "nasihat", "adab", "sosial"],
+      "audio_key": "031018",
+      "note": "Larangan memalingkan muka karena sombong dan berjalan angkuh."
+    },
+    {
+      "id": "33:70",
+      "surah": "Al-Ahzab",
+      "ayah": 70,
+      "tags": ["lisan", "jujur", "perkataan", "takwa", "komunikasi"],
+      "audio_key": "033070",
+      "note": "Perintah berkata benar dan tepat agar amal diperbaiki."
+    },
+    {
+      "id": "49:6",
+      "surah": "Al-Hujurat",
+      "ayah": 6,
+      "tags": ["tabayyun", "hoaks", "berita", "klarifikasi", "fitnah"],
+      "audio_key": "049006",
+      "note": "Meneliti kebenaran berita sebelum bertindak agar tidak menyesal."
+    },
+    {
+      "id": "49:10",
+      "surah": "Al-Hujurat",
+      "ayah": 10,
+      "tags": ["ukhuwah", "damai", "konflik", "keluarga", "islah"],
+      "audio_key": "049010",
+      "note": "Orang beriman bersaudara; damaikan bila terjadi perselisihan."
+    },
+    {
+      "id": "49:11",
+      "surah": "Al-Hujurat",
+      "ayah": 11,
+      "tags": ["ejekan", "julid", "body shaming", "adab", "sosial"],
+      "audio_key": "049011",
+      "note": "Larangan saling mengolok-olok atau memanggil dengan gelar buruk."
+    },
+    {
+      "id": "49:12",
+      "surah": "Al-Hujurat",
+      "ayah": 12,
+      "tags": ["buruk sangka", "ghibah", "tajassus", "overthinking", "akhlak"],
+      "audio_key": "049012",
+      "note": "Menjauhi prasangka buruk, mencari kesalahan, dan menggunjing."
+    },
+    {
+      "id": "66:6",
+      "surah": "At-Tahrim",
+      "ayah": 6,
+      "tags": ["keluarga", "pendidikan", "anak", "perlindungan", "amanah"],
+      "audio_key": "066006",
+      "note": "Menjaga diri dan keluarga dari api neraka."
+    },
+    {
+      "id": "83:1",
+      "surah": "Al-Mutaffifin",
+      "ayah": 1,
+      "tags": ["curang timbangan", "dagang", "bisnis", "takaran", "larangan"],
+      "audio_key": "083001",
+      "note": "Kecelakaan bagi orang-orang yang curang dalam menakar/menimbang."
+    },
+    {
+      "id": "2:286",
+      "surah": "Al-Baqarah",
+      "ayah": 286,
+      "tags": ["beban", "kemampuan", "doa", "ampunan", "tawakal"],
+      "audio_key": "002286",
+      "note": "Allah tidak membebani seseorang melainkan sesuai kesanggupannya."
+    },
+    {
+      "id": "107:1",
+      "surah": "Al-Ma'un",
+      "ayah": 1,
+      "tags": ["yatim", "sosial", "peduli", "sedekah", "ibadah"],
+      "audio_key": "107001",
+      "note": "Peringatan terhadap sikap mengabaikan anak yatim dan kepedulian sosial."
+    },
+    {
+      "id": "103:1",
+      "surah": "Al-'Asr",
+      "ayah": 1,
+      "tags": ["waktu", "rugi", "iman", "sabar", "nasihat"],
+      "audio_key": "103001",
+      "note": "Sumpah demi masa bahwa manusia berada dalam kerugian kecuali yang beriman dan beramal saleh."
+    },
+    {
+      "id": "112:1",
+      "surah": "Al-Ikhlas",
+      "ayah": 1,
+      "tags": ["tauhid", "esa", "akidah", "dzikir", "perlindungan"],
+      "audio_key": "112001",
+      "note": "Penegasan keesaan Allah."
+    },
+    {
+      "id": "1:2",
+      "surah": "Al-Fatihah",
+      "ayah": 2,
+      "tags": ["pujian", "syukur", "semesta", "ibadah", "tauhid"],
+      "audio_key": "001002",
+      "note": "Segala puji bagi Allah, Tuhan seluruh alam."
+    },
+    {
+      "id": "1:5",
+      "surah": "Al-Fatihah",
+      "ayah": 5,
+      "tags": ["tawakal", "ibadah", "pertolongan", "fokus", "tauhid"],
+      "audio_key": "001005",
+      "note": "Hanya kepada-Mu kami menyembah dan memohon pertolongan."
+    },
+    {
+      "id": "2:3",
+      "surah": "Al-Baqarah",
+      "ayah": 3,
+      "tags": ["gaib", "shalat", "infak", "iman", "ibadah"],
+      "audio_key": "002003",
+      "note": "Ciri bertakwa: beriman pada yang gaib, mendirikan shalat, dan berinfak."
+    },
+    {
+      "id": "2:21",
+      "surah": "Al-Baqarah",
+      "ayah": 21,
+      "tags": ["ibadah", "pencipta", "takwa", "tauhid", "refleksi"],
+      "audio_key": "002021",
+      "note": "Seruan beribadah kepada Tuhan yang menciptakan manusia dan generasi sebelumnya."
+    },
+    {
+      "id": "2:126",
+      "surah": "Al-Baqarah",
+      "ayah": 126,
+      "tags": ["doa", "negeri aman", "rezeki", "buah", "syukur"],
+      "audio_key": "002126",
+      "note": "Doa memohon negeri yang aman dan rezeki bagi penduduknya."
+    },
+    {
+      "id": "2:127",
+      "surah": "Al-Baqarah",
+      "ayah": 127,
+      "tags": ["amal", "diterima", "doa ibrahim", "ikhlas", "ibadah"],
+      "audio_key": "002127",
+      "note": "Doa agar amal dan usaha diterima oleh Allah."
+    },
+    {
+      "id": "2:138",
+      "surah": "Al-Baqarah",
+      "ayah": 138,
+      "tags": ["sibghah", "identitas", "iman", "ketulusan", "akidah"],
+      "audio_key": "002138",
+      "note": "Celupan Allah; siapa yang lebih baik celupannya daripada Allah."
+    },
+    {
+      "id": "2:163",
+      "surah": "Al-Baqarah",
+      "ayah": 163,
+      "tags": ["tauhid", "esa", "rahman", "rahim", "akidah"],
+      "audio_key": "002163",
+      "note": "Tuhan kamu adalah Tuhan Yang Maha Esa."
+    },
+    {
+      "id": "2:172",
+      "surah": "Al-Baqarah",
+      "ayah": 172,
+      "tags": ["rezeki halal", "syukur", "makanan", "ibadah", "usaha"],
+      "audio_key": "002172",
+      "note": "Makanlah rezeki yang baik dan halal serta bersyukurlah."
+    },
+    {
+      "id": "2:208",
+      "surah": "Al-Baqarah",
+      "ayah": 208,
+      "tags": ["kaffah", "komitmen", "damai", "hijrah", "istiqamah"],
+      "audio_key": "002208",
+      "note": "Masuklah ke dalam Islam secara menyeluruh dan jangan ikuti langkah setan."
+    },
+    {
+      "id": "2:233",
+      "surah": "Al-Baqarah",
+      "ayah": 233,
+      "tags": ["menyusui", "anak", "musyawarah", "keluarga", "nafkah"],
+      "audio_key": "002233",
+      "note": "Hak anak, peran ibu-ayah, serta musyawarah dalam pengasuhan."
+    },
+    {
+      "id": "2:237",
+      "surah": "Al-Baqarah",
+      "ayah": 237,
+      "tags": ["memaafkan", "takwa", "keluarga", "keutamaan", "akhlak"],
+      "audio_key": "002237",
+      "note": "Saling memaafkan lebih dekat kepada ketakwaan."
+    },
+    {
+      "id": "2:256",
+      "surah": "Al-Baqarah",
+      "ayah": 256,
+      "tags": ["tidak ada paksaan", "agama", "hidayah", "toleransi", "iman"],
+      "audio_key": "002256",
+      "note": "Tidak ada paksaan dalam memeluk agama."
+    },
+    {
+      "id": "2:257",
+      "surah": "Al-Baqarah",
+      "ayah": 257,
+      "tags": ["cahaya", "kegelapan", "pelindung", "petunjuk", "iman"],
+      "audio_key": "002257",
+      "note": "Allah mengeluarkan orang beriman dari kegelapan menuju cahaya."
+    },
+    {
+      "id": "2:262",
+      "surah": "Al-Baqarah",
+      "ayah": 262,
+      "tags": ["sedekah", "riya", "mengungkit", "ikhlas", "keuangan"],
+      "audio_key": "002262",
+      "note": "Menafkahkan harta tanpa mengiringi dengan menyebut-nyebut atau menyakiti."
+    },
+    {
+      "id": "2:263",
+      "surah": "Al-Baqarah",
+      "ayah": 263,
+      "tags": ["perkataan baik", "maaf", "sedekah", "adab", "sosial"],
+      "audio_key": "002263",
+      "note": "Perkataan yang baik dan pemberian maaf lebih baik daripada sedekah yang menyakiti."
+    },
+    {
+      "id": "2:264",
+      "surah": "Al-Baqarah",
+      "ayah": 264,
+      "tags": ["ikhlas", "riya", "amal", "pamer", "keuangan"],
+      "audio_key": "002264",
+      "note": "Jangan merusak sedekah dengan menyebut-nyebut dan riya."
+    },
+    {
+      "id": "2:281",
+      "surah": "Al-Baqarah",
+      "ayah": 281,
+      "tags": ["hisab", "kembali", "pertanggungjawaban", "akhirat", "takwa"],
+      "audio_key": "002281",
+      "note": "Takutlah pada hari ketika kamu dikembalikan kepada Allah."
+    },
+    {
+      "id": "2:285",
+      "surah": "Al-Baqarah",
+      "ayah": 285,
+      "tags": ["iman", "rasul", "taat", "amanarrasul", "akidah"],
+      "audio_key": "002285",
+      "note": "Keimanan Rasul dan orang beriman kepada Allah, kitab, dan para rasul."
+    },
+    {
+      "id": "3:8",
+      "surah": "Ali 'Imran",
+      "ayah": 8,
+      "tags": ["istiqamah", "hati", "doa", "hidayah", "rahmat"],
+      "audio_key": "003008",
+      "note": "Doa agar hati tidak disesatkan setelah mendapat petunjuk."
+    },
+    {
+      "id": "3:16",
+      "surah": "Ali 'Imran",
+      "ayah": 16,
+      "tags": ["doa", "ampunan", "iman", "ketundukan", "ibadah"],
+      "audio_key": "003016",
+      "note": "Doa memohon ampunan dosa dan perlindungan dari siksa neraka."
+    },
+    {
+      "id": "3:17",
+      "surah": "Ali 'Imran",
+      "ayah": 17,
+      "tags": ["sabar", "jujur", "taat", "infak", "istighfar"],
+      "audio_key": "003017",
+      "note": "Ciri orang sabar, benar, taat, berinfak, dan beristighfar di waktu sahur."
+    },
+    {
+      "id": "3:31",
+      "surah": "Ali 'Imran",
+      "ayah": 31,
+      "tags": ["cinta allah", "ittiba", "sunnah", "iman", "ibadah"],
+      "audio_key": "003031",
+      "note": "Tanda mencintai Allah adalah mengikuti Rasul dan memohon ampunan."
+    },
+    {
+      "id": "3:110",
+      "surah": "Ali 'Imran",
+      "ayah": 110,
+      "tags": ["umat terbaik", "amar maruf", "nahi munkar", "iman", "sosial"],
+      "audio_key": "003110",
+      "note": "Keutamaan umat yang menyeru kebaikan, mencegah kemungkaran, dan beriman."
+    },
+    {
+      "id": "3:147",
+      "surah": "Ali 'Imran",
+      "ayah": 147,
+      "tags": ["doa", "ampunan", "keteguhan", "ujian", "sabar"],
+      "audio_key": "003147",
+      "note": "Doa memohon ampun atas kesalahan, keteguhan pendirian, dan kemenangan."
+    },
+    {
+      "id": "3:176",
+      "surah": "Ali 'Imran",
+      "ayah": 176,
+      "tags": ["sedih", "cemoohan", "ujian", "tenang", "iman"],
+      "audio_key": "003176",
+      "note": "Jangan bersedih oleh ucapan orang-orang yang bersegera dalam kekufuran."
+    },
+    {
+      "id": "3:200",
+      "surah": "Ali 'Imran",
+      "ayah": 200,
+      "tags": ["sabar", "kuatkan sabar", "siaga", "takwa", "sukses"],
+      "audio_key": "003200",
+      "note": "Bersabarlah, kuatkan kesabaran, tetaplah bersiap siaga, dan bertakwalah."
+    },
+    {
+      "id": "4:2",
+      "surah": "An-Nisa",
+      "ayah": 2,
+      "tags": ["yatim", "harta", "amanah", "jujur", "sosial"],
+      "audio_key": "004002",
+      "note": "Menyerahkan harta anak yatim dan tidak menukar yang baik dengan yang buruk."
+    },
+    {
+      "id": "4:4",
+      "surah": "An-Nisa",
+      "ayah": 4,
+      "tags": ["mahar", "pernikahan", "pemberian", "ikhlas", "keluarga"],
+      "audio_key": "004004",
+      "note": "Memberikan mahar kepada perempuan sebagai pemberian yang penuh kerelaan."
+    },
+    {
+      "id": "4:9",
+      "surah": "An-Nisa",
+      "ayah": 9,
+      "tags": ["keturunan", "khawatir", "lisan", "takwa", "keluarga"],
+      "audio_key": "004009",
+      "note": "Kekhawatiran atas nasib keturunan dan perintah berkata dengan jujur/patut."
+    },
+    {
+      "id": "4:128",
+      "surah": "An-Nisa",
+      "ayah": 128,
+      "tags": ["islah", "rumah tangga", "damai", "pasangan", "pernikahan"],
+      "audio_key": "004128",
+      "note": "Perdamaian dalam rumah tangga lebih baik daripada perpecahan."
+    },
+    {
+      "id": "4:149",
+      "surah": "An-Nisa",
+      "ayah": 149,
+      "tags": ["memaafkan", "kebaikan", "ampunan", "akhlak", "sosial"],
+      "audio_key": "004149",
+      "note": "Menampakkan kebaikan, menyembunyikannya, atau memaafkan kesalahan."
+    },
+    {
+      "id": "5:6",
+      "surah": "Al-Ma'idah",
+      "ayah": 6,
+      "tags": ["wudu", "bersuci", "tayammum", "kemudahan", "ibadah"],
+      "audio_key": "005006",
+      "note": "Tata cara bersuci sebelum shalat dan keringanan tayammum."
+    },
+    {
+      "id": "5:11",
+      "surah": "Al-Ma'idah",
+      "ayah": 11,
+      "tags": ["nikmat", "perlindungan", "tawakal", "aman", "syukur"],
+      "audio_key": "005011",
+      "note": "Mengingat nikmat penjagaan Allah dan bertawakal kepada-Nya."
+    },
+    {
+      "id": "5:87",
+      "surah": "Al-Ma'idah",
+      "ayah": 87,
+      "tags": ["halal", "berlebihan", "keseimbangan", "nikmat", "adab"],
+      "audio_key": "005087",
+      "note": "Jangan mengharamkan yang baik dan jangan melampaui batas."
+    },
+    {
+      "id": "6:16",
+      "surah": "Al-An'am",
+      "ayah": 16,
+      "tags": ["keselamatan", "hari itu", "rahmat", "takdir", "harapan"],
+      "audio_key": "006016",
+      "note": "Siapa yang dijauhkan dari azab pada hari itu sungguh telah diberi rahmat."
+    },
+    {
+      "id": "6:79",
+      "surah": "Al-An'am",
+      "ayah": 79,
+      "tags": ["hanif", "tauhid", "fokus", "ibrahim", "komitmen"],
+      "audio_key": "006079",
+      "note": "Menghadapkan wajah kepada Pencipta langit dan bumi dengan lurus."
+    },
+    {
+      "id": "6:162",
+      "surah": "Al-An'am",
+      "ayah": 162,
+      "tags": ["ikhlas", "hidup mati", "ibadah", "tauhid", "tujuan"],
+      "audio_key": "006162",
+      "note": "Shalat, ibadah, hidup, dan mati semuanya untuk Allah Tuhan semesta alam."
+    },
+    {
+      "id": "7:23",
+      "surah": "Al-A'raf",
+      "ayah": 23,
+      "tags": ["taubat adam", "menyesal", "ampunan", "dosa", "doa"],
+      "audio_key": "007023",
+      "note": "Doa pengakuan salah dan permohonan ampunan agar tidak merugi."
+    },
+    {
+      "id": "7:47",
+      "surah": "Al-A'raf",
+      "ayah": 47,
+      "tags": ["doa", "golongan zalim", "harapan", "akhirat", "iman"],
+      "audio_key": "007047",
+      "note": "Doa agar tidak ditempatkan bersama orang-orang yang zalim."
+    },
+    {
+      "id": "7:126",
+      "surah": "Al-A'raf",
+      "ayah": 126,
+      "tags": ["sabar", "keteguhan", "wafat muslim", "doa", "iman"],
+      "audio_key": "007126",
+      "note": "Doa memohon limpahan kesabaran dan wafat dalam keadaan berserah diri."
+    },
+    {
+      "id": "8:46",
+      "surah": "Al-Anfal",
+      "ayah": 46,
+      "tags": ["sabar", "persatuan", "kekuatan", "taat", "tim"],
+      "audio_key": "008046",
+      "note": "Taatlah kepada Allah dan Rasul, jangan berselisih, dan bersabarlah."
+    },
+    {
+      "id": "9:59",
+      "surah": "At-Taubah",
+      "ayah": 59,
+      "tags": ["qanaah", "cukup", "rezeki", "ridha", "syukur"],
+      "audio_key": "009059",
+      "note": "Sikap merasa cukup dan ridha terhadap karunia Allah."
+    },
+    {
+      "id": "9:122",
+      "surah": "At-Taubah",
+      "ayah": 122,
+      "tags": ["belajar agama", "ilmu", "spesialisasi", "dakwah", "pendidikan"],
+      "audio_key": "009122",
+      "note": "Pentingnya sebagian kelompok mendalami ilmu agama untuk memberi peringatan."
+    },
+    {
+      "id": "9:129",
+      "surah": "At-Taubah",
+      "ayah": 129,
+      "tags": ["hasbunallah", "tawakal", "cukup allah", "tenang", "dzikir"],
+      "audio_key": "009129",
+      "note": "Cukuplah Allah bagiku; kepada-Nya aku bertawakal."
+    },
+    {
+      "id": "10:10",
+      "surah": "Yunus",
+      "ayah": 10,
+      "tags": ["doa", "tasbih", "salam", "syukur", "surga"],
+      "audio_key": "010010",
+      "note": "Doa yang diawali tasbih dan diakhiri alhamdulillah."
+    },
+    {
+      "id": "10:107",
+      "surah": "Yunus",
+      "ayah": 107,
+      "tags": ["bahaya", "kebaikan", "takdir", "tawakal", "perlindungan"],
+      "audio_key": "010107",
+      "note": "Tidak ada yang mampu menyingkap mudarat atau mendatangkan kebaikan selain Allah."
+    },
+    {
+      "id": "11:112",
+      "surah": "Hud",
+      "ayah": 112,
+      "tags": ["istiqamah", "konsisten", "batas", "hijrah", "ibadah"],
+      "audio_key": "011112",
+      "note": "Istiqamahlah sebagaimana diperintahkan dan jangan melampaui batas."
+    },
+    {
+      "id": "12:18",
+      "surah": "Yusuf",
+      "ayah": 18,
+      "tags": ["sabar yang baik", "ujian", "keluarga", "tawakal", "kehilangan"],
+      "audio_key": "012018",
+      "note": "Kesabaran yang indah dan memohon pertolongan kepada Allah."
+    },
+    {
+      "id": "12:53",
+      "surah": "Yusuf",
+      "ayah": 53,
+      "tags": ["nafsu", "godaan", "rahmat", "muhasabah", "dosa"],
+      "audio_key": "012053",
+      "note": "Nafsu cenderung mendorong keburukan kecuali yang dirahmati Allah."
+    },
+    {
+      "id": "12:111",
+      "surah": "Yusuf",
+      "ayah": 111,
+      "tags": ["kisah", "ibrah", "pelajaran", "akal", "iman"],
+      "audio_key": "012111",
+      "note": "Kisah para nabi memuat pelajaran bagi orang-orang yang berakal."
+    },
+    {
+      "id": "13:29",
+      "surah": "Ar-Ra'd",
+      "ayah": 29,
+      "tags": ["keberkahan", "tempat kembali", "amal saleh", "iman", "bahagia"],
+      "audio_key": "013029",
+      "note": "Keberkahan dan tempat kembali yang baik bagi yang beriman dan beramal saleh."
+    },
+    {
+      "id": "14:40",
+      "surah": "Ibrahim",
+      "ayah": 40,
+      "tags": ["shalat", "anak cucu", "doa", "keluarga", "ibadah"],
+      "audio_key": "014040",
+      "note": "Doa agar diri dan keturunan tetap mendirikan shalat."
+    },
+    {
+      "id": "14:41",
+      "surah": "Ibrahim",
+      "ayah": 41,
+      "tags": ["ampunan", "orang tua", "hisab", "doa", "keluarga"],
+      "audio_key": "014041",
+      "note": "Doa ampunan bagi diri, kedua orang tua, dan orang beriman."
+    },
+    {
+      "id": "15:49",
+      "surah": "Al-Hijr",
+      "ayah": 49,
+      "tags": ["pengampun", "penyayang", "harapan", "rahmat", "taubat"],
+      "audio_key": "015049",
+      "note": "Kabarkan kepada hamba-hamba-Ku bahwa Aku Maha Pengampun lagi Maha Penyayang."
+    },
+    {
+      "id": "16:43",
+      "surah": "An-Nahl",
+      "ayah": 43,
+      "tags": ["bertanya", "ahli ilmu", "ulama", "belajar", "fikih"],
+      "audio_key": "016043",
+      "note": "Bertanyalah kepada orang yang berilmu jika kamu tidak mengetahui."
+    },
+    {
+      "id": "16:96",
+      "surah": "An-Nahl",
+      "ayah": 96,
+      "tags": ["fana", "kekal", "sabar", "balasan", "akhirat"],
+      "audio_key": "016096",
+      "note": "Apa yang di sisimu akan lenyap dan apa yang di sisi Allah akan kekal."
+    },
+    {
+      "id": "17:70",
+      "surah": "Al-Isra",
+      "ayah": 70,
+      "tags": ["kemuliaan manusia", "martabat", "rezeki", "penciptaan", "adab"],
+      "audio_key": "017070",
+      "note": "Allah telah memuliakan anak cucu Adam."
+    },
+    {
+      "id": "18:24",
+      "surah": "Al-Kahf",
+      "ayah": 24,
+      "tags": ["insyaallah", "lupa", "janji", "rencana", "adab"],
+      "audio_key": "018024",
+      "note": "Menyandarkan rencana kepada kehendak Allah dan segera ingat saat lupa."
+    },
+    {
+      "id": "18:28",
+      "surah": "Al-Kahf",
+      "ayah": 28,
+      "tags": ["lingkungan", "sahabat saleh", "sabar", "ikhlas", "pergaulan"],
+      "audio_key": "018028",
+      "note": "Bersabarlah bersama orang-orang yang menyeru Tuhannya dan jangan silau dunia."
+    },
+    {
+      "id": "18:110",
+      "surah": "Al-Kahf",
+      "ayah": 110,
+      "tags": ["ikhlas", "niat", "amal", "tauhid", "ibadah"],
+      "audio_key": "018110",
+      "note": "Beramal saleh dan tidak mempersekutukan siapa pun dalam beribadah."
+    },
+    {
+      "id": "19:96",
+      "surah": "Maryam",
+      "ayah": 96,
+      "tags": ["cinta", "iman", "amal saleh", "kasih sayang", "harapan"],
+      "audio_key": "019096",
+      "note": "Allah akan menanamkan rasa kasih sayang bagi yang beriman dan beramal saleh."
+    },
+    {
+      "id": "20:44",
+      "surah": "Taha",
+      "ayah": 44,
+      "tags": ["lemah lembut", "komunikasi", "dakwah", "takut", "adab"],
+      "audio_key": "020044",
+      "note": "Berbicaralah kepadanya dengan kata-kata yang lemah lembut."
+    },
+    {
+      "id": "20:132",
+      "surah": "Taha",
+      "ayah": 132,
+      "tags": ["keluarga", "shalat", "rezeki", "sabar", "rumah tangga"],
+      "audio_key": "020132",
+      "note": "Perintahkan keluarga mendirikan shalat dan bersabarlah; rezeki dari Allah."
+    },
+    {
+      "id": "21:35",
+      "surah": "Al-Anbiya",
+      "ayah": 35,
+      "tags": ["ujian", "keburukan", "kebaikan", "kembali", "takdir"],
+      "audio_key": "021035",
+      "note": "Setiap jiwa akan merasakan kematian dan diuji dengan keburukan serta kebaikan."
+    },
+    {
+      "id": "21:83",
+      "surah": "Al-Anbiya",
+      "ayah": 83,
+      "tags": ["sakit", "doa nabi ayyub", "ujian", "rahmat", "harapan"],
+      "audio_key": "021083",
+      "note": "Doa saat ditimpa mudarat memohon rahmat dari Yang Maha Penyayang."
+    },
+    {
+      "id": "22:40",
+      "surah": "Al-Hajj",
+      "ayah": 40,
+      "tags": ["pertolongan", "keadilan", "rumah ibadah", "iman", "harapan"],
+      "audio_key": "022040",
+      "note": "Allah pasti menolong orang yang menolong agama-Nya."
+    },
+    {
+      "id": "22:77",
+      "surah": "Al-Hajj",
+      "ayah": 77,
+      "tags": ["rukuk", "sujud", "ibadah", "kebaikan", "takwa"],
+      "audio_key": "022077",
+      "note": "Rukuk, sujud, sembah Tuhanmu, dan perbuatlah kebaikan."
+    },
+    {
+      "id": "22:78",
+      "surah": "Al-Hajj",
+      "ayah": 78,
+      "tags": ["jihad", "kemudahan", "saksi", "iman", "ibadah"],
+      "audio_key": "022078",
+      "note": "Berjuang di jalan Allah dan prinsip agama yang tidak memberatkan."
+    },
+    {
+      "id": "24:22",
+      "surah": "An-Nur",
+      "ayah": 22,
+      "tags": ["memaafkan", "kerabat", "sedekah", "kecewa", "keluarga"],
+      "audio_key": "024022",
+      "note": "Anjuran memaafkan, berlapang dada, dan tidak memutus bantuan kepada kerabat."
+    },
+    {
+      "id": "24:35",
+      "surah": "An-Nur",
+      "ayah": 35,
+      "tags": ["cahaya", "nur", "petunjuk", "hikmah", "iman"],
+      "audio_key": "024035",
+      "note": "Perumpamaan cahaya Allah yang memberi petunjuk."
+    },
+    {
+      "id": "25:64",
+      "surah": "Al-Furqan",
+      "ayah": 64,
+      "tags": ["tahajud", "malam", "sujud", "ibadurrahman", "ibadah"],
+      "audio_key": "025064",
+      "note": "Menghabiskan malam dengan bersujud dan berdiri karena Tuhan mereka."
+    },
+    {
+      "id": "25:67",
+      "surah": "Al-Furqan",
+      "ayah": 67,
+      "tags": ["hemat", "tidak boros", "keuangan", "seimbang", "ibadurrahman"],
+      "audio_key": "025067",
+      "note": "Tidak berlebih-lebihan dan tidak kikir; berada di tengah-tengah."
+    },
+    {
+      "id": "26:89",
+      "surah": "Ash-Shu'ara",
+      "ayah": 89,
+      "tags": ["hati bersih", "qalbun salim", "akhirat", "akhlak", "iman"],
+      "audio_key": "026089",
+      "note": "Keselamatan di akhirat bagi yang datang dengan hati yang bersih."
+    },
+    {
+      "id": "27:19",
+      "surah": "An-Naml",
+      "ayah": 19,
+      "tags": ["syukur", "doa sulaiman", "amal saleh", "ridha", "ibadah"],
+      "audio_key": "027019",
+      "note": "Doa memohon ilham untuk mensyukuri nikmat dan beramal yang diridai."
+    },
+    {
+      "id": "28:55",
+      "surah": "Al-Qasas",
+      "ayah": 55,
+      "tags": ["laghwu", "abaikan", "salam", "adab", "sosial"],
+      "audio_key": "028055",
+      "note": "Berpaling dari perkataan sia-sia dan mengucapkan keselamatan."
+    },
+    {
+      "id": "29:2",
+      "surah": "Al-'Ankabut",
+      "ayah": 2,
+      "tags": ["ujian iman", "klaim", "sabar", "proses", "takwa"],
+      "audio_key": "029002",
+      "note": "Manusia mengira akan dibiarkan mengatakan 'kami beriman' tanpa diuji."
+    },
+    {
+      "id": "29:17",
+      "surah": "Al-'Ankabut",
+      "ayah": 17,
+      "tags": ["rezeki", "ibadah", "syukur", "tawakal", "usaha"],
+      "audio_key": "029017",
+      "note": "Memohon rezeki hanya kepada Allah, menyembah-Nya, dan bersyukur."
+    },
+    {
+      "id": "30:41",
+      "surah": "Ar-Rum",
+      "ayah": 41,
+      "tags": ["kerusakan", "perbuatan manusia", "kembali", "muhasabah", "sosial"],
+      "audio_key": "030041",
+      "note": "Kerusakan di darat dan laut akibat ulah tangan manusia agar mereka kembali."
+    },
+    {
+      "id": "31:15",
+      "surah": "Luqman",
+      "ayah": 15,
+      "tags": ["orang tua", "pergaulan baik", "syirik", "keluarga", "adab"],
+      "audio_key": "031015",
+      "note": "Tetap mempergauli kedua orang tua dengan baik di dunia meski berbeda keyakinan."
+    },
+    {
+      "id": "32:16",
+      "surah": "As-Sajdah",
+      "ayah": 16,
+      "tags": ["malam", "doa", "takut harap", "infak", "ibadah"],
+      "audio_key": "032016",
+      "note": "Lambung jauh dari tempat tidur karena berdoa dan berinfak."
+    },
+    {
+      "id": "33:56",
+      "surah": "Al-Ahzab",
+      "ayah": 56,
+      "tags": ["shalawat", "nabi", "salam", "cinta", "ibadah"],
+      "audio_key": "033056",
+      "note": "Perintah bershalawat dan salam kepada Nabi."
+    },
+    {
+      "id": "34:39",
+      "surah": "Saba",
+      "ayah": 39,
+      "tags": ["ganti rezeki", "infak", "sedekah", "rezeki", "keuangan"],
+      "audio_key": "034039",
+      "note": "Apa saja yang kamu nafkahkan, Allah akan menggantinya."
+    },
+    {
+      "id": "35:3",
+      "surah": "Fatir",
+      "ayah": 3,
+      "tags": ["nikmat", "pencipta", "rezeki", "syukur", "tauhid"],
+      "audio_key": "035003",
+      "note": "Mengingat nikmat Allah dan tidak ada pemberi rezeki selain Dia."
+    },
+    {
+      "id": "38:29",
+      "surah": "Sad",
+      "ayah": 29,
+      "tags": ["tadabbur", "quran", "berkah", "akal", "belajar"],
+      "audio_key": "038029",
+      "note": "Kitab yang penuh berkah agar ayat-ayatnya ditadabburi oleh orang berakal."
+    },
+    {
+      "id": "39:10",
+      "surah": "Az-Zumar",
+      "ayah": 10,
+      "tags": ["sabar", "tanpa batas", "balasan", "luas bumi", "ujian"],
+      "audio_key": "039010",
+      "note": "Orang-orang yang bersabar akan disempurnakan pahalanya tanpa batas."
+    },
+    {
+      "id": "39:7",
+      "surah": "Az-Zumar",
+      "ayah": 7,
+      "tags": ["tanggung jawab", "dosa", "kembali", "muhasabah", "iman"],
+      "audio_key": "039007",
+      "note": "Tidak ada yang memikul dosa orang lain; kepada Allah tempat kembali."
+    },
+    {
+      "id": "41:30",
+      "surah": "Fussilat",
+      "ayah": 30,
+      "tags": ["istiqamah", "tenang", "malaikat", "harapan", "iman"],
+      "audio_key": "041030",
+      "note": "Orang yang istiqamah tidak perlu takut dan bersedih."
+    },
+    {
+      "id": "41:33",
+      "surah": "Fussilat",
+      "ayah": 33,
+      "tags": ["dakwah", "perkataan terbaik", "amal saleh", "komunikasi", "iman"],
+      "audio_key": "041033",
+      "note": "Siapa yang lebih baik perkataannya daripada yang menyeru kepada Allah dan beramal saleh."
+    },
+    {
+      "id": "42:30",
+      "surah": "Ash-Shura",
+      "ayah": 30,
+      "tags": ["musibah", "ulah sendiri", "maaf", "muhasabah", "dosa"],
+      "audio_key": "042030",
+      "note": "Musibah yang menimpa adalah akibat perbuatan sendiri, dan Allah memaafkan banyak hal."
+    },
+    {
+      "id": "42:40",
+      "surah": "Ash-Shura",
+      "ayah": 40,
+      "tags": ["balasan", "memaafkan", "damai", "akhlak", "konflik"],
+      "audio_key": "042040",
+      "note": "Siapa yang memaafkan dan memperbaiki, pahalanya di sisi Allah."
+    },
+    {
+      "id": "45:13",
+      "surah": "Al-Jathiyah",
+      "ayah": 13,
+      "tags": ["tunduk alam", "nikmat", "tanda", "sains", "syukur"],
+      "audio_key": "045013",
+      "note": "Segala yang di langit dan bumi ditundukkan sebagai nikmat dari Allah."
+    },
+    {
+      "id": "46:15",
+      "surah": "Al-Ahqaf",
+      "ayah": 15,
+      "tags": ["orang tua", "usia 40", "syukur", "taubat", "keluarga"],
+      "audio_key": "046015",
+      "note": "Wasiat berbakti kepada orang tua dan doa syukur serta perbaikan keturunan."
+    },
+    {
+      "id": "48:29",
+      "surah": "Al-Fath",
+      "ayah": 29,
+      "tags": ["kasih sayang", "sesama mukmin", "sujud", "akhlak", "komunitas"],
+      "audio_key": "048029",
+      "note": "Saling menyayangi di antara sesama mukmin dan tampak bekas sujud."
+    },
+    {
+      "id": "50:16",
+      "surah": "Qaf",
+      "ayah": 16,
+      "tags": ["dekat", "urat leher", "muraqabah", "kesadaran", "tauhid"],
+      "audio_key": "050016",
+      "note": "Allah mengetahui bisikan hati dan lebih dekat daripada urat leher."
+    },
+    {
+      "id": "51:19",
+      "surah": "Az-Zariyat",
+      "ayah": 19,
+      "tags": ["hak peminta", "sedekah", "sosial", "harta", "keuangan"],
+      "audio_key": "051019",
+      "note": "Pada harta mereka ada hak bagi orang yang meminta dan yang tidak meminta."
+    },
+    {
+      "id": "52:21",
+      "surah": "At-Tur",
+      "ayah": 21,
+      "tags": ["keluarga di surga", "keturunan", "iman", "harapan", "keluarga"],
+      "audio_key": "052021",
+      "note": "Pertemuan kembali keluarga yang beriman dan diikuti keturunannya."
+    },
+    {
+      "id": "53:39",
+      "surah": "An-Najm",
+      "ayah": 39,
+      "tags": ["usaha", "ikhtiar", "balasan", "produktif", "motivasi"],
+      "audio_key": "053039",
+      "note": "Manusia tidak memperoleh selain apa yang telah diusahakannya."
+    },
+    {
+      "id": "54:17",
+      "surah": "Al-Qamar",
+      "ayah": 17,
+      "tags": ["mudah diingat", "quran", "hafalan", "pelajaran", "belajar"],
+      "audio_key": "054017",
+      "note": "Al-Quran dimudahkan untuk diingat dan dipelajari."
+    },
+    {
+      "id": "55:60",
+      "surah": "Ar-Rahman",
+      "ayah": 60,
+      "tags": ["balasan kebaikan", "ihsan", "harapan", "syukur", "amal"],
+      "audio_key": "055060",
+      "note": "Tidak ada balasan untuk kebaikan selain kebaikan pula."
+    },
+    {
+      "id": "57:11",
+      "surah": "Al-Hadid",
+      "ayah": 11,
+      "tags": ["pinjaman baik", "sedekah", "lipat ganda", "keuangan", "infak"],
+      "audio_key": "057011",
+      "note": "Memberi pinjaman yang baik kepada Allah akan dilipatgandakan pahalanya."
+    },
+    {
+      "id": "58:22",
+      "surah": "Al-Mujadila",
+      "ayah": 22,
+      "tags": ["ruh pertolongan", "iman", "keteguhan", "ridha", "harapan"],
+      "audio_key": "058022",
+      "note": "Allah meneguhkan mereka dengan pertolongan dari-Nya."
+    },
+    {
+      "id": "59:9",
+      "surah": "Al-Hashr",
+      "ayah": 9,
+      "tags": ["itsar", "mengutamakan sesama", "kikir", "sosial", "sedekah"],
+      "audio_key": "059009",
+      "note": "Mengutamakan orang lain di atas diri sendiri meski dalam kekurangan."
+    },
+    {
+      "id": "60:8",
+      "surah": "Al-Mumtahanah",
+      "ayah": 8,
+      "tags": ["adil", "berbuat baik", "toleransi", "sosial", "damai"],
+      "audio_key": "060008",
+      "note": "Berbuat baik dan berlaku adil kepada pihak yang tidak memerangi dan tidak mengusir."
+    },
+    {
+      "id": "61:4",
+      "surah": "As-Saff",
+      "ayah": 4,
+      "tags": ["barisan kokoh", "kerja sama", "solidaritas", "tim", "disiplin"],
+      "audio_key": "061004",
+      "note": "Allah mencintai orang yang berjuang dalam barisan yang teratur dan kokoh."
+    },
+    {
+      "id": "62:9",
+      "surah": "Al-Jumu'ah",
+      "ayah": 9,
+      "tags": ["jumat", "dzikir", "jual beli", "ibadah", "waktu"],
+      "audio_key": "062009",
+      "note": "Bersegera mengingat Allah saat panggilan shalat Jumat dan tinggalkan jual beli."
+    },
+    {
+      "id": "62:10",
+      "surah": "Al-Jumu'ah",
+      "ayah": 10,
+      "tags": ["kerja", "cari rezeki", "karunia", "produktif", "dzikir"],
+      "audio_key": "062010",
+      "note": "Bertebaranlah di bumi setelah shalat, carilah karunia Allah, dan banyak berdzikir."
+    },
+    {
+      "id": "64:14",
+      "surah": "At-Taghabun",
+      "ayah": 14,
+      "tags": ["pasangan", "anak", "ujian", "memaafkan", "keluarga"],
+      "audio_key": "064014",
+      "note": "Sebagian pasangan dan anak bisa menjadi ujian; saling memaafkan lebih baik."
+    },
+    {
+      "id": "65:1",
+      "surah": "At-Talaq",
+      "ayah": 1,
+      "tags": ["cerai", "iddah", "batas allah", "rumah tangga", "fikih"],
+      "audio_key": "065001",
+      "note": "Adab dan batas-batas syariat dalam masa iddah."
+    },
+    {
+      "id": "66:11",
+      "surah": "At-Tahrim",
+      "ayah": 11,
+      "tags": ["doa", "rumah di surga", "keteguhan", "keluarga", "iman"],
+      "audio_key": "066011",
+      "note": "Doa memohon dibangunkan rumah di sisi Allah dan diselamatkan dari kezaliman."
+    },
+    {
+      "id": "68:4",
+      "surah": "Al-Qalam",
+      "ayah": 4,
+      "tags": ["akhlak agung", "karakter", "teladan", "adab", "sosial"],
+      "audio_key": "068004",
+      "note": "Sesungguhnya engkau benar-benar berada di atas akhlak yang agung."
+    },
+    {
+      "id": "70:19",
+      "surah": "Al-Ma'arij",
+      "ayah": 19,
+      "tags": ["keluh kesah", "gelisah", "sifat manusia", "refleksi", "mental"],
+      "audio_key": "070019",
+      "note": "Manusia diciptakan bersifat keluh kesah."
+    },
+    {
+      "id": "70:22",
+      "surah": "Al-Ma'arij",
+      "ayah": 22,
+      "tags": ["shalat konsisten", "istiqamah", "ibadah", "sabar", "tenang"],
+      "audio_key": "070022",
+      "note": "Pengecualian bagi orang-orang yang konsisten melaksanakan shalat."
+    },
+    {
+      "id": "76:8",
+      "surah": "Al-Insan",
+      "ayah": 8,
+      "tags": ["memberi makan", "miskin", "yatim", "sedekah", "sosial"],
+      "audio_key": "076008",
+      "note": "Memberikan makanan yang disukai kepada orang miskin, yatim, dan tawanan."
+    },
+    {
+      "id": "82:6",
+      "surah": "Al-Infitar",
+      "ayah": 6,
+      "tags": ["lupa diri", "nikmat", "muhasabah", "iman", "adab"],
+      "audio_key": "082006",
+      "note": "Teguran agar manusia tidak terperdaya hingga melupakan Tuhannya."
+    },
+    {
+      "id": "87:14",
+      "surah": "Al-A'la",
+      "ayah": 14,
+      "tags": ["menyucikan diri", "keberuntungan", "dzikir", "shalat", "sukses"],
+      "audio_key": "087014",
+      "note": "Sungguh beruntung orang yang menyucikan diri dan mengingat nama Tuhannya."
+    },
+    {
+      "id": "89:27",
+      "surah": "Al-Fajr",
+      "ayah": 27,
+      "tags": ["jiwa tenang", "muthmainnah", "damai", "kembali", "ridha"],
+      "audio_key": "089027",
+      "note": "Seruan kepada jiwa yang tenang untuk kembali kepada Tuhannya."
+    },
+    {
+      "id": "90:4",
+      "surah": "Al-Balad",
+      "ayah": 4,
+      "tags": ["susah payah", "juang", "hidup", "sabar", "proses"],
+      "audio_key": "090004",
+      "note": "Manusia diciptakan berada dalam perjuangan dan kepayahan."
+    },
+    {
+      "id": "91:9",
+      "surah": "Ash-Shams",
+      "ayah": 9,
+      "tags": ["tazkiyah", "sukses", "jiwa", "perbaikan diri", "iman"],
+      "audio_key": "091009",
+      "note": "Sungguh beruntung orang yang menyucikan jiwanya."
+    },
+    {
+      "id": "92:5",
+      "surah": "Ad-Duha",
+      "ayah": 5,
+      "tags": ["memberi", "takwa", "sedekah", "kemudahan", "keuangan"],
+      "audio_key": "092005",
+      "note": "Bagi yang memberi, bertakwa, dan membenarkan yang terbaik akan dimudahkan."
+    },
+    {
+      "id": "94:7",
+      "surah": "Ash-Sharh",
+      "ayah": 7,
+      "tags": ["selesai kerja", "produktif", "ibadah", "fokus", "disiplin"],
+      "audio_key": "094007",
+      "note": "Apabila engkau telah selesai dari satu urusan, tetaplah bekerja keras (beribadah)."
+    },
+    {
+      "id": "94:8",
+      "surah": "Ash-Sharh",
+      "ayah": 8,
+      "tags": ["berharap", "tujuan", "tawakal", "doa", "fokus"],
+      "audio_key": "094008",
+      "note": "Dan hanya kepada Tuhanmulah engkau berharap."
+    },
+    {
+      "id": "95:4",
+      "surah": "At-Tin",
+      "ayah": 4,
+      "tags": ["bentuk terbaik", "penciptaan", "martabat", "syukur", "refleksi"],
+      "audio_key": "095004",
+      "note": "Manusia diciptakan dalam bentuk yang sebaik-baiknya."
+    },
+    {
+      "id": "96:1",
+      "surah": "Al-'Alaq",
+      "ayah": 1,
+      "tags": ["iqra", "baca", "ilmu", "belajar", "awal"],
+      "audio_key": "096001",
+      "note": "Bacalah dengan menyebut nama Tuhanmu yang menciptakan."
+    },
+    {
+      "id": "99:8",
+      "surah": "Az-Zalzalah",
+      "ayah": 8,
+      "tags": ["balasan", "keburukan", "kecil", "muhasabah", "akhirat"],
+      "audio_key": "099008",
+      "note": "Keburukan seberat zarah pun akan dilihat balasannya."
+    },
+    {
+      "id": "102:1",
+      "surah": "At-Takathur",
+      "ayah": 1,
+      "tags": ["bermegah-megahan", "flexing", "lalai", "harta", "refleksi"],
+      "audio_key": "102001",
+      "note": "Bermegah-megahan telah melalaikan kamu."
+    },
+    {
+      "id": "103:2",
+      "surah": "Al-'Asr",
+      "ayah": 2,
+      "tags": ["rugi", "waktu", "kehidupan", "muhasabah", "peringatan"],
+      "audio_key": "103002",
+      "note": "Sungguh manusia itu berada dalam kerugian."
+    },
+    {
+      "id": "103:3",
+      "surah": "Al-'Asr",
+      "ayah": 3,
+      "tags": ["iman", "amal saleh", "nasihat kebenaran", "sabar", "sukses"],
+      "audio_key": "103003",
+      "note": "Kecuali yang beriman, beramal saleh, saling menasihati dalam kebenaran dan kesabaran."
+    },
+    {
+      "id": "104:1",
+      "surah": "Al-Humazah",
+      "ayah": 1,
+      "tags": ["pengumpat", "pencela", "julid", "lisan", "larangan"],
+      "audio_key": "104001",
+      "note": "Kecelakaan bagi setiap pengumpat lagi pencela."
+    },
+    {
+      "id": "106:3",
+      "surah": "Quraisy",
+      "ayah": 3,
+      "tags": ["ibadah", "syukur", "pemilik rumah", "nikmat", "tauhid"],
+      "audio_key": "106003",
+      "note": "Hendaklah mereka menyembah Tuhan pemilik rumah ini."
+    },
+    {
+      "id": "108:2",
+      "surah": "Al-Kawthar",
+      "ayah": 2,
+      "tags": ["shalat", "kurban", "syukur", "ibadah", "nikmat"],
+      "audio_key": "108002",
+      "note": "Maka laksanakanlah shalat karena Tuhanmu dan berkurbanlah."
+    },
+    {
+      "id": "110:3",
+      "surah": "An-Nasr",
+      "ayah": 3,
+      "tags": ["tasbih", "istighfar", "taubat", "sukses", "rendah hati"],
+      "audio_key": "110003",
+      "note": "Bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya."
+    },
+    {
+      "id": "112:2",
+      "surah": "Al-Ikhlas",
+      "ayah": 2,
+      "tags": ["ash-shamad", "tempat bergantung", "tauhid", "tawakal", "akidah"],
+      "audio_key": "112002",
+      "note": "Allah adalah tempat meminta segala sesuatu."
+    },
+{
+      "id": "1:3",
+      "surah": "Al-Fatihah",
+      "ayah": 3,
+      "tags": ["rahmat", "maha pengasih", "maha penyayang", "doa", "harapan"],
+      "audio_key": "001003",
+      "note": "Penegasan sifat kasih sayang Allah Yang Maha Pengasih lagi Maha Penyayang."
+    },
+    {
+      "id": "1:4",
+      "surah": "Al-Fatihah",
+      "ayah": 4,
+      "tags": ["hari pembalasan", "akhirat", "muhasabah", "adil", "takwa"],
+      "audio_key": "001004",
+      "note": "Allah adalah Pemilik dan Penguasa hari pembalasan."
+    },
+    {
+      "id": "1:7",
+      "surah": "Al-Fatihah",
+      "ayah": 7,
+      "tags": ["jalan lurus", "hidayah", "nikmat", "doa", "istiqamah"],
+      "audio_key": "001007",
+      "note": "Memohon jalan orang yang diberi nikmat, bukan yang dimurkai atau sesat."
+    },
+    {
+      "id": "2:4",
+      "surah": "Al-Baqarah",
+      "ayah": 4,
+      "tags": ["iman", "kitab", "akhirat", "yakin", "takwa"],
+      "audio_key": "002004",
+      "note": "Mengimani Al-Quran, kitab-kitab sebelumnya, dan meyakini hari akhir."
+    },
+    {
+      "id": "2:25",
+      "surah": "Al-Baqarah",
+      "ayah": 25,
+      "tags": ["surga", "kabar gembira", "amal saleh", "iman", "harapan"],
+      "audio_key": "002025",
+      "note": "Kabar gembira balasan surga bagi orang yang beriman dan beramal saleh."
+    },
+    {
+      "id": "2:30",
+      "surah": "Al-Baqarah",
+      "ayah": 30,
+      "tags": ["khalifah", "amanah", "penciptaan", "bumi", "tanggung jawab"],
+      "audio_key": "002030",
+      "note": "Penciptaan manusia sebagai khalifah di muka bumi."
+    },
+    {
+      "id": "2:42",
+      "surah": "Al-Baqarah",
+      "ayah": 42,
+      "tags": ["jujur", "kebenaran", "menutup fakta", "hoaks", "integritas"],
+      "audio_key": "002042",
+      "note": "Larangan mencampuradukkan kebenaran dengan kebatilan."
+    },
+    {
+      "id": "2:44",
+      "surah": "Al-Baqarah",
+      "ayah": 44,
+      "tags": ["konsisten", "nasihat", "lupa diri", "muhasabah", "teladan"],
+      "audio_key": "002044",
+      "note": "Teguran agar tidak menyuruh kebaikan tetapi melupakan diri sendiri."
+    },
+    {
+      "id": "2:110",
+      "surah": "Al-Baqarah",
+      "ayah": 110,
+      "tags": ["shalat", "zakat", "kebaikan", "tabungan akhirat", "ibadah"],
+      "audio_key": "002110",
+      "note": "Kebaikan yang kamu usahakan untuk dirimu akan kamu dapati di sisi Allah."
+    },
+    {
+      "id": "2:112",
+      "surah": "Al-Baqarah",
+      "ayah": 112,
+      "tags": ["ikhlas", "tawakal", "ihsan", "tenang", "iman"],
+      "audio_key": "002112",
+      "note": "Orang yang berserah diri dan berbuat baik tidak perlu takut dan bersedih."
+    },
+    {
+      "id": "2:136",
+      "surah": "Al-Baqarah",
+      "ayah": 136,
+      "tags": ["iman", "nabi", "rasul", "persatuan", "akidah"],
+      "audio_key": "002136",
+      "note": "Beriman kepada seluruh nabi dan rasul tanpa membeda-bedakan."
+    },
+    {
+      "id": "2:143",
+      "surah": "Al-Baqarah",
+      "ayah": 143,
+      "tags": ["moderasi", "wasathiyah", "umat pertengahan", "adil", "sosial"],
+      "audio_key": "002143",
+      "note": "Menjadikan umat Islam sebagai umat pertengahan yang adil dan seimbang."
+    },
+    {
+      "id": "2:157",
+      "surah": "Al-Baqarah",
+      "ayah": 157,
+      "tags": ["rahmat", "petunjuk", "sabar", "musibah", "harapan"],
+      "audio_key": "002157",
+      "note": "Shalawat, rahmat, dan petunjuk bagi orang-orang yang sabar."
+    },
+    {
+      "id": "2:168",
+      "surah": "Al-Baqarah",
+      "ayah": 168,
+      "tags": ["halal thayyib", "makanan", "gaya hidup", "sehat", "larangan"],
+      "audio_key": "002168",
+      "note": "Makanlah yang halal lagi baik dari apa yang ada di bumi."
+    },
+    {
+      "id": "2:188",
+      "surah": "Al-Baqarah",
+      "ayah": 188,
+      "tags": ["suap", "korupsi", "harta batil", "hukum", "larangan"],
+      "audio_key": "002188",
+      "note": "Larangan memakan harta dengan batil dan menyuap penguasa/hakim."
+    },
+    {
+      "id": "2:207",
+      "surah": "Al-Baqarah",
+      "ayah": 207,
+      "tags": ["ridha allah", "pengorbanan", "ikhlas", "ibadah", "harapan"],
+      "audio_key": "002207",
+      "note": "Orang yang mengorbankan dirinya demi mencari keridaan Allah."
+    },
+    {
+      "id": "2:215",
+      "surah": "Al-Baqarah",
+      "ayah": 215,
+      "tags": ["sedekah", "prioritas nafkah", "orang tua", "kerabat", "yatim"],
+      "audio_key": "002215",
+      "note": "Prioritas infak kepada orang tua, kerabat, yatim, miskin, dan musafir."
+    },
+    {
+      "id": "2:245",
+      "surah": "Al-Baqarah",
+      "ayah": 245,
+      "tags": ["qardhan hasanan", "sedekah", "lapang sempit", "rezeki", "keuangan"],
+      "audio_key": "002245",
+      "note": "Pinjaman yang baik kepada Allah akan dilipatgandakan; Dialah yang menyempitkan dan melapangkan."
+    },
+    {
+      "id": "2:265",
+      "surah": "Al-Baqarah",
+      "ayah": 265,
+      "tags": ["ikhlas", "infak", "kebun subur", "keteguhan", "sedekah"],
+      "audio_key": "002265",
+      "note": "Infak demi ridha Allah seperti kebun di dataran tinggi yang berbuah dua kali lipat."
+    },
+    {
+      "id": "2:268",
+      "surah": "Al-Baqarah",
+      "ayah": 268,
+      "tags": ["takut miskin", "kikir", "ampunan", "karunia", "keuangan"],
+      "audio_key": "002268",
+      "note": "Setan menakut-nakuti dengan kemiskinan, sedangkan Allah menjanjikan ampunan dan karunia."
+    },
+    {
+      "id": "2:269",
+      "surah": "Al-Baqarah",
+      "ayah": 269,
+      "tags": ["hikmah", "kebijaksanaan", "ilmu", "kebaikan", "akal"],
+      "audio_key": "002269",
+      "note": "Siapa yang diberi hikmah, sungguh telah diberi kebaikan yang banyak."
+    },
+    {
+      "id": "2:271",
+      "surah": "Al-Baqarah",
+      "ayah": 271,
+      "tags": ["sedekah diam-diam", "hapus dosa", "ikhlas", "keuangan", "sosial"],
+      "audio_key": "002271",
+      "note": "Menyembunyikan sedekah bagi fakir miskin lebih baik dan menghapus kesalahan."
+    },
+    {
+      "id": "2:274",
+      "surah": "Al-Baqarah",
+      "ayah": 274,
+      "tags": ["infak malam siang", "tenang", "rezeki", "sedekah", "harapan"],
+      "audio_key": "002274",
+      "note": "Orang yang berinfak malam dan siang tanpa rasa takut dan bersedih."
+    },
+    {
+      "id": "2:277",
+      "surah": "Al-Baqarah",
+      "ayah": 277,
+      "tags": ["iman", "amal saleh", "shalat", "zakat", "tenang"],
+      "audio_key": "002277",
+      "note": "Balasan ketenangan bagi yang beriman, beramal saleh, shalat, dan zakat."
+    },
+    {
+      "id": "3:9",
+      "surah": "Ali 'Imran",
+      "ayah": 9,
+      "tags": ["janji allah", "hari kiamat", "yakin", "doa", "iman"],
+      "audio_key": "003009",
+      "note": "Keyakinan bahwa Allah tidak pernah menyalahi janji-Nya."
+    },
+    {
+      "id": "3:14",
+      "surah": "Ali 'Imran",
+      "ayah": 14,
+      "tags": ["syahwat", "harta", "dunia", "kendaraan", "refleksi"],
+      "audio_key": "003014",
+      "note": "Kesenangan duniawi hanyalah perhiasan; tempat kembali terbaik di sisi Allah."
+    },
+    {
+      "id": "3:18",
+      "surah": "Ali 'Imran",
+      "ayah": 18,
+      "tags": ["syahadat", "tauhid", "adil", "ilmu", "akidah"],
+      "audio_key": "003018",
+      "note": "Kesaksian keesaan Allah yang menegakkan keadilan."
+    },
+    {
+      "id": "3:27",
+      "surah": "Ali 'Imran",
+      "ayah": 27,
+      "tags": ["rezeki tanpa hisab", "malam siang", "kekuasaan", "harapan", "tawakal"],
+      "audio_key": "003027",
+      "note": "Allah memberi rezeki kepada siapa yang Dia kehendaki tanpa batas."
+    },
+    {
+      "id": "3:37",
+      "surah": "Ali 'Imran",
+      "ayah": 37,
+      "tags": ["rezeki maryam", "mihrab", "ibadah", "mukjizat", "tawakal"],
+      "audio_key": "003037",
+      "note": "Kisah rezeki yang datang kepada Maryam di mihrab tanpa disangka."
+    },
+    {
+      "id": "3:38",
+      "surah": "Ali 'Imran",
+      "ayah": 38,
+      "tags": ["doa keturunan", "anak saleh", "keluarga", "harapan", "nikah"],
+      "audio_key": "003038",
+      "note": "Doa Nabi Zakariya memohon keturunan yang baik."
+    },
+    {
+      "id": "3:54",
+      "surah": "Ali 'Imran",
+      "ayah": 54,
+      "tags": ["tipu daya", "rencana allah", "ujian", "keadilan", "tawakal"],
+      "audio_key": "003054",
+      "note": "Allah sebaik-baik pembalas tipu daya."
+    },
+    {
+      "id": "3:92",
+      "surah": "Ali 'Imran",
+      "ayah": 92,
+      "tags": ["sedekah terbaik", "kebajikan", "harta", "ikhlas", "keuangan"],
+      "audio_key": "003092",
+      "note": "Belum mencapai kebajikan sempurna hingga menginfakkan sebagian harta yang dicintai."
+    },
+    {
+      "id": "3:120",
+      "surah": "Ali 'Imran",
+      "ayah": 120,
+      "tags": ["sabar", "takwa", "dengki", "tipu daya", "perlindungan"],
+      "audio_key": "003120",
+      "note": "Jika kamu bersabar dan bertakwa, tipu daya mereka tidak akan membahayakanmu."
+    },
+    {
+      "id": "3:136",
+      "surah": "Ali 'Imran",
+      "ayah": 136,
+      "tags": ["ampunan", "surga", "taubat", "harapan", "amal"],
+      "audio_key": "003136",
+      "note": "Balasan ampunan dan surga bagi yang bertaubat dan beramal."
+    },
+    {
+      "id": "3:142",
+      "surah": "Ali 'Imran",
+      "ayah": 142,
+      "tags": ["sabar", "jihad", "ujian surga", "proses", "semangat"],
+      "audio_key": "003142",
+      "note": "Surga diraih melalui ujian kesungguhan dan kesabaran."
+    },
+    {
+      "id": "3:145",
+      "surah": "Ali 'Imran",
+      "ayah": 145,
+      "tags": ["ajal", "takdir", "akhirat", "kematian", "tawakal"],
+      "audio_key": "003145",
+      "note": "Setiap jiwa tidak akan mati kecuali dengan izin Allah pada waktu yang telah ditentukan."
+    },
+    {
+      "id": "3:148",
+      "surah": "Ali 'Imran",
+      "ayah": 148,
+      "tags": ["balasan dunia akhirat", "ihsan", "cinta allah", "kerja keras", "harapan"],
+      "audio_key": "003148",
+      "note": "Allah memberi balasan dunia dan pahala akhirat yang baik bagi orang yang berbuat ihsan."
+    },
+    {
+      "id": "3:160",
+      "surah": "Ali 'Imran",
+      "ayah": 160,
+      "tags": ["pertolongan", "tidak terkalahkan", "tawakal", "aman", "iman"],
+      "audio_key": "003160",
+      "note": "Jika Allah menolongmu, tidak ada yang dapat mengalahkanmu."
+    },
+    {
+      "id": "3:174",
+      "surah": "Ali 'Imran",
+      "ayah": 174,
+      "tags": ["nikmat", "karunia", "selamat", "ridha", "tawakal"],
+      "audio_key": "003174",
+      "note": "Kembali membawa nikmat dan karunia tanpa ditimpa keburukan."
+    },
+    {
+      "id": "3:185",
+      "surah": "Ali 'Imran",
+      "ayah": 185,
+      "tags": ["kematian", "dunia tipuan", "akhirat", "muhasabah", "ujian"],
+      "audio_key": "003185",
+      "note": "Setiap yang bernyawa akan merasakan mati; kehidupan dunia hanyalah kesenangan yang memperdaya."
+    },
+    {
+      "id": "3:186",
+      "surah": "Ali 'Imran",
+      "ayah": 186,
+      "tags": ["ujian harta", "cemoohan", "sabar", "takwa", "mental"],
+      "audio_key": "003186",
+      "note": "Ujian harta dan ucapan menyakitkan dihadapi dengan sabar dan takwa."
+    },
+    {
+      "id": "3:192",
+      "surah": "Ali 'Imran",
+      "ayah": 192,
+      "tags": ["doa", "neraka", "kehinaan", "akhirat", "harapan"],
+      "audio_key": "003192",
+      "note": "Doa memohon perlindungan dari api neraka dan kehinaan."
+    },
+    {
+      "id": "3:193",
+      "surah": "Ali 'Imran",
+      "ayah": 193,
+      "tags": ["doa", "ampunan", "hapus kesalahan", "husnul khatimah", "iman"],
+      "audio_key": "003193",
+      "note": "Doa memohon ampunan dosa dan diwafatkan bersama orang-orang berbakti."
+    },
+    {
+      "id": "3:194",
+      "surah": "Ali 'Imran",
+      "ayah": 194,
+      "tags": ["janji", "doa", "kiamat", "harapan", "iman"],
+      "audio_key": "003194",
+      "note": "Doa agar diberi apa yang dijanjikan melalui para rasul dan tidak dihinakan di hari kiamat."
+    },
+    {
+      "id": "3:195",
+      "surah": "Ali 'Imran",
+      "ayah": 195,
+      "tags": ["kesetaraan amal", "laki perempuan", "usaha", "balasan", "hijrah"],
+      "audio_key": "003195",
+      "note": "Allah tidak menyia-nyiakan amal laki-laki maupun perempuan."
+    },
+    {
+      "id": "4:27",
+      "surah": "An-Nisa",
+      "ayah": 27,
+      "tags": ["taubat", "rahmat", "syahwat", "hidayah", "dosa"],
+      "audio_key": "004027",
+      "note": "Allah hendak menerima taubatmu, sedangkan pengikut hawa nafsu ingin menyimpangkanmu."
+    },
+    {
+      "id": "4:28",
+      "surah": "An-Nisa",
+      "ayah": 28,
+      "tags": ["keringanan", "manusia lemah", "syariat", "rahmat", "ibadah"],
+      "audio_key": "004028",
+      "note": "Allah hendak memberikan keringanan kepadamu karena manusia diciptakan lemah."
+    },
+    {
+      "id": "4:31",
+      "surah": "An-Nisa",
+      "ayah": 31,
+      "tags": ["dosa besar", "dosa kecil", "ampunan", "harapan", "taubat"],
+      "audio_key": "004031",
+      "note": "Jika menjauhi dosa-dosa besar, Allah akan menghapus kesalahan kecil."
+    },
+    {
+      "id": "4:32",
+      "surah": "An-Nisa",
+      "ayah": 32,
+      "tags": ["iri hati", "hasad", "karunia", "syukur", "usaha"],
+      "audio_key": "004032",
+      "note": "Jangan iri terhadap karunia yang dilebihkan Allah pada sebagian orang."
+    },
+    {
+      "id": "4:40",
+      "surah": "An-Nisa",
+      "ayah": 40,
+      "tags": ["adil", "zarah", "lipat ganda", "amal", "akhirat"],
+      "audio_key": "004040",
+      "note": "Allah tidak menzalimi meski sebesar zarah dan melipatgandakan kebaikan."
+    },
+    {
+      "id": "4:48",
+      "surah": "An-Nisa",
+      "ayah": 48,
+      "tags": ["syirik", "ampunan", "dosa", "tauhid", "peringatan"],
+      "audio_key": "004048",
+      "note": "Allah mengampuni segala dosa selain syirik bagi yang Dia kehendaki."
+    },
+    {
+      "id": "4:59",
+      "surah": "An-Nisa",
+      "ayah": 59,
+      "tags": ["taat pemimpin", "ulil amri", "perselisihan", "hukum", "sosial"],
+      "audio_key": "004059",
+      "note": "Taat kepada Allah, Rasul, dan ulil amri; kembalikan perselisihan pada Quran dan sunnah."
+    },
+    {
+      "id": "4:82",
+      "surah": "An-Nisa",
+      "ayah": 82,
+      "tags": ["tadabbur", "quran", "konsisten", "akal", "belajar"],
+      "audio_key": "004082",
+      "note": "Ajakan mentadabburi Al-Quran agar menemukan ketidakkonsistenan mustahil."
+    },
+    {
+      "id": "4:85",
+      "surah": "An-Nisa",
+      "ayah": 85,
+      "tags": ["perantara baik", "pengaruh", "amal", "sosial", "tanggung jawab"],
+      "audio_key": "004085",
+      "note": "Membantu kebaikan mendapat bagian pahalanya, membantu keburukan mendapat bagian dosanya."
+    },
+    {
+      "id": "4:86",
+      "surah": "An-Nisa",
+      "ayah": 86,
+      "tags": ["salam", "sopan santun", "komunikasi", "adab", "sosial"],
+      "audio_key": "004086",
+      "note": "Balaslah penghormatan dengan yang lebih baik atau yang serupa."
+    },
+    {
+      "id": "4:103",
+      "surah": "An-Nisa",
+      "ayah": 103,
+      "tags": ["shalat tepat waktu", "dzikir", "disiplin", "ibadah", "waktu"],
+      "audio_key": "004103",
+      "note": "Shalat adalah kewajiban yang ditentukan waktunya atas orang beriman."
+    },
+    {
+      "id": "4:114",
+      "surah": "An-Nisa",
+      "ayah": 114,
+      "tags": ["bisikan rahasia", "islah", "sedekah", "damai", "sosial"],
+      "audio_key": "004114",
+      "note": "Kebanyakan bisikan tak bernilai kecuali mengajak sedekah, kebaikan, atau perdamaian."
+    },
+    {
+      "id": "4:125",
+      "surah": "An-Nisa",
+      "ayah": 125,
+      "tags": ["ihsan", "tawakal", "hanif", "agama terbaik", "ibadah"],
+      "audio_key": "004125",
+      "note": "Siapa yang lebih baik agamanya daripada yang berserah diri kepada Allah sambil berbuat ihsan."
+    },
+    {
+      "id": "4:147",
+      "surah": "An-Nisa",
+      "ayah": 147,
+      "tags": ["syukur", "iman", "bebas azab", "harapan", "rahmat"],
+      "audio_key": "004147",
+      "note": "Mengapa Allah menyiksamu jika kamu bersyukur dan beriman."
+    },
+    {
+      "id": "4:148",
+      "surah": "An-Nisa",
+      "ayah": 148,
+      "tags": ["ucapan buruk", "terzalimi", "adab", "lisan", "hukum"],
+      "audio_key": "004148",
+      "note": "Allah tidak menyukai ucapan buruk yang diucapkan terang-terangan kecuali oleh orang yang terzalimi."
+    },
+    {
+      "id": "5:1",
+      "surah": "Al-Ma'idah",
+      "ayah": 1,
+      "tags": ["akad", "janji", "kontrak", "bisnis", "amanah"],
+      "audio_key": "005001",
+      "note": "Perintah menepati segala akad dan perjanjian."
+    },
+    {
+      "id": "5:7",
+      "surah": "Al-Ma'idah",
+      "ayah": 7,
+      "tags": ["nikmat", "janji", "dengar taat", "syukur", "takwa"],
+      "audio_key": "005007",
+      "note": "Mengingat nikmat Allah dan perjanjian setia kepada-Nya."
+    },
+    {
+      "id": "5:9",
+      "surah": "Al-Ma'idah",
+      "ayah": 9,
+      "tags": ["ampunan", "pahala besar", "iman", "amal saleh", "harapan"],
+      "audio_key": "005009",
+      "note": "Janji ampunan dan pahala besar bagi yang beriman dan beramal saleh."
+    },
+    {
+      "id": "5:16",
+      "surah": "Al-Ma'idah",
+      "ayah": 16,
+      "tags": ["jalan keselamatan", "cahaya", "quran", "petunjuk", "ridha"],
+      "audio_key": "005016",
+      "note": "Al-Quran menunjukkan jalan keselamatan bagi yang mengikuti keridaan Allah."
+    },
+    {
+      "id": "5:35",
+      "surah": "Al-Ma'idah",
+      "ayah": 35,
+      "tags": ["takwa", "wasilah", "jihad", "beruntung", "ibadah"],
+      "audio_key": "005035",
+      "note": "Bertakwalah, carilah jalan mendekatkan diri kepada Allah, dan bersungguh-sungguhlah."
+    },
+    {
+      "id": "5:88",
+      "surah": "Al-Ma'idah",
+      "ayah": 88,
+      "tags": ["rezeki halal", "thayyib", "makanan", "takwa", "syukur"],
+      "audio_key": "005088",
+      "note": "Makanlah dari rezeki halal lagi baik yang diberikan Allah."
+    },
+    {
+      "id": "5:93",
+      "surah": "Al-Ma'idah",
+      "ayah": 93,
+      "tags": ["ihsan", "takwa", "perbaikan", "amal saleh", "taubat"],
+      "audio_key": "005093",
+      "note": "Tidak berdosa atas masa lalu bagi yang beriman, bertakwa, dan berbuat ihsan."
+    },
+    {
+      "id": "5:96",
+      "surah": "Al-Ma'idah",
+      "ayah": 96,
+      "tags": ["laut", "rezeki", "makanan halal", "ikhtiar", "syukur"],
+      "audio_key": "005096",
+      "note": "Dihalalkan buruan laut dan makanannya sebagai bekal bagi manusia."
+    },
+    {
+      "id": "5:100",
+      "surah": "Al-Ma'idah",
+      "ayah": 100,
+      "tags": ["kualitas", "halal haram", "jangan tergiur", "integritas", "takwa"],
+      "audio_key": "005100",
+      "note": "Yang buruk dan yang baik tidaklah sama meski banyaknya yang buruk memikatmu."
+    },
+    {
+      "id": "5:105",
+      "surah": "Al-Ma'idah",
+      "ayah": 105,
+      "tags": ["jaga diri", "fokus perbaikan", "hidayah", "mental", "iman"],
+      "audio_key": "005105",
+      "note": "Jagalah dirimu; kesesatan orang lain tidak membahayakanmu bila kamu mendapat petunjuk."
+    },
+    {
+      "id": "6:17",
+      "surah": "Al-An'am",
+      "ayah": 17,
+      "tags": ["kesulitan", "kebaikan", "maha kuasa", "tawakal", "harapan"],
+      "audio_key": "006017",
+      "note": "Tidak ada yang dapat menghilangkan kemudaratan selain Allah."
+    },
+    {
+      "id": "6:32",
+      "surah": "Al-An'am",
+      "ayah": 32,
+      "tags": ["dunia sementara", "senda gurau", "akhirat", "prioritas", "refleksi"],
+      "audio_key": "006032",
+      "note": "Kehidupan dunia hanyalah permainan; negeri akhirat lebih baik bagi yang bertakwa."
+    },
+    {
+      "id": "6:48",
+      "surah": "Al-An'am",
+      "ayah": 48,
+      "tags": ["perbaikan", "iman", "tenang", "takut", "sedih"],
+      "audio_key": "006048",
+      "note": "Siapa yang beriman dan mengadakan perbaikan tidak ada rasa takut dan sedih."
+    },
+    {
+      "id": "6:59",
+      "surah": "Al-An'am",
+      "ayah": 59,
+      "tags": ["kunci gaib", "ilmu allah", "daun jatuh", "muraqabah", "iman"],
+      "audio_key": "006059",
+      "note": "Tiada sehelai daun pun jatuh kecuali Allah mengetahuinya."
+    },
+    {
+      "id": "6:68",
+      "surah": "Al-An'am",
+      "ayah": 68,
+      "tags": ["lingkungan buruk", "pergaulan", "tinggalkan", "adab", "iman"],
+      "audio_key": "006068",
+      "note": "Berpalinglah dari majelis yang memperolok-olok ayat Allah."
+    },
+    {
+      "id": "6:82",
+      "surah": "Al-An'am",
+      "ayah": 82,
+      "tags": ["keamanan", "iman", "zalim", "tenang", "hidayah"],
+      "audio_key": "006082",
+      "note": "Orang beriman yang tidak mencampur imannya dengan kezaliman mendapat keamanan."
+    },
+    {
+      "id": "6:102",
+      "surah": "Al-An'am",
+      "ayah": 102,
+      "tags": ["pencipta", "pemelihara", "wakil", "tauhid", "tawakal"],
+      "audio_key": "006102",
+      "note": "Allah Pencipta segala sesuatu dan Pemelihara atas segala sesuatu."
+    },
+    {
+      "id": "6:108",
+      "surah": "Al-An'am",
+      "ayah": 108,
+      "tags": ["toleransi", "jangan mencaci", "sesembahan lain", "adab", "sosial"],
+      "audio_key": "006108",
+      "note": "Larangan memaki sesembahan selain Allah agar tidak memicu cacian balik."
+    },
+    {
+      "id": "6:116",
+      "surah": "Al-An'am",
+      "ayah": 116,
+      "tags": ["mayoritas", "prinsip", "prasangka", "kebenaran", "kritis"],
+      "audio_key": "006116",
+      "note": "Jangan ikut-ikutan mayoritas bila hanya berdasar prasangka tanpa kebenaran."
+    },
+    {
+      "id": "6:120",
+      "surah": "Al-An'am",
+      "ayah": 120,
+      "tags": ["dosa lahir batin", "muhasabah", "jauhi dosa", "pribadi", "takwa"],
+      "audio_key": "006120",
+      "note": "Tinggalkanlah dosa yang tampak maupun yang tersembunyi."
+    },
+    {
+      "id": "6:125",
+      "surah": "Al-An'am",
+      "ayah": 125,
+      "tags": ["lapang dada", "hidayah", "sesak", "iman", "doa"],
+      "audio_key": "006125",
+      "note": "Allah melapangkan dada orang yang dikehendaki mendapat petunjuk."
+    },
+    {
+      "id": "6:151",
+      "surah": "Al-An'am",
+      "ayah": 151,
+      "tags": ["wasiat", "orang tua", "miskin", "rezeki anak", "larangan"],
+      "audio_key": "006151",
+      "note": "Jauhi syirik, berbakti kepada orang tua, dan jangan takut miskin karena anak."
+    },
+    {
+      "id": "6:153",
+      "surah": "Al-An'am",
+      "ayah": 153,
+      "tags": ["jalan lurus", "jangan bercabang", "fokus", "hidayah", "takwa"],
+      "audio_key": "006153",
+      "note": "Ikutilah jalan yang lurus dan jangan mengikuti jalan-jalan yang memecah belah."
+    },
+    {
+      "id": "6:160",
+      "surah": "Al-An'am",
+      "ayah": 160,
+      "tags": ["balasan 10 kali", "kebaikan", "adil", "harapan", "amal"],
+      "audio_key": "006160",
+      "note": "Satu kebaikan dibalas sepuluh kali lipat; satu keburukan dibalas setimpal."
+    },
+    {
+      "id": "6:165",
+      "surah": "Al-An'am",
+      "ayah": 165,
+      "tags": ["derajat", "khalifah", "ujian nikmat", "tanggung jawab", "syukur"],
+      "audio_key": "006165",
+      "note": "Perbedaan derajat adalah ujian atas karunia yang diberikan."
+    },
+    {
+      "id": "7:26",
+      "surah": "Al-A'raf",
+      "ayah": 26,
+      "tags": ["pakaian takwa", "aurat", "adab berpakaian", "kesopanan", "akhlak"],
+      "audio_key": "007026",
+      "note": "Pakaian takwa adalah pakaian yang paling baik."
+    },
+    {
+      "id": "7:32",
+      "surah": "Al-A'raf",
+      "ayah": 32,
+      "tags": ["perhiasan", "rezeki baik", "halal", "estetika", "syukur"],
+      "audio_key": "007032",
+      "note": "Siapa yang mengharamkan perhiasan dan rezeki baik yang dikeluarkan Allah."
+    },
+    {
+      "id": "7:33",
+      "surah": "Al-A'raf",
+      "ayah": 33,
+      "tags": ["dosa keji", "zalim", "tanpa ilmu", "larangan", "akhlak"],
+      "audio_key": "007033",
+      "note": "Larangan perbuatan keji lahir-batin, dosa, kezaliman, syirik, dan bicara tanpa ilmu."
+    },
+    {
+      "id": "7:35",
+      "surah": "Al-A'raf",
+      "ayah": 35,
+      "tags": ["takwa", "perbaikan", "bebas takut", "tenang", "iman"],
+      "audio_key": "007035",
+      "note": "Siapa yang bertakwa dan memperbaiki diri tidak ada takut dan sedih."
+    },
+    {
+      "id": "7:42",
+      "surah": "Al-A'raf",
+      "ayah": 42,
+      "tags": ["kemampuan", "beban", "surga", "iman", "amal saleh"],
+      "audio_key": "007042",
+      "note": "Allah tidak membebani jiwa melainkan sesuai kesanggupannya."
+    },
+    {
+      "id": "7:55",
+      "surah": "Al-A'raf",
+      "ayah": 55,
+      "tags": ["adab doa", "rendah hati", "suara lembut", "khusyuk", "ibadah"],
+      "audio_key": "007055",
+      "note": "Berdoalah dengan rendah hati dan suara yang lembut."
+    },
+    {
+      "id": "7:96",
+      "surah": "Al-A'raf",
+      "ayah": 96,
+      "tags": ["berkah langit bumi", "takwa", "negeri", "rezeki", "iman"],
+      "audio_key": "007096",
+      "note": "Jika penduduk negeri beriman dan bertakwa, pintu berkah langit dan bumi akan dibuka."
+    },
+    {
+      "id": "7:179",
+      "surah": "Al-A'raf",
+      "ayah": 179,
+      "tags": ["lalai", "hati", "mata", "telinga", "refleksi"],
+      "audio_key": "007179",
+      "note": "Peringatan agar hati, mata, dan telinga digunakan untuk memahami kebenaran."
+    },
+    {
+      "id": "7:180",
+      "surah": "Al-A'raf",
+      "ayah": 180,
+      "tags": ["asmaul husna", "doa", "dzikir", "nama allah", "ibadah"],
+      "audio_key": "007180",
+      "note": "Milik Allah nama-nama terbaik; berdoalah dengan menyebutnya."
+    },
+    {
+      "id": "7:200",
+      "surah": "Al-A'raf",
+      "ayah": 200,
+      "tags": ["godaan setan", "taawudz", "perlindungan", "waswas", "dzikir"],
+      "audio_key": "007200",
+      "note": "Bila digoda bisikan setan, segeralah berlindung kepada Allah."
+    },
+    {
+      "id": "7:201",
+      "surah": "Al-A'raf",
+      "ayah": 201,
+      "tags": ["sadar", "godaan", "takwa", "waswas", "muhasabah"],
+      "audio_key": "007201",
+      "note": "Orang bertakwa segera sadar dan melihat jelas saat tertimpa pikiran buruk dari setan."
+    },
+    {
+      "id": "7:204",
+      "surah": "Al-A'raf",
+      "ayah": 204,
+      "tags": ["dengar quran", "diam", "rahmat", "adab", "tilawah"],
+      "audio_key": "007204",
+      "note": "Apabila dibacakan Al-Quran, dengarkan dan diamlah agar mendapat rahmat."
+    },
+    {
+      "id": "7:205",
+      "surah": "Al-A'raf",
+      "ayah": 205,
+      "tags": ["dzikir pagi petang", "rendah hati", "tenang", "lalai", "ibadah"],
+      "audio_key": "007205",
+      "note": "Ingatlah Allah dalam hatimu dengan rendah hati pada waktu pagi dan petang."
+    },
+    {
+      "id": "8:2",
+      "surah": "Al-Anfal",
+      "ayah": 2,
+      "tags": ["hati bergetar", "iman bertambah", "tawakal", "dzikir", "quran"],
+      "audio_key": "008002",
+      "note": "Ciri mukmin sejati: hati bergetar saat nama Allah disebut dan bertawakal."
+    },
+    {
+      "id": "8:24",
+      "surah": "Al-Anfal",
+      "ayah": 24,
+      "tags": ["panggilan hidup", "sambut seruan", "hati", "iman", "hijrah"],
+      "audio_key": "008024",
+      "note": "Penuhilah seruan Allah dan Rasul ketika menyerumu kepada apa yang menghidupkanmu."
+    },
+    {
+      "id": "8:45",
+      "surah": "Al-Anfal",
+      "ayah": 45,
+      "tags": ["teguh", "dzikir banyak", "ketenangan", "ujian", "iman"],
+      "audio_key": "008045",
+      "note": "Tetap teguh saat menghadapi tantangan dan perbanyak mengingat Allah."
+    },
+    {
+      "id": "9:20",
+      "surah": "At-Taubah",
+      "ayah": 20,
+      "tags": ["hijrah", "usaha", "derajat tinggi", "sukses", "iman"],
+      "audio_key": "009020",
+      "note": "Keutamaan beriman, berhijrah, dan berjuang dengan harta serta jiwa."
+    },
+    {
+      "id": "9:40",
+      "surah": "At-Taubah",
+      "ayah": 40,
+      "tags": ["jangan bersedih", "allah bersama kita", "tenang", "perlindungan", "tawakal"],
+      "audio_key": "009040",
+      "note": "Jangan bersedih; sesungguhnya Allah bersama kita."
+    },
+    {
+      "id": "9:72",
+      "surah": "At-Taubah",
+      "ayah": 72,
+      "tags": ["ridha terbesar", "surga", "keberuntungan", "harapan", "iman"],
+      "audio_key": "009072",
+      "note": "Keridaan Allah adalah kenikmatan terbesar."
+    },
+    {
+      "id": "9:103",
+      "surah": "At-Taubah",
+      "ayah": 103,
+      "tags": ["zakat", "membersihkan harta", "doa", "ketenangan", "ibadah"],
+      "audio_key": "009103",
+      "note": "Sedekah/zakat membersihkan dan menyucikan jiwa serta menjadi sebab doa."
+    },
+    {
+      "id": "9:104",
+      "surah": "At-Taubah",
+      "ayah": 104,
+      "tags": ["menerima taubat", "rahmat", "ampunan", "harapan", "dosa"],
+      "audio_key": "009104",
+      "note": "Allah menerima taubat hamba-hamba-Nya dan Maha Penerima Taubat."
+    },
+    {
+      "id": "9:111",
+      "surah": "At-Taubah",
+      "ayah": 111,
+      "tags": ["janji benar", "jual beli akhirat", "komitmen", "iman", "harapan"],
+      "audio_key": "009111",
+      "note": "Janji Allah yang benar atas pengorbanan di jalan-Nya."
+    },
+    {
+      "id": "9:117",
+      "surah": "At-Taubah",
+      "ayah": 117,
+      "tags": ["taubat", "kesulitan", "penyayang", "ampunan", "hijrah"],
+      "audio_key": "009117",
+      "note": "Allah menerima taubat setelah masa sulit dan ujian."
+    },
+    {
+      "id": "9:118",
+      "surah": "At-Taubah",
+      "ayah": 118,
+      "tags": ["lapang bumi", "sesak jiwa", "kembali kepada allah", "taubat", "harapan"],
+      "audio_key": "009118",
+      "note": "Saat bumi terasa sempit dan jiwa sesak, taubat membuka jalan kembali."
+    },
+    {
+      "id": "10:12",
+      "surah": "Yunus",
+      "ayah": 12,
+      "tags": ["keluh kesah", "sifat manusia", "bahaya", "refleksi", "muhasabah"],
+      "audio_key": "010012",
+      "note": "Sikap manusia saat tertimpa bahaya dan pentingnya mengingat Allah di segala waktu."
+    },
+    {
+      "id": "10:26",
+      "surah": "Yunus",
+      "ayah": 26,
+      "tags": ["kebaikan", "tambahan", "ridha", "surga", "harapan"],
+      "audio_key": "010026",
+      "note": "Balasan terbaik dan tambahan karunia bagi yang berbuat baik."
+    },
+    {
+      "id": "10:44",
+      "surah": "Yunus",
+      "ayah": 44,
+      "tags": ["tidak zalim", "keadilan", "diri sendiri", "muhasabah", "iman"],
+      "audio_key": "010044",
+      "note": "Allah tidak menzalimi manusia sedikit pun, tetapi manusia menzalimi dirinya sendiri."
+    },
+    {
+      "id": "10:58",
+      "surah": "Yunus",
+      "ayah": 58,
+      "tags": ["gembira", "karunia", "rahmat", "syukur", "quran"],
+      "audio_key": "010058",
+      "note": "Bergembiralah atas karunia dan rahmat Allah; itu lebih baik dari harta yang dikumpulkan."
+    },
+    {
+      "id": "10:64",
+      "surah": "Yunus",
+      "ayah": 64,
+      "tags": ["kabar gembira", "dunia akhirat", "janji allah", "tenang", "harapan"],
+      "audio_key": "010064",
+      "note": "Kabar gembira di kehidupan dunia dan akhirat bagi orang beriman."
+    },
+    {
+      "id": "11:3",
+      "surah": "Hud",
+      "ayah": 3,
+      "tags": ["istighfar", "taubat", "nikmat baik", "waktu", "harapan"],
+      "audio_key": "011003",
+      "note": "Mohonlah ampun kepada Tuhanmu lalu bertaubatlah kepada-Nya."
+    },
+    {
+      "id": "11:7",
+      "surah": "Hud",
+      "ayah": 7,
+      "tags": ["ujian amal", "kehidupan", "kematian", "kualitas", "muhasabah"],
+      "audio_key": "011007",
+      "note": "Penciptaan langit dan bumi untuk menguji siapa yang paling baik amalnya."
+    },
+    {
+      "id": "11:11",
+      "surah": "Hud",
+      "ayah": 11,
+      "tags": ["sabar", "amal saleh", "ampunan", "pahala besar", "ujian"],
+      "audio_key": "011011",
+      "note": "Pengecualian bagi yang sabar dan beramal saleh: ampunan dan pahala besar."
+    },
+    {
+      "id": "11:47",
+      "surah": "Hud",
+      "ayah": 47,
+      "tags": ["adab doa", "tidak tahu", "rahmat", "taubat", "rendah hati"],
+      "audio_key": "011047",
+      "note": "Berlindung kepada Allah agar tidak meminta sesuatu yang tidak diketahui ilmunya."
+    },
+    {
+      "id": "11:86",
+      "surah": "Hud",
+      "ayah": 86,
+      "tags": ["sisa halal", "rezeki", "tawakal", "dagang", "berkah"],
+      "audio_key": "011086",
+      "note": "Sisa rezeki yang halal dari Allah lebih baik bagimu."
+    },
+    {
+      "id": "12:12",
+      "surah": "Yusuf",
+      "ayah": 12,
+      "tags": ["penjagaan", "keluarga", "kepercayaan", "anak", "amanah"],
+      "audio_key": "012012",
+      "note": "Pelajaran tentang kasih sayang dan kewaspadaan dalam keluarga."
+    },
+    {
+      "id": "12:64",
+      "surah": "Yusuf",
+      "ayah": 64,
+      "tags": ["penjaga terbaik", "tawakal", "keluarga", "rahmat", "perlindungan"],
+      "audio_key": "012064",
+      "note": "Allah adalah sebaik-baik penjaga dan Maha Penyayang."
+    },
+    {
+      "id": "12:83",
+      "surah": "Yusuf",
+      "ayah": 83,
+      "tags": ["sabar indah", "harapan", "keluarga", "ujian", "tawakal"],
+      "audio_key": "012083",
+      "note": "Kesabaran yang baik disertai harapan akan pertemuan dan pertolongan Allah."
+    },
+    {
+      "id": "12:92",
+      "surah": "Yusuf",
+      "ayah": 92,
+      "tags": ["memaafkan", "tidak ada celaan", "ampunan", "damai", "konflik"],
+      "audio_key": "012092",
+      "note": "Pemaafan tulus tanpa mengungkit masa lalu."
+    },
+    {
+      "id": "13:21",
+      "surah": "Ar-Ra'd",
+      "ayah": 21,
+      "tags": ["silaturahmi", "takut hisab", "keluarga", "kerabat", "sosial"],
+      "audio_key": "013021",
+      "note": "Menyambung apa yang diperintahkan Allah untuk disambungkan."
+    },
+    {
+      "id": "13:22",
+      "surah": "Ar-Ra'd",
+      "ayah": 22,
+      "tags": ["sabar", "sedekah", "balas kebaikan", "ridha", "akhlak"],
+      "audio_key": "013022",
+      "note": "Bersabar demi ridha Allah, mendirikan shalat, berinfak, dan menolak buruk dengan baik."
+    },
+    {
+      "id": "13:23",
+      "surah": "Ar-Ra'd",
+      "ayah": 23,
+      "tags": ["keluarga saleh", "surga", "pasangan", "keturunan", "harapan"],
+      "audio_key": "013023",
+      "note": "Balasan surga bersama orang tua, pasangan, dan keturunan yang saleh."
+    },
+    {
+      "id": "13:24",
+      "surah": "Ar-Ra'd",
+      "ayah": 24,
+      "tags": ["salam", "sabar", "keselamatan", "harapan", "akhirat"],
+      "audio_key": "013024",
+      "note": "Salam keselamatan bagi mereka atas kesabaran yang dijalani."
+    },
+    {
+      "id": "14:5",
+      "surah": "Ibrahim",
+      "ayah": 5,
+      "tags": ["peringatan", "hari allah", "syukur", "sabar", "refleksi"],
+      "audio_key": "014005",
+      "note": "Mengingatkan pada hari-hari Allah; penuh tanda bagi yang sabar dan bersyukur."
+    },
+    {
+      "id": "14:8",
+      "surah": "Ibrahim",
+      "ayah": 8,
+      "tags": ["maha kaya", "maha terpuji", "mandiri", "tauhid", "syukur"],
+      "audio_key": "014008",
+      "note": "Allah Mahakaya dan Maha Terpuji; syukur hamba tidak menambah kekuasaan-Nya."
+    },
+    {
+      "id": "14:12",
+      "surah": "Ibrahim",
+      "ayah": 12,
+      "tags": ["tawakal", "petunjuk", "gangguan", "sabar", "iman"],
+      "audio_key": "014012",
+      "note": "Mengapa kami tidak bertawakal kepada Allah padahal Dia telah menunjukkan jalan."
+    },
+    {
+      "id": "14:24",
+      "surah": "Ibrahim",
+      "ayah": 24,
+      "tags": ["kalimat baik", "pohon kokoh", "akar kuat", "dakwah", "akhlak"],
+      "audio_key": "014024",
+      "note": "Perumpamaan kalimat yang baik seperti pohon berakar kuat dan bercabang tinggi."
+    },
+    {
+      "id": "14:27",
+      "surah": "Ibrahim",
+      "ayah": 27,
+      "tags": ["keteguhan", "ucapan teguh", "iman", "akhirat", "harapan"],
+      "audio_key": "014027",
+      "note": "Allah meneguhkan orang-orang beriman dengan ucapan yang teguh."
+    },
+    {
+      "id": "15:29",
+      "surah": "Al-Hijr",
+      "ayah": 29,
+      "tags": ["ruh", "penciptaan", "martabat", "refleksi", "tauhid"],
+      "audio_key": "015029",
+      "note": "Penghormatan atas penciptaan manusia dan tiupan ruh dari Allah."
+    },
+    {
+      "id": "15:87",
+      "surah": "Al-Hijr",
+      "ayah": 87,
+      "tags": ["al-fatihah", "tujuh ayat", "quran agung", "syukur", "ibadah"],
+      "audio_key": "015087",
+      "note": "Tujuh ayat yang diulang-ulang dan Al-Quran yang agung."
+    },
+    {
+      "id": "15:88",
+      "surah": "Al-Hijr",
+      "ayah": 88,
+      "tags": ["jangan silau harta", "rendah hati", "keluarga", "qanaah", "mental"],
+      "audio_key": "015088",
+      "note": "Jangan memanjangkan pandangan pada kenikmatan yang diberikan kepada sebagian orang."
+    },
+    {
+      "id": "15:98",
+      "surah": "Al-Hijr",
+      "ayah": 98,
+      "tags": ["tasbih", "sujud", "ibadah", "dzikir", "tenang"],
+      "audio_key": "015098",
+      "note": "Bertasbihlah dengan memuji Tuhanmu dan jadilah termasuk yang bersujud."
+    },
+    {
+      "id": "15:99",
+      "surah": "Al-Hijr",
+      "ayah": 99,
+      "tags": ["yakin", "istiqamah", "ibadah sampai akhir", "konsisten", "iman"],
+      "audio_key": "015099",
+      "note": "Sembahlah Tuhanmu sampai datang kepadamu yang diyakini (kematian)."
+    },
+    {
+      "id": "16:18",
+      "surah": "An-Nahl",
+      "ayah": 18,
+      "tags": ["nikmat", "tak terhitung", "pengampun", "syukur", "refleksi"],
+      "audio_key": "016018",
+      "note": "Nikmat Allah tidak dapat dihitung; Allah Maha Pengampun lagi Penyayang."
+    },
+    {
+      "id": "16:69",
+      "surah": "An-Nahl",
+      "ayah": 69,
+      "tags": ["lebah", "madu", "obat", "sains", "rezeki"],
+      "audio_key": "016069",
+      "note": "Dari perut lebah keluar minuman yang mengandung penawar bagi manusia."
+    },
+    {
+      "id": "16:91",
+      "surah": "An-Nahl",
+      "ayah": 91,
+      "tags": ["janji", "sumpah", "amanah", "komitmen", "integritas"],
+      "audio_key": "016091",
+      "note": "Penuhilah janji kepada Allah apabila kamu berjanji dan jangan membatalkannya."
+    },
+    {
+      "id": "16:92",
+      "surah": "An-Nahl",
+      "ayah": 92,
+      "tags": ["konsisten", "tidak mengurai benang", "amanah", "kerja", "disiplin"],
+      "audio_key": "016092",
+      "note": "Jangan seperti perempuan yang menguraikan benangnya setelah dipintal kuat."
+    },
+    {
+      "id": "16:95",
+      "surah": "An-Nahl",
+      "ayah": 95,
+      "tags": ["janji murah", "akhirat", "integritas", "dagang", "takwa"],
+      "audio_key": "016095",
+      "note": "Jangan menukar janji Allah dengan harga yang sedikit."
+    },
+    {
+      "id": "17:7",
+      "surah": "Al-Isra",
+      "ayah": 7,
+      "tags": ["kebaikan untuk diri", "keburukan untuk diri", "muhasabah", "tanggung jawab", "amal"],
+      "audio_key": "017007",
+      "note": "Jika berbuat baik, itu untuk dirimu; jika berbuat buruk, juga untuk dirimu."
+    },
+    {
+      "id": "17:11",
+      "surah": "Al-Isra",
+      "ayah": 11,
+      "tags": ["tergesa-gesa", "doa buruk", "emosi", "sabar", "refleksi"],
+      "audio_key": "017011",
+      "note": "Manusia sering tergesa-gesa mendoakan keburukan seperti mendoakan kebaikan."
+    },
+    {
+      "id": "17:15",
+      "surah": "Al-Isra",
+      "ayah": 15,
+      "tags": ["beban pribadi", "tanggung jawab", "adil", "akhirat", "iman"],
+      "audio_key": "017015",
+      "note": "Seseorang tidak akan memikul dosa orang lain."
+    },
+    {
+      "id": "17:25",
+      "surah": "Al-Isra",
+      "ayah": 25,
+      "tags": ["niat hati", "ampunan", "orang tua", "keluarga", "taubat"],
+      "audio_key": "017025",
+      "note": "Allah lebih mengetahui apa yang ada dalam hatimu; jika kamu baik, Dia Maha Pengampun."
+    },
+    {
+      "id": "17:29",
+      "surah": "Al-Isra",
+      "ayah": 29,
+      "tags": ["kikir", "boros", "keuangan", "seimbang", "nafkah"],
+      "audio_key": "017029",
+      "note": "Jangan belenggu tangan ke leher (kikir) dan jangan terlalu mengulurkan (boros)."
+    },
+    {
+      "id": "17:30",
+      "surah": "Al-Isra",
+      "ayah": 30,
+      "tags": ["melapangkan rezeki", "menyempitkan", "hikmah", "tawakal", "keuangan"],
+      "audio_key": "017030",
+      "note": "Allah melapangkan dan menyempitkan rezeki sesuai hikmah dan pengetahuan-Nya."
+    },
+    {
+      "id": "17:34",
+      "surah": "Al-Isra",
+      "ayah": 34,
+      "tags": ["harta yatim", "janji", "tanggung jawab", "amanah", "sosial"],
+      "audio_key": "017034",
+      "note": "Jaga harta anak yatim dan penuhilah janji; janji pasti dimintai pertanggungjawaban."
+    },
+    {
+      "id": "17:35",
+      "surah": "Al-Isra",
+      "ayah": 35,
+      "tags": ["timbangan lurus", "dagang", "jujur", "bisnis", "muamalah"],
+      "audio_key": "017035",
+      "note": "Sempurnakan takaran dan timbanglah dengan neraca yang lurus."
+    },
+    {
+      "id": "17:37",
+      "surah": "Al-Isra",
+      "ayah": 37,
+      "tags": ["sombong", "rendah hati", "adab jalan", "akhlak", "sosial"],
+      "audio_key": "017037",
+      "note": "Jangan berjalan di muka bumi dengan congkak."
+    },
+    {
+      "id": "17:78",
+      "surah": "Al-Isra",
+      "ayah": 78,
+      "tags": ["shalat", "waktu", "quran fajar", "disiplin", "ibadah"],
+      "audio_key": "017078",
+      "note": "Mendirikan shalat sejak tergelincir matahari hingga gelap malam dan bacaan fajar."
+    },
+    {
+      "id": "17:79",
+      "surah": "Al-Isra",
+      "ayah": 79,
+      "tags": ["tahajud", "malam", "maqam mahmud", "ibadah", "semangat"],
+      "audio_key": "017079",
+      "note": "Bangunlah pada sebagian malam untuk shalat tahajud sebagai ibadah tambahan."
+    },
+    {
+      "id": "17:80",
+      "surah": "Al-Isra",
+      "ayah": 80,
+      "tags": ["doa masuk keluar", "kebenaran", "pertolongan", "kerja", "amanah"],
+      "audio_key": "017080",
+      "note": "Doa memohon pintu masuk dan pintu keluar yang penuh kebenaran serta pertolongan."
+    },
+    {
+      "id": "17:81",
+      "surah": "Al-Isra",
+      "ayah": 81,
+      "tags": ["kebenaran menang", "kebatilan lenyap", "keadilan", "harapan", "iman"],
+      "audio_key": "017081",
+      "note": "Kebenaran telah datang dan kebatilan pasti lenyap."
+    },
+    {
+      "id": "18:13",
+      "surah": "Al-Kahf",
+      "ayah": 13,
+      "tags": ["pemuda iman", "petunjuk", "hijrah", "keteguhan", "kisah"],
+      "audio_key": "018013",
+      "note": "Kisah pemuda beriman yang teguh pada kebenaran dan ditambah petunjuknya."
+    },
+    {
+      "id": "18:14",
+      "surah": "Al-Kahf",
+      "ayah": 14,
+      "tags": ["menguatkan hati", "tauhid", "keberanian", "iman", "keteguhan"],
+      "audio_key": "018014",
+      "note": "Mengikat hati agar tetap teguh menyembah Allah."
+    },
+    {
+      "id": "18:19",
+      "surah": "Al-Kahf",
+      "ayah": 19,
+      "tags": ["rezeki halal", "lemah lembut", "waspada", "musyawarah", "sosial"],
+      "audio_key": "018019",
+      "note": "Mencari rezeki yang paling baik dan bersikap lemah lembut dalam urusan."
+    },
+    {
+      "id": "18:39",
+      "surah": "Al-Kahf",
+      "ayah": 39,
+      "tags": ["masyaallah", "tidak ada daya", "syukur", "harta", "tawakal"],
+      "audio_key": "018039",
+      "note": "Mengembalikan segala nikmat dan kekuatan kepada Allah."
+    },
+    {
+      "id": "18:45",
+      "surah": "Al-Kahf",
+      "ayah": 45,
+      "tags": ["dunia fana", "hujan", "refleksi", "perumpamaan", "muhasabah"],
+      "audio_key": "018045",
+      "note": "Perumpamaan kehidupan dunia seperti air hujan yang menyuburkan lalu mengering."
+    },
+    {
+      "id": "18:49",
+      "surah": "Al-Kahf",
+      "ayah": 49,
+      "tags": ["catatan amal", "kecil besar", "hisab", "keadilan", "akhirat"],
+      "audio_key": "018049",
+      "note": "Tidak ada amal kecil maupun besar yang terlewat dari catatan."
+    },
+    {
+      "id": "18:107",
+      "surah": "Al-Kahf",
+      "ayah": 107,
+      "tags": ["firdaus", "iman", "amal saleh", "harapan", "akhirat"],
+      "audio_key": "018107",
+      "note": "Surga Firdaus sebagai tempat tinggal bagi yang beriman dan beramal saleh."
+    },
+    {
+      "id": "19:4",
+      "surah": "Maryam",
+      "ayah": 4,
+      "tags": ["doa tua", "tidak kecewa", "keluarga", "harapan", "ibadah"],
+      "audio_key": "019004",
+      "note": "Doa Nabi Zakariya yang tidak pernah kecewa dalam memohon kepada Allah."
+    },
+    {
+      "id": "19:7",
+      "surah": "Maryam",
+      "ayah": 7,
+      "tags": ["kabar gembira", "anak", "doa", "keluarga", "harapan"],
+      "audio_key": "019007",
+      "note": "Kabar gembira pengabulan doa keturunan."
+    },
+    {
+      "id": "19:30",
+      "surah": "Maryam",
+      "ayah": 30,
+      "tags": ["hamba allah", "kitab", "nabi", "tauhid", "iman"],
+      "audio_key": "019030",
+      "note": "Penegasan kehambaan dan amanah kenabian."
+    },
+    {
+      "id": "19:31",
+      "surah": "Maryam",
+      "ayah": 31,
+      "tags": ["berkah", "shalat", "zakat", "istiqamah", "ibadah"],
+      "audio_key": "019031",
+      "note": "Keberkahan hidup yang diiringi shalat dan zakat."
+    },
+    {
+      "id": "19:32",
+      "surah": "Maryam",
+      "ayah": 32,
+      "tags": ["bakti ibu", "tidak sombong", "rendah hati", "keluarga", "akhlak"],
+      "audio_key": "019032",
+      "note": "Berbakti kepada ibu dan tidak berlaku sombong serta celaka."
+    },
+    {
+      "id": "20:26",
+      "surah": "Taha",
+      "ayah": 26,
+      "tags": ["mudahkan urusan", "doa", "kerja", "target", "harapan"],
+      "audio_key": "020026",
+      "note": "Doa memohon agar urusan dimudahkan."
+    },
+    {
+      "id": "20:28",
+      "surah": "Taha",
+      "ayah": 28,
+      "tags": ["paham ucapan", "komunikasi", "dakwah", "kejelasan", "adab"],
+      "audio_key": "020028",
+      "note": "Doa agar lawan bicara memahami perkataan dengan jelas."
+    },
+    {
+      "id": "20:46",
+      "surah": "Taha",
+      "ayah": 46,
+      "tags": ["jangan takut", "bersama kalian", "mendengar", "melihat", "tenang"],
+      "audio_key": "020046",
+      "note": "Jangan takut; sesungguhnya Aku bersama kamu berdua."
+    },
+    {
+      "id": "20:124",
+      "surah": "Taha",
+      "ayah": 124,
+      "tags": ["kehidupan sempit", "jauh dari dzikir", "gelisah", "refleksi", "peringatan"],
+      "audio_key": "020124",
+      "note": "Berpaling dari peringatan Allah membawa kehidupan yang sempit."
+    },
+    {
+      "id": "21:73",
+      "surah": "Al-Anbiya",
+      "ayah": 73,
+      "tags": ["bersegera kebaikan", "doa", "shalat", "zakat", "ibadah"],
+      "audio_key": "021073",
+      "note": "Bersegera dalam kebaikan, berdoa penuh harap-cemas, dan khusyuk."
+    },
+    {
+      "id": "21:84",
+      "surah": "Al-Anbiya",
+      "ayah": 84,
+      "tags": ["mengabulkan doa", "keluarga", "rahmat", "ujian", "harapan"],
+      "audio_key": "021084",
+      "note": "Pengabulan doa, pemulihan keluarga, dan limpahan rahmat."
+    },
+    {
+      "id": "21:89",
+      "surah": "Al-Anbiya",
+      "ayah": 89,
+      "tags": ["doa keturunan", "ahli waris terbaik", "keluarga", "harapan", "ibadah"],
+      "audio_key": "021089",
+      "note": "Doa Nabi Zakariya: jangan biarkan aku hidup seorang diri."
+    },
+    {
+      "id": "22:30",
+      "surah": "Al-Hajj",
+      "ayah": 30,
+      "tags": ["kehormatan allah", "halal", "jauhi syirik", "takwa", "ibadah"],
+      "audio_key": "022030",
+      "note": "Mengagungkan syiar Allah dan menjaga batas-batas yang diharamkan."
+    },
+    {
+      "id": "22:32",
+      "surah": "Al-Hajj",
+      "ayah": 32,
+      "tags": ["syiar allah", "takwa hati", "hormat", "ibadah", "akhlak"],
+      "audio_key": "022032",
+      "note": "Mengagungkan syiar Allah berasal dari ketakwaan hati."
+    },
+    {
+      "id": "22:37",
+      "surah": "Al-Hajj",
+      "ayah": 37,
+      "tags": ["takwa yang sampai", "ikhlas", "kurban", "ibadah", "niat"],
+      "audio_key": "022037",
+      "note": "Bukan daging atau darahnya yang sampai kepada Allah, melainkan ketakwaanmu."
+    },
+    {
+      "id": "23:2",
+      "surah": "Al-Mu'minun",
+      "ayah": 2,
+      "tags": ["khusyuk", "shalat", "fokus", "ibadah", "tenang"],
+      "audio_key": "023002",
+      "note": "Ciri mukmin yang beruntung: khusyuk dalam shalatnya."
+    },
+    {
+      "id": "23:3",
+      "surah": "Al-Mu'minun",
+      "ayah": 3,
+      "tags": ["menjauhi sia-sia", "produktif", "fokus", "adab", "waktu"],
+      "audio_key": "023003",
+      "note": "Berpaling dari perbuatan dan perkataan yang tidak bermanfaat."
+    },
+    {
+      "id": "23:4",
+      "surah": "Al-Mu'minun",
+      "ayah": 4,
+      "tags": ["zakat", "aktif", "sedekah", "sosial", "ibadah"],
+      "audio_key": "023004",
+      "note": "Menunaikan zakat sebagai bukti kepedulian dan penyucian."
+    },
+    {
+      "id": "23:8",
+      "surah": "Al-Mu'minun",
+      "ayah": 8,
+      "tags": ["amanah", "janji", "jujur", "integritas", "sosial"],
+      "audio_key": "023008",
+      "note": "Memelihara amanah dan menepati janji."
+    },
+    {
+      "id": "23:9",
+      "surah": "Al-Mu'minun",
+      "ayah": 9,
+      "tags": ["menjaga shalat", "disiplin", "konsisten", "ibadah", "waktu"],
+      "audio_key": "023009",
+      "note": "Menjaga waktu dan pelaksanaan shalat dengan konsisten."
+    },
+    {
+      "id": "23:60",
+      "surah": "Al-Mu'minun",
+      "ayah": 60,
+      "tags": ["hati bergetar", "takut lalai", "muraqabah", "amal", "rendah hati"],
+      "audio_key": "023060",
+      "note": "Memberi apa yang diberikan dengan hati yang takut belum diterima."
+    },
+    {
+      "id": "24:2",
+      "surah": "An-Nur",
+      "ayah": 2,
+      "tags": ["kehormatan", "hukum", "kasihan", "disiplin", "sosial"],
+      "audio_key": "024002",
+      "note": "Ketegasan menjaga kehormatan keluarga dan ketertiban sosial."
+    },
+    {
+      "id": "24:26",
+      "surah": "An-Nur",
+      "ayah": 26,
+      "tags": ["jodoh", "kesucian", "pasangan", "pernikahan", "harapan"],
+      "audio_key": "024026",
+      "note": "Prinsip kesucian dan kesepadanan dalam rumah tangga."
+    },
+    {
+      "id": "24:36",
+      "surah": "An-Nur",
+      "ayah": 36,
+      "tags": ["masjid", "dzikir pagi petang", "jual beli tak melalaikan", "ibadah", "dagang"],
+      "audio_key": "024036",
+      "note": "Perdagangan dan jual beli tidak melalaikan mereka dari dzikir, shalat, dan zakat."
+    },
+    {
+      "id": "24:37",
+      "surah": "An-Nur",
+      "ayah": 37,
+      "tags": ["takut kiamat", "bisnis berkah", "shalat", "zakat", "integritas"],
+      "audio_key": "024037",
+      "note": "Orang-orang yang tidak dilalaikan harta dan transaksi dari mengingat Allah."
+    },
+    {
+      "id": "25:58",
+      "surah": "Al-Furqan",
+      "ayah": 58,
+      "tags": ["tawakal", "yang hidup tak mati", "tasbih", "tenang", "iman"],
+      "audio_key": "025058",
+      "note": "Bertawakallah kepada Yang Maha Hidup dan tidak pernah mati."
+    },
+    {
+      "id": "25:65",
+      "surah": "Al-Furqan",
+      "ayah": 65,
+      "tags": ["doa azab", "ibadurrahman", "takut", "harapan", "akhirat"],
+      "audio_key": "025065",
+      "note": "Doa memohon dijauhkan dari azab Jahanam."
+    },
+    {
+      "id": "25:66",
+      "surah": "Al-Furqan",
+      "ayah": 66,
+      "tags": ["tempat tinggal", "peringatan", "akhirat", "muhasabah", "iman"],
+      "audio_key": "025066",
+      "note": "Pengingat tentang seburuk-buruk tempat menetap dan kediaman."
+    },
+    {
+      "id": "25:68",
+      "surah": "Al-Furqan",
+      "ayah": 68,
+      "tags": ["tauhid", "kehormatan jiwa", "taubat", "ampunan", "harapan"],
+      "audio_key": "025068",
+      "note": "Menjauhi syirik, pembunuhan tanpa hak, dan zina; taubat mengubah keburukan."
+    },
+    {
+      "id": "25:70",
+      "surah": "Al-Furqan",
+      "ayah": 70,
+      "tags": ["taubat", "iman", "amal saleh", "ampunan", "harapan"],
+      "audio_key": "025070",
+      "note": "Pintu taubat terbuka luas bagi yang bertobat, beriman, dan beramal saleh."
+    },
+    {
+      "id": "25:71",
+      "surah": "Al-Furqan",
+      "ayah": 71,
+      "tags": ["kembali kepada allah", "taubat tulus", "harapan", "iman", "ibadah"],
+      "audio_key": "025071",
+      "note": "Siapa yang bertaubat dan beramal saleh sungguh telah kembali kepada Allah."
+    },
+    {
+      "id": "25:73",
+      "surah": "Al-Furqan",
+      "ayah": 73,
+      "tags": ["tidak tuli buta", "tadabbur", "perhatian", "belajar", "adab"],
+      "audio_key": "025073",
+      "note": "Tidak bersikap acuh tak acuh terhadap ayat-ayat Tuhan mereka."
+    },
+    {
+      "id": "25:75",
+      "surah": "Al-Furqan",
+      "ayah": 75,
+      "tags": ["salam", "kedudukan tinggi", "sabar", "keluarga", "harapan"],
+      "audio_key": "025075",
+      "note": "Balasan kedudukan tinggi dan salam penghormatan atas kesabaran mereka."
+    },
+    {
+      "id": "26:78",
+      "surah": "Ash-Shu'ara",
+      "ayah": 78,
+      "tags": ["menciptakan", "hidayah", "tauhid", "petunjuk", "syukur"],
+      "audio_key": "026078",
+      "note": "Dialah yang menciptakan dan memberi petunjuk."
+    },
+    {
+      "id": "26:79",
+      "surah": "Ash-Shu'ara",
+      "ayah": 79,
+      "tags": ["makan minum", "rezeki", "syukur", "tawakal", "nikmat"],
+      "audio_key": "026079",
+      "note": "Dialah yang memberi makan dan minum."
+    },
+    {
+      "id": "26:81",
+      "surah": "Ash-Shu'ara",
+      "ayah": 81,
+      "tags": ["mati hidup", "kekuasaan", "takdir", "iman", "akhirat"],
+      "audio_key": "026081",
+      "note": "Dialah yang mematikan lalu menghidupkan kembali."
+    },
+    {
+      "id": "26:83",
+      "surah": "Ash-Shu'ara",
+      "ayah": 83,
+      "tags": ["doa hikmah", "orang saleh", "harapan", "ibadah", "iman"],
+      "audio_key": "026083",
+      "note": "Doa memohon hikmah dan dipertemukan dengan orang-orang saleh."
+    },
+    {
+      "id": "27:40",
+      "surah": "An-Naml",
+      "ayah": 40,
+      "tags": ["ujian syukur", "nikmat", "kufur", "muhasabah", "syukur"],
+      "audio_key": "027040",
+      "note": "Karunia adalah ujian: apakah bersyukur atau mengingkari."
+    },
+    {
+      "id": "27:59",
+      "surah": "An-Naml",
+      "ayah": 59,
+      "tags": ["pujian", "pilihan allah", "tauhid", "syukur", "iman"],
+      "audio_key": "027059",
+      "note": "Segala puji bagi Allah dan kesejahteraan atas hamba-hamba pilihan-Nya."
+    },
+    {
+      "id": "28:16",
+      "surah": "Al-Qasas",
+      "ayah": 16,
+      "tags": ["mengaku salah", "istighfar", "taubat", "ampunan", "dosa"],
+      "audio_key": "028016",
+      "note": "Doa pengakuan kezaliman diri dan permohonan ampunan."
+    },
+    {
+      "id": "28:21",
+      "surah": "Al-Qasas",
+      "ayah": 21,
+      "tags": ["selamat", "doa perlindungan", "kaum zalim", "takut", "tawakal"],
+      "audio_key": "028021",
+      "note": "Doa memohon keselamatan dari kaum yang zalim."
+    },
+    {
+      "id": "28:83",
+      "surah": "Al-Qasas",
+      "ayah": 83,
+      "tags": ["rendah hati", "tidak sombong", "akhirat", "takwa", "akhlak"],
+      "audio_key": "028083",
+      "note": "Negeri akhirat diperuntukkan bagi yang tidak menyombongkan diri dan tidak berbuat kerusakan."
+    },
+    {
+      "id": "29:46",
+      "surah": "Al-'Ankabut",
+      "ayah": 46,
+      "tags": ["adab debat", "terbaik", "toleransi", "komunikasi", "sosial"],
+      "audio_key": "029046",
+      "note": "Berdiskusi dan berdebatlah dengan cara yang paling baik."
+    },
+    {
+      "id": "29:62",
+      "surah": "Al-'Ankabut",
+      "ayah": 62,
+      "tags": ["rezeki", "lapang sempit", "ilmu", "tawakal", "keuangan"],
+      "audio_key": "029062",
+      "note": "Allah melapangkan dan membatasi rezeki bagi siapa yang Dia kehendaki."
+    }
+  ]
+}
