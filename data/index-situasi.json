@@ -6079,6 +6079,216 @@
       "surah": "Ta-Ha",
       "ayat": "20:46",
       "catatan": "Ingat bahwa kamu tidak memikul tugas berat itu sendirian."
+    },
+    {
+      "id": "wave-l-dada-sempit",
+      "judul": "Beban pikiran terasa menghimpit dada",
+      "situasi": "dada sesak beban berat pikiran penuh tekanan",
+      "tags": [
+        "lapang",
+        "tenang",
+        "ringan",
+        "refleksi"
+      ],
+      "surah": "Asy-Syarh",
+      "ayat": "94:1-2",
+      "catatan": "Lepaskan ketegangan sejenak; tidak semua beban harus diurai dalam satu jam."
+    },
+    {
+      "id": "wave-l-jangan-minder",
+      "judul": "Merasa kalah langkah dan ingin menyerah",
+      "situasi": "minder down patah semangat kalah saing",
+      "tags": [
+        "semangat",
+        "iman",
+        "teguh",
+        "bangkit"
+      ],
+      "surah": "Ali 'Imran",
+      "ayat": "3:139",
+      "catatan": "Jangan biarkan kelelahan sesaat meruntuhkan keyakinan yang sudah dibangun."
+    },
+    {
+      "id": "wave-l-hati-gelisah",
+      "judul": "Sulit tidur karena overthinking malam hari",
+      "situasi": "overthinking gelisah cemas susah tidur dzikir",
+      "tags": [
+        "dzikir",
+        "tenang",
+        "damai",
+        "ingat"
+      ],
+      "surah": "Ar-Ra'd",
+      "ayat": "13:28",
+      "catatan": "Kembalikan fokus ke dzikir singkat sebelum menutup mata."
+    },
+    {
+      "id": "wave-l-dekat-doa",
+      "judul": "Merasa doa belum juga terjawab",
+      "situasi": "doa tertunda merasa jauh putus asa",
+      "tags": [
+        "doa",
+        "dekat",
+        "harap",
+        "sabar"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:186",
+      "catatan": "Kedekatan Allah tidak dibatasi jarak; teruskan mengetuk pintu doa."
+    },
+    {
+      "id": "wave-l-harap-cemas",
+      "judul": "Meminta pertolongan dengan rasa takut bercampur harap",
+      "situasi": "berdoa cemas takut harap rahmat",
+      "tags": [
+        "doa",
+        "khauf",
+        "raja",
+        "tenang"
+      ],
+      "surah": "Al-A'raf",
+      "ayat": "7:56",
+      "catatan": "Doa yang tulus memadukan rasa hormat, harap, dan ketertiban batin."
+    },
+    {
+      "id": "wave-m-musyawarah",
+      "judul": "Bingung mengambil keputusan bersama tim atau keluarga",
+      "situasi": "keputusan buntu musyawarah diskusi urusan bersama",
+      "tags": [
+        "musyawarah",
+        "sepakat",
+        "adil",
+        "bijak"
+      ],
+      "surah": "Asy-Syura",
+      "ayat": "42:38",
+      "catatan": "Buka ruang diskusi yang sehat agar keputusan lebih kuat dan minim penyesalan."
+    },
+    {
+      "id": "wave-m-menahan-marah",
+      "judul": "Ingin membalas ucapan kasar saat rapat atau chat",
+      "situasi": "marah emosi membalas chat kasar maaf",
+      "tags": [
+        "maaf",
+        "marah",
+        "ihsan",
+        "tenang"
+      ],
+      "surah": "Ali 'Imran",
+      "ayat": "3:134",
+      "catatan": "Menahan reaksi pertama sering menyelamatkan hubungan yang berharga."
+    },
+    {
+      "id": "wave-m-pintu-maaf",
+      "judul": "Sulit memaafkan kesalahan yang berulang",
+      "situasi": "dendam sakit hati sulit memaafkan",
+      "tags": [
+        "maaf",
+        "lapang",
+        "adab",
+        "damai"
+      ],
+      "surah": "Al-A'raf",
+      "ayat": "7:199",
+      "catatan": "Memaafkan bukan melupakan fakta, melainkan membebaskan hati dari racun."
+    },
+    {
+      "id": "wave-m-tetap-berbagi",
+      "judul": "Kecewa pada kerabat tapi tetap ingin menolong",
+      "situasi": "kecewa keluarga tetap bantu nafkah silaturahmi",
+      "tags": [
+        "silaturahmi",
+        "maaf",
+        "dermawan",
+        "ikhlas"
+      ],
+      "surah": "An-Nur",
+      "ayat": "24:22",
+      "catatan": "Pilih kebaikan yang lebih besar jika memang mampu menanggungnya."
+    },
+    {
+      "id": "wave-m-berbuat-baik",
+      "judul": "Berinteraksi dengan orang yang berbeda pandangan",
+      "situasi": "beda pendapat toleransi adil bermuamalah",
+      "tags": [
+        "adil",
+        "toleransi",
+        "akhlak",
+        "damai"
+      ],
+      "surah": "Al-Mumtahanah",
+      "ayat": "60:8",
+      "catatan": "Bersikap adil dan santun tetap menjadi standar selama tidak memusuhi."
+    },
+    {
+      "id": "wave-n-murni-niat",
+      "judul": "Kerja keras terasa hampa karena mencari pujian",
+      "situasi": "riya ingin dipuji lelah niat kerja",
+      "tags": [
+        "ikhlas",
+        "niat",
+        "ibadah",
+        "lurus"
+      ],
+      "surah": "Al-Bayyinah",
+      "ayat": "98:5",
+      "catatan": "Luruskan kembali niat di awal agar lelahnya bernilai ibadah."
+    },
+    {
+      "id": "wave-n-syukur-naik",
+      "judul": "Merasa hasil usaha stagnan dan kurang cukup",
+      "situasi": "syukur kurang cukup usaha stagnan rezeki",
+      "tags": [
+        "syukur",
+        "nikmat",
+        "tambah",
+        "qanaah"
+      ],
+      "surah": "Ibrahim",
+      "ayat": "14:7",
+      "catatan": "Syukur yang aktif membuka kepekaan pada peluang yang sering terlewat."
+    },
+    {
+      "id": "wave-n-ingat-kembali",
+      "judul": "Lupa bersyukur di tengah kesibukan harian",
+      "situasi": "sibuk lupa bersyukur ingat nikmat",
+      "tags": [
+        "syukur",
+        "dzikir",
+        "sadar",
+        "tenang"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:152",
+      "catatan": "Jeda sebentar untuk menyebut nikmat membantu menjaga pijakan."
+    },
+    {
+      "id": "wave-n-bela-agama",
+      "judul": "Ragu apakah langkah kebaikan akan ditolong",
+      "situasi": "pertolongan ragu langkah kebaikan diteguhkan",
+      "tags": [
+        "pertolongan",
+        "teguh",
+        "iman",
+        "yakin"
+      ],
+      "surah": "Muhammad",
+      "ayat": "47:7",
+      "catatan": "Pertolongan hadir seiring kesungguhan menjaga prinsip."
+    },
+    {
+      "id": "wave-n-solid-tim",
+      "judul": "Tim atau keluarga rawan pecah saat tertekan",
+      "situasi": "konflik tim pecah belah solid persatuan",
+      "tags": [
+        "persatuan",
+        "sabar",
+        "solid",
+        "kekuatan"
+      ],
+      "surah": "Al-Anfal",
+      "ayat": "8:46",
+      "catatan": "Jaga kekompakan dan kesabaran agar tidak mudah tumbang dari dalam."
     }
   ]
 }
