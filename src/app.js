@@ -84,7 +84,9 @@ function rtBuildQariUrl(surah, ayah, fallbackUrl) {
   const sPad = String(Math.min(114, Math.max(1, Number(surah) || 1))).padStart(3, "0");
   const aPad = String(Math.max(1, Number(ayah) || 1)).padStart(3, "0");
   if (base.includes("{surah}") || base.includes("{ayah}")) {
-    return base.replace("{surah}", sPad).replace("{ayah}", aPad);
+    return base
+      .replaceAll("{surah}", sPad)
+      .replaceAll("{ayah}", aPad);
   }
   return `${base.replace(/\/+$/, "")}/${sPad}${aPad}.mp3`;
 }
