@@ -242,7 +242,12 @@ async function init() {
       `Siap. ${state.entries.length} indeks situasi${totalAliases ? ` • ${totalAliases} alias sinonim` : ""}${totalSurah ? ` • ${totalSurah} surah siap lazy-load` : ""}.`
     );
     if (state.entries.length) {
-      state.candidates = [state.entries[0]];
+      try {
+        const fatihahRange = await resolveRangeVerse("1", 1, 7);
+        state.candidates = [fatihahRange];
+      } catch {
+        state.candidates = [state.entries[0]];
+      }
       state.activeIndex = 0;
       await renderActiveVerse();
     }
