@@ -761,7 +761,33 @@ function applyTenantAudioOptions(cfg) {
     });
     sel.addEventListener("change", () => {
       window.__RT_TENANT__.selectedQari = sel.value;
-      rtPlayTenantSelection(audioEl);
+      const activeAudio = audioEl || document.getElementById("audioPlayer") || document.querySelector("audio");
+      const curId = (typeof state !== "undefined" && state.candidates && state.candidates[state.activeIndex]?.id) || "1:1";
+      const rangeMatch = String(curId).match(/^(\d+):(\d+)-(\d+)$/);
+      if (rangeMatch && typeof state !== "undefined") {
+        const sNum = Number(rangeMatch[1]);
+        const sPad = String(sNum).padStart(3, "0");
+        const startA = Number(rangeMatch[2]);
+        const endA = Number(rangeMatch[3]);
+        state.rangeAudioQueue = [];
+        for (let a = startA; a <= endA; a++) {
+          const fb = `${AUDIO_CDN_BASE}/${sPad}${String(a).padStart(3, "0")}.mp3`;
+          state.rangeAudioQueue.push(typeof rtBuildQariUrl === "function" ? rtBuildQariUrl(sNum, a, fb) : fb);
+        }
+        state.rangeAudioIdx = 0;
+        if (activeAudio && state.rangeAudioQueue[0]) {
+          const wasPlaying = !activeAudio.paused;
+          activeAudio.dataset.rtSwitchingQari = "1";
+          activeAudio.src = state.rangeAudioQueue[0];
+          activeAudio.load();
+          if (wasPlaying) activeAudio.play().catch(() => {});
+          setTimeout(() => { delete activeAudio.dataset.rtSwitchingQari; }, 1200);
+        }
+        return;
+      }
+      if (typeof rtPlayTenantSelection === "function") {
+        rtPlayTenantSelection(activeAudio);
+      }
     });
     lbl.appendChild(sel);
     box.appendChild(lbl);
