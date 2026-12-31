@@ -37,6 +37,9 @@ const FALLBACK_TAG_PRIORITY = [
 ];
 
 const WAVE_PRIORITY = {
+  k: 44,
+  j: 40,
+  i: 36,
   h: 32,
   g: 28,
   f: 24,
@@ -51,10 +54,10 @@ function getWavePriority(entry) {
   const id = String(entry?.id || "").toLowerCase();
   const waveField = String(entry?.wave || entry?.gelombang || "").toLowerCase();
 
-  let match = id.match(/^wave[-_]?([a-h])(?:[-_]|$)/);
+  let match = id.match(/^wave[-_]?([a-k])(?:[-_]|$)/);
   if (match) return WAVE_PRIORITY[match[1]] || 0;
 
-  match = waveField.match(/^([a-h])$/);
+  match = waveField.match(/^([a-k])$/);
   if (match) return WAVE_PRIORITY[match[1]] || 0;
 
   // Fallback jika entri A-H memakai judul/situasi/catatan tanpa prefix id wave-*

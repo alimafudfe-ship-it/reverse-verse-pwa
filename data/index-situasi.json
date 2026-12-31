@@ -5869,6 +5869,216 @@
       "surah": "Fussilat",
       "ayat": "41:30",
       "catatan": "Pertahankan porsi kecil yang rutin daripada memaksakan target besar."
+    },
+    {
+      "id": "wave-i-batas-mampu",
+      "judul": "Merasa ujian melampaui kapasitas diri",
+      "situasi": "ujian berat tidak sanggup kewalahan batas kemampuan",
+      "tags": [
+        "iman",
+        "ujian",
+        "kapasitas",
+        "doa"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:286",
+      "catatan": "Setiap beban yang datang sudah diukur; pecah masalah menjadi langkah kecil."
+    },
+    {
+      "id": "wave-i-pembuktian-iman",
+      "judul": "Lelah diuji saat berusaha tetap lurus",
+      "situasi": "diuji iman capek bertahan belum kelihatan hasil",
+      "tags": [
+        "iman",
+        "ujian",
+        "sabar",
+        "proses"
+      ],
+      "surah": "Al-Ankabut",
+      "ayat": "29:2",
+      "catatan": "Ujian bukan tanda ditinggalkan, melainkan proses penguatan pijakan."
+    },
+    {
+      "id": "wave-i-cukup-allah",
+      "judul": "Ditekan kabar buruk dan ancaman sekitar",
+      "situasi": "takut ancaman tekanan orang banyak cemas",
+      "tags": [
+        "tawakal",
+        "perlindungan",
+        "tenang",
+        "iman"
+      ],
+      "surah": "Ali 'Imran",
+      "ayat": "3:173",
+      "catatan": "Kembalikan sandaran utama pada Allah agar keputusan tidak dikendalikan takut."
+    },
+    {
+      "id": "wave-i-jalan-keluar",
+      "judul": "Buntu menghadapi masalah berlarut",
+      "situasi": "jalan buntu masalah panjang bingung arah",
+      "tags": [
+        "solusi",
+        "takwa",
+        "tawakal",
+        "lapang"
+      ],
+      "surah": "At-Talaq",
+      "ayat": "65:3",
+      "catatan": "Jaga integritas saat sempit; pintu keluar sering datang dari arah tak terduga."
+    },
+    {
+      "id": "wave-i-lapang-dada",
+      "judul": "Dada sesak memikirkan hari esok",
+      "situasi": "sesak dada cemas masa depan gelisah",
+      "tags": [
+        "lapang",
+        "kemudahan",
+        "harapan",
+        "tenang"
+      ],
+      "surah": "Asy-Syarh",
+      "ayat": "94:5-6",
+      "catatan": "Kesempitan bersifat sementara; tarik napas dan fokus pada satu tugas hari ini."
+    },
+    {
+      "id": "wave-j-tepati-janji",
+      "judul": "Berat menepati komitmen yang sudah terucap",
+      "situasi": "komitmen janji berat mundur tanggung jawab",
+      "tags": [
+        "janji",
+        "jujur",
+        "komitmen",
+        "amanah"
+      ],
+      "surah": "Al-Ahzab",
+      "ayat": "33:23",
+      "catatan": "Konsistensi pada janji kecil membangun kepercayaan jangka panjang."
+    },
+    {
+      "id": "wave-j-akad-terjaga",
+      "judul": "Tergoda membatalkan kesepakatan sepihak",
+      "situasi": "kesepakatan kontrak ragu ingkar janji",
+      "tags": [
+        "akad",
+        "janji",
+        "etika",
+        "jujur"
+      ],
+      "surah": "An-Nahl",
+      "ayat": "16:91",
+      "catatan": "Menjaga kesepakatan melindungi nama baik dan keberkahan usaha."
+    },
+    {
+      "id": "wave-j-prasangka",
+      "judul": "Terbawa curiga dan mencari kesalahan orang",
+      "situasi": "curiga suudzon gibah gosip hubungan renggang",
+      "tags": [
+        "prasangka",
+        "tabayyun",
+        "lisan",
+        "ukhuwah"
+      ],
+      "surah": "Al-Hujurat",
+      "ayat": "49:12",
+      "catatan": "Hentikan spekulasi; pastikan fakta sebelum menilai niat orang lain."
+    },
+    {
+      "id": "wave-j-saksi-adil",
+      "judul": "Sulit bersikap adil pada pihak yang disukai",
+      "situasi": "berat sebelah pilih kasih tidak adil",
+      "tags": [
+        "adil",
+        "jujur",
+        "kebenaran",
+        "integritas"
+      ],
+      "surah": "Al-Ma'idah",
+      "ayat": "5:8",
+      "catatan": "Keadilan menuntut keberanian untuk tetap objektif meski pada lingkaran sendiri."
+    },
+    {
+      "id": "wave-j-berani-jujur",
+      "judul": "Takut rugi jika mengatakan kebenaran",
+      "situasi": "takut jujur rugi materi tekanan kejujuran",
+      "tags": [
+        "kejujuran",
+        "adil",
+        "berani",
+        "amanah"
+      ],
+      "surah": "An-Nisa",
+      "ayat": "4:135",
+      "catatan": "Kejujuran mungkin terasa mahal di awal, tetapi menyelamatkan dari penyesalan."
+    },
+    {
+      "id": "wave-k-benteng-keluarga",
+      "judul": "Khawatir arah hidup keluarga dan anak",
+      "situasi": "khawatir anak keluarga pergaulan rumah tangga",
+      "tags": [
+        "keluarga",
+        "anak",
+        "perlindungan",
+        "doa"
+      ],
+      "surah": "At-Tahrim",
+      "ayat": "66:6",
+      "catatan": "Perlindungan keluarga dimulai dari teladan dan komunikasi yang hangat."
+    },
+    {
+      "id": "wave-k-bakti-ortu",
+      "judul": "Lelah mengurus orang tua yang menua",
+      "situasi": "orang tua sakit rewel lelah merawat",
+      "tags": [
+        "bakti",
+        "orang tua",
+        "sabar",
+        "adab"
+      ],
+      "surah": "Al-Isra",
+      "ayat": "17:23",
+      "catatan": "Lembutkan nada bicara; ruang sabar di sini adalah ladang pahala yang besar."
+    },
+    {
+      "id": "wave-k-nasihat-lembut",
+      "judul": "Menasihati keluarga tapi selalu berujung debat",
+      "situasi": "nasihat ditolak berdebat keluarga keras kepala",
+      "tags": [
+        "nasihat",
+        "sabar",
+        "amar makruf",
+        "hikmah"
+      ],
+      "surah": "Luqman",
+      "ayat": "31:17",
+      "catatan": "Sampaikan kebenaran dengan tenang dan pilih waktu saat emosi sudah reda."
+    },
+    {
+      "id": "wave-k-sabar-shalat",
+      "judul": "Emosi memuncak dan butuh jeda cepat",
+      "situasi": "marah emosi meledak butuh tenang shalat",
+      "tags": [
+        "sabar",
+        "shalat",
+        "emosi",
+        "penolong"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:153",
+      "catatan": "Ambil jeda lewat wudhu dan shalat sebelum membalas pesan atau ucapan."
+    },
+    {
+      "id": "wave-k-bersama-kami",
+      "judul": "Genting menghadapi tugas berat di depan publik",
+      "situasi": "demi panggung presentasi gugup takut gagal",
+      "tags": [
+        "teguh",
+        "penyertaan",
+        "berani",
+        "tenang"
+      ],
+      "surah": "Ta-Ha",
+      "ayat": "20:46",
+      "catatan": "Ingat bahwa kamu tidak memikul tugas berat itu sendirian."
     }
   ]
 }
