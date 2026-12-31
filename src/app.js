@@ -381,14 +381,35 @@ function initMurottalTab() {
         pauseBtn.textContent = st.status === "paused" ? "Lanjut" : "Jeda";
       }
 if (previewEl) {
-  loadSurahChunk(st.surah).then((chunk) => {
-    const v = chunk?.verses?.[String(st.ayat)];
-    const ar = v?.arab_uthmani || v?.arabic || v?.text || "";
-    const tr = v?.terjemahan || v?.translation || "";
-    const txt = [ar, tr].filter(Boolean).join("\n");
-    previewEl.classList.toggle("hidden", !txt);
-    previewEl.textContent = txt;
-  }).catch(() => {});
+        loadSurahChunk(st.surah).then((chunk) => {
+          const v = chunk?.verses?.[String(st.ayat)];
+          const ar = v?.arab_uthmani || v?.arabic || v?.text || "";
+          const tr = v?.terjemahan || v?.translation || "";
+          const hasContent = Boolean(ar || tr);
+          previewEl.classList.toggle("hidden", !hasContent);
+          if (!hasContent) {
+            previewEl.replaceChildren();
+            return;
+          }
+
+          const refEl = document.createElement("div");
+          refEl.className = "murottal-ref";
+          refEl.textContent = `QS. ${st.surah}:${st.ayat}`;
+
+          const arEl = document.createElement("div");
+          arEl.className = "arabic";
+          arEl.setAttribute("lang", "ar");
+          arEl.setAttribute("dir", "rtl");
+          arEl.textContent = ar;
+
+          const trEl = document.createElement("p");
+          trEl.className = "translation";
+          trEl.style.margin = "0";
+          trEl.textContent = tr;
+
+          previewEl.replaceChildren(refEl, arEl, trEl);
+        }).catch(() => {});
+      }
 }
     }
   });
