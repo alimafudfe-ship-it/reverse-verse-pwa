@@ -5799,6 +5799,76 @@
       "surah": "Ibrahim",
       "ayat": "14:7",
       "catatan": "Syukur membuka ruang tambahan nikmat, sekecil apa pun bentuknya."
+    },
+    {
+      "id": "wave-h-khusyuk",
+      "judul": "Pikiran buyar saat shalat dan ibadah",
+      "situasi": "shalat tidak khusyuk pikiran buyar lupa rakaat",
+      "tags": [
+        "khusyuk",
+        "shalat",
+        "fokus",
+        "ibadah"
+      ],
+      "surah": "Al-Mu'minun",
+      "ayat": "23:1-2",
+      "catatan": "Mulai dengan menata niat dan memperlambat bacaan sebelum takbir."
+    },
+    {
+      "id": "wave-h-taubat",
+      "judul": "Rasa bersalah berulang dan ragu diterima",
+      "situasi": "taubat berulang dosa lama putus asa ampunan",
+      "tags": [
+        "taubat",
+        "ampunan",
+        "harap",
+        "rahmat"
+      ],
+      "surah": "Az-Zumar",
+      "ayat": "39:53",
+      "catatan": "Jangan menunda kembali hanya karena merasa sudah terlalu sering jatuh."
+    },
+    {
+      "id": "wave-h-qanaah",
+      "judul": "Membandingkan rezeki dengan orang lain",
+      "situasi": "iri rezeki membandingkan hidup kurang bersyukur",
+      "tags": [
+        "qanaah",
+        "syukur",
+        "cukup",
+        "tenang"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:152",
+      "catatan": "Mengingat nikmat yang ada membantu memutus kebiasaan membandingkan."
+    },
+    {
+      "id": "wave-h-lisan",
+      "judul": "Terlanjur menyakiti lewat ucapan",
+      "situasi": "salah ucap menyakiti hati menyesal lisan",
+      "tags": [
+        "lisan",
+        "maaf",
+        "adab",
+        "perbaikan"
+      ],
+      "surah": "Al-Ahzab",
+      "ayat": "33:70",
+      "catatan": "Akui kekhilafan dengan jujur dan perbaiki dengan kata yang menenangkan."
+    },
+    {
+      "id": "wave-h-istiqamah",
+      "judul": "Semangat turun setelah fase hijrah",
+      "situasi": "futur malas ibadah turun semangat istiqamah",
+      "tags": [
+        "istiqamah",
+        "futur",
+        "konsisten",
+        "doa"
+      ],
+      "surah": "Fussilat",
+      "ayat": "41:30",
+      "catatan": "Pertahankan porsi kecil yang rutin daripada memaksakan target besar."
     }
   ]
 }
