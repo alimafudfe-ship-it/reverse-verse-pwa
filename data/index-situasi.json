@@ -5743,6 +5743,62 @@
       "surah": "Ar-Ra'd",
       "ayat": "13:28",
       "catatan": "Mengingat Allah menenangkan hati yang gelisah."
+    },
+    {
+      "id": "wave-g-amanah",
+      "judul": "Beban amanah dan takut salah langkah",
+      "situasi": "beban amanah tanggung jawab berat takut salah langkah",
+      "tags": [
+        "amanah",
+        "tanggung jawab",
+        "adil",
+        "pertolongan"
+      ],
+      "surah": "An-Nisa",
+      "ayat": "4:58",
+      "catatan": "Menunaikan amanah dengan adil membantu menjaga ketenangan hati."
+    },
+    {
+      "id": "wave-g-zalim",
+      "judul": "Merasa dizalimi dan ingin membalas",
+      "situasi": "dizalimi disakiti orang ingin balas dendam",
+      "tags": [
+        "zalim",
+        "balas",
+        "sabar",
+        "keadilan"
+      ],
+      "surah": "Asy-Syura",
+      "ayat": "42:40",
+      "catatan": "Balasan setimpal boleh ada, tetapi memaafkan dan memperbaiki jauh lebih utama."
+    },
+    {
+      "id": "wave-g-kecewa",
+      "judul": "Kecewa pada janji dan harapan",
+      "situasi": "kecewa ingkar janji harapan pupus patah hati",
+      "tags": [
+        "kecewa",
+        "janji",
+        "tawakal",
+        "ikhlas"
+      ],
+      "surah": "Al-Insyirah",
+      "ayat": "94:5-6",
+      "catatan": "Bersama kesulitan selalu ada kemudahan; jangan mengunci harapan pada satu pintu."
+    },
+    {
+      "id": "wave-g-syukur",
+      "judul": "Lupa bersyukur saat kondisi pas-pasan",
+      "situasi": "pas-pasan kurang bersyukur membandingkan diri",
+      "tags": [
+        "syukur",
+        "cukup",
+        "qanaah",
+        "nikmat"
+      ],
+      "surah": "Ibrahim",
+      "ayat": "14:7",
+      "catatan": "Syukur membuka ruang tambahan nikmat, sekecil apa pun bentuknya."
     }
   ]
 }
