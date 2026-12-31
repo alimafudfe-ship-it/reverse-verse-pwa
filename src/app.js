@@ -98,7 +98,7 @@ async function renderActiveVerse() {
   if (!candidate) return el.card.classList.add("hidden");
 
   setStatus("Memuat teks surah...");
-  const isRangeEntry = typeof candidate === "object" && candidate !== null && String(candidate.id).includes("-");
+  const isRangeEntry = typeof candidate === "object" && candidate !== null && /^\d+\s*:\s*\d+\s*-\s*\d+$/.test(String(candidate.id || "").trim());
   const entry = isRangeEntry ? candidate : await resolveVerseText(candidate);
   state.candidates[state.activeIndex] = entry;
 
