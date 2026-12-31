@@ -1,13 +1,18 @@
 {
-  "brandName": "Ruang Tadabbur",
-  "tagline": "Refleksi kondisi & murottal yang tenang",
+  "brandName": "Majelis Taklim / Ruang Tadabbur",
+  "tagline": "Cari ayat sesuai kondisi & murottal harian",
   "bannerImage": "",
-  "showBanner": false,
+  "showBanner": true,
   "hideCreatorBadge": false,
   "qaris": [
     {
       "id": "default",
       "label": "Qari Bawaan (Streaming)",
+      "baseUrl": ""
+    },
+    {
+      "id": "misyari",
+      "label": "Mishary Rashid (Contoh)",
       "baseUrl": ""
     }
   ],
