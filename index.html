@@ -364,6 +364,49 @@ input:focus, textarea:focus, select:focus {
   box-shadow: 0 0 0 3px rgba(198, 156, 70, 0.22) !important;
 }
 
+
+/* === Ruang Tadabbur: Mobile Luxury Polish === */
+@media (max-width: 640px) {
+  body {
+    padding-inline: 10px;
+  }
+
+  header, .hero, .brand-banner {
+    border-radius: 18px !important;
+    padding: 18px 16px !important;
+  }
+
+  header h1, .hero h1, .brand-banner h1 {
+    font-size: 1.55rem;
+    padding-bottom: 6px;
+  }
+
+  .card, .panel, .verse-card, [id$="Section"] {
+    border-radius: 16px !important;
+    padding: 14px !important;
+  }
+
+  .arabic, .arab-uthmani, [lang="ar"] {
+    font-size: clamp(1.45rem, 6.2vw, 1.95rem) !important;
+    line-height: 2.05 !important;
+    padding: 16px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .chips, .audio-controls, .murottal-actions {
+    gap: 8px !important;
+  }
+
+  button, .btn, .chip, select, input[type="search"], input[type="text"] {
+    min-height: 42px;
+  }
+
+  #verseRef, .verse-ref, .ref-badge {
+    font-size: 0.92rem;
+    padding: 5px 12px !important;
+  }
+}
+
 </style>
   </head>
   <body>
