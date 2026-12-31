@@ -862,6 +862,48 @@ function applyTenantAudioOptions(cfg) {
   }
 
   box.classList.add("is-active");
+  boxes.forEach((b) => {
+    if (b === box) {
+      b.classList.add("is-active");
+      return;
+    }
+    const clone = box.cloneNode(true);
+    clone.id = `${b.id}-inner`;
+    const cQari = clone.querySelector("select#rtQariSelect");
+    const cMaqam = clone.querySelector("select#rtMaqamSelect");
+    if (cQari) {
+      cQari.removeAttribute("id");
+      cQari.value = window.__RT_TENANT__.selectedQari;
+      cQari.addEventListener("change", () => {
+        window.__RT_TENANT__.selectedQari = cQari.value;
+        const mainQ = document.getElementById("rtQariSelect");
+        if (mainQ) mainQ.value = cQari.value;
+        const mAudio = document.getElementById("murottalAudio");
+        const sNum = Number(window.__RT_CURRENT_SURAH__ || document.getElementById("murottalSurahSelect")?.value || 2);
+        const aNum = Number(window.__RT_CURRENT_AYAH__ || document.getElementById("murottalStartAyat")?.value || 1);
+        if (mAudio && typeof rtBuildQariUrl === "function") {
+          const wasPlaying = !mAudio.paused;
+          const fb = `${AUDIO_CDN_BASE}/${String(sNum).padStart(3, "0")}${String(aNum).padStart(3, "0")}.mp3`;
+          mAudio.src = rtBuildQariUrl(sNum, aNum, fb);
+          mAudio.load();
+          if (wasPlaying) mAudio.play().catch(() => {});
+        }
+      });
+    }
+    if (cMaqam) {
+      cMaqam.removeAttribute("id");
+      cMaqam.value = window.__RT_TENANT__.selectedMaqam;
+      cMaqam.addEventListener("change", () => {
+        window.__RT_TENANT__.selectedMaqam = cMaqam.value;
+        const mainM = document.getElementById("rtMaqamSelect");
+        if (mainM) mainM.value = cMaqam.value;
+        const mAudio = document.getElementById("murottalAudio");
+        if (typeof rtPlayTenantSelection === "function") rtPlayTenantSelection(mAudio);
+      });
+    }
+    b.replaceChildren(...clone.childNodes);
+    b.classList.add("is-active");
+  });
 }
 
 initTenantConfig();
