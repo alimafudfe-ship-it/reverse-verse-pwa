@@ -861,9 +861,7 @@ function applyTenantAudioOptions(cfg) {
         if (wasPlaying) activeAudio.play().catch(() => {});
         setTimeout(() => { delete activeAudio.dataset.rtSwitchingQari; }, 1200);
       }
-      if (typeof rtPlayTenantSelection === "function") {
-        rtPlayTenantSelection(activeAudio);
-      }
+      /* Qari src sudah diset di atas; maqam hanya override lewat selector Irama */
     });
     lbl.appendChild(sel);
     box.appendChild(lbl);
@@ -1131,3 +1129,191 @@ function mountTenantAudioExtrasToMurottal() {
     mAudio.parentElement.appendChild(box);
   }
 }
+// RT_QARI_MAP_OVERRIDE
+(() => {
+  const QARI_DIR_MAP = {
+    default: "Alafasy_128kbps",
+    alafasy: "Alafasy_128kbps",
+    misyari: "Menshawi_16kbps",
+    minshawi: "Minshawy_Murattal_128kbps",
+    husary: "Husary_128kbps",
+    sudais: "Abdurrahmaan_As-Sudais_192kbps"
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const applyToBoth = () => {
+      const t = window.__RT_TENANT__;
+      if (!t) return;
+      const qObj = (t.qaris || []).find((q) => q && q.id === t.selectedQari);
+      const rawBase = (qObj && (qObj.baseUrl || qObj.url || qObj.folder)) || "";
+      const key = String(t.selectedQari || "default").toLowerCase();
+      const mappedDir = QARI_DIR_MAP[key];
+
+      const rewriteUrl = (currentUrl, fallbackSurah, fallbackAyat) => {
+        const m = String(currentUrl || "").match(/(\d{3})(\d{3})\.mp3(?:\?.*)?$/i);
+        const s = m ? m[1] : String(fallbackSurah).padStart(3, "0");
+        const a = m ? m[2] : String(fallbackAyat).padStart(3, "0");
+        if (/^https?:\/\//i.test(rawBase)) {
+          const clean = rawBase.replace(/\/+$/, "");
+          return clean.includes("{surah}")
+            ? clean.replace("{surah}", s).replace("{ayah}", a)
+            : `${clean}/${s}${a}.mp3`;
+        }
+        if (mappedDir) {
+          return `https://everyayah.com/data/${mappedDir}/${s}${a}.mp3`;
+        }
+        return currentUrl;
+      };
+
+      const targets = [
+        { el: document.getElementById("audioPlayer"), s: window.__RT_CURRENT_SURAH__ || 1, a: 1 },
+        { el: document.getElementById("murottalAudio"), s: window.__RT_CURRENT_SURAH__ || 2, a: 1 }
+      ];
+
+      targets.forEach(({ el, s, a }) => {
+        if (!el) return;
+        const nextUrl = rewriteUrl(el.src || el.getAttribute("src"), s, a);
+        if (nextUrl && el.src !== nextUrl) {
+          const wasPlaying = !el.paused;
+          el.dataset.rtSwitchingQari = "1";
+          el.pause();
+          el.src = nextUrl;
+          el.load();
+          if (wasPlaying) el.play().catch(() => {});
+          setTimeout(() => { delete el.dataset.rtSwitchingQari; }, 2000);
+        }
+      });
+    };
+
+    document.addEventListener("change", (ev) => {
+      const id = ev.target && ev.target.id;
+      if (id && (id.startsWith("rtQariSelect") || id.startsWith("rtMaqamSelect"))) {
+        setTimeout(applyToBoth, 50);
+      }
+    });
+  });
+})();
+
+// RT_MAQAM_EMPTY_GUARD
+(() => {
+  const RATE_MAP = {
+    standard: 1.0,
+    bayati: 0.96,
+    hijaz: 1.03,
+    nahawand: 0.98
+  };
+
+  document.addEventListener("change", (ev) => {
+    const id = ev.target && ev.target.id;
+    if (!id || !id.startsWith("rtMaqamSelect")) return;
+    const t = window.__RT_TENANT__;
+    const mId = (t && t.selectedMaqam) || ev.target.value || "standard";
+    const mObj = (t && Array.isArray(t.maqamat) ? t.maqamat : []).find((m) => m && m.id === mId);
+    const hasItems = Array.isArray(mObj && mObj.items) && mObj.items.length > 0;
+
+    [document.getElementById("audioPlayer"), document.getElementById("murottalAudio")].forEach((el) => {
+      if (!el) return;
+      if (!hasItems) {
+        el.playbackRate = RATE_MAP[mId] || 1.0;
+      }
+    });
+  });
+})();
+// RT_AUDIO_SRC_QARI_INTERCEPTOR
+(() => {
+  const DIR_FALLBACK = {
+    default: "Alafasy_128kbps",
+    alafasy: "Alafasy_128kbps",
+    misyari: "Alafasy_128kbps",
+    minshawi: "Minshawy_Murattal_128kbps",
+    minshawy: "Minshawy_Murattal_128kbps",
+    husary: "Husary_128kbps",
+    sudais: "Abdurrahmaan_As-Sudais_192kbps"
+  };
+
+  function resolveQariUrl(url) {
+    const raw = String(url || "");
+    const m = raw.match(/https?:\/\/everyayah\.com\/data\/[^/]+\/(\d{3})(\d{3})\.mp3(?:\?.*)?$/i);
+    if (!m) return raw;
+
+    const s = m[1];
+    const a = m[2];
+    const t = window.__RT_TENANT__ || {};
+    const qId = String(t.selectedQari || "default").toLowerCase();
+    if (!qId || qId === "default") return raw;
+
+    const qObj = (Array.isArray(t.qaris) ? t.qaris : []).find(
+      (q) => q && String(q.id || "").toLowerCase() === qId
+    );
+    const base = qObj && typeof qObj.baseUrl === "string" ? qObj.baseUrl.trim() : "";
+    if (base) {
+      if (base.includes("{surah}") || base.includes("{ayah}")) {
+        return base.replace(/\{surah\}/gi, s).replace(/\{ayah\}/gi, a);
+      }
+      return `${base.replace(/\/+$/, "")}/${s}${a}.mp3`;
+    }
+
+    const dir = DIR_FALLBACK[qId];
+    return dir ? `https://everyayah.com/data/${dir}/${s}${a}.mp3` : raw;
+  }
+
+  const desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
+  const origSetAttr = Element.prototype.setAttribute;
+
+  if (desc && typeof desc.set === "function" && !window.__RT_SRC_HOOKED__) {
+    window.__RT_SRC_HOOKED__ = true;
+
+    Object.defineProperty(HTMLMediaElement.prototype, "src", {
+      get() {
+        return desc.get.call(this);
+      },
+      set(val) {
+        const targetId = this.id;
+        const nextVal =
+          targetId === "audioPlayer" || targetId === "murottalAudio"
+            ? resolveQariUrl(val)
+            : val;
+        return desc.set.call(this, nextVal);
+      },
+      configurable: true
+    });
+
+    Element.prototype.setAttribute = function(name, value) {
+      if (
+        String(name).toLowerCase() === "src" &&
+        (this.id === "audioPlayer" || this.id === "murottalAudio")
+      ) {
+        return origSetAttr.call(this, name, resolveQariUrl(value));
+      }
+      return origSetAttr.call(this, name, value);
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const reapply = () => {
+        ["audioPlayer", "murottalAudio"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const cur = el.currentSrc || el.src || el.getAttribute("src");
+          if (!cur) return;
+          const next = resolveQariUrl(cur);
+          if (next && next !== cur) {
+            const wasPlaying = !el.paused;
+            el.dataset.rtSwitchingQari = "1";
+            el.pause();
+            desc.set.call(el, next);
+            el.load();
+            if (wasPlaying) el.play().catch(() => {});
+            setTimeout(() => { delete el.dataset.rtSwitchingQari; }, 2000);
+          }
+        });
+      };
+
+      document.addEventListener("change", (ev) => {
+        const id = ev.target && ev.target.id;
+        if (id && (id.startsWith("rtQariSelect") || id.startsWith("rtMaqamSelect"))) {
+          setTimeout(reapply, 30);
+        }
+      });
+    });
+  }
+})();
