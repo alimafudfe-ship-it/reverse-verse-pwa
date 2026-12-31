@@ -252,7 +252,85 @@
         #resultCard{border:none!important;box-shadow:none!important;padding:0!important}
         .arabic{background:#fff!important;border:none!important;padding:0!important;break-inside:avoid}
       }
-    </style>
+    
+/* === Ruang Tadabbur: Editorial Luxury Override === */
+:root {
+  --rt-ivory: #f4efe6;
+  --rt-card: #fcfaf5;
+  --rt-emerald-deep: #072b22;
+  --rt-emerald-mid: #124b3c;
+  --rt-gold: #c69c46;
+  --rt-gold-line: rgba(198, 156, 70, 0.34);
+  --rt-ink: #16211c;
+  --rt-muted: #58665f;
+  --rt-shadow: 0 22px 52px -28px rgba(7, 43, 34, 0.30), 0 4px 14px rgba(22, 33, 28, 0.05);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1000px 440px at 50% -6%, rgba(198, 156, 70, 0.16), transparent 72%),
+    var(--rt-ivory);
+  color: var(--rt-ink);
+}
+
+h1, .brand-title, #verseRef, .verse-ref {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+header, .hero, .brand-banner {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(235, 206, 138, 0.24), transparent 44%),
+    linear-gradient(135deg, #05211a 0%, var(--rt-emerald-deep) 56%, var(--rt-emerald-mid) 100%) !important;
+  border: 1px solid rgba(235, 206, 138, 0.38) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--rt-shadow) !important;
+}
+
+.card, .panel, .verse-card, [id$="Section"] {
+  background: var(--rt-card) !important;
+  border: 1px solid var(--rt-gold-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--rt-shadow) !important;
+}
+
+#verseRef, .verse-ref, .ref-badge {
+  background: linear-gradient(135deg, rgba(198, 156, 70, 0.20), rgba(7, 43, 34, 0.08)) !important;
+  color: var(--rt-emerald-deep) !important;
+  border: 1px solid rgba(198, 156, 70, 0.52) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  letter-spacing: 0.015em;
+}
+
+.arabic, .arab-uthmani, [lang="ar"] {
+  font-family: "Amiri", serif !important;
+  font-size: clamp(1.75rem, 3.3vw, 2.5rem) !important;
+  line-height: 2.18 !important;
+  color: #0e241d !important;
+  background: linear-gradient(180deg, rgba(244, 239, 230, 0.78), rgba(252, 250, 245, 0.98)) !important;
+  border: 1px solid rgba(198, 156, 70, 0.28) !important;
+  border-radius: 16px !important;
+  padding: 22px 26px !important;
+}
+
+button, .btn, .chip, select, input[type="search"], input[type="text"] {
+  border-radius: 12px;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+button.primary, .btn-primary, button[type="submit"] {
+  background: linear-gradient(135deg, var(--rt-emerald-deep), var(--rt-emerald-mid)) !important;
+  border: 1px solid rgba(235, 206, 138, 0.42) !important;
+  box-shadow: 0 10px 22px -12px rgba(7, 43, 34, 0.65) !important;
+}
+
+button:hover, .chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--rt-gold) !important;
+}
+
+</style>
   </head>
   <body>
     <main class="app">
