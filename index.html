@@ -7,71 +7,286 @@
     <title>Reverse Verse - Pencari Ayat dari Situasi</title>
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" href="data:," />
-    <style>
-      :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--primary:#0f766e;--primary-soft:#ccfbf1;--border:#e2e8f0;--danger:#b91c1c}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:opsz,wght@6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+<style>
+      :root{
+        --bg:#f6f4ef;
+        --surface:#ffffff;
+        --surface-subtle:#f2efe8;
+        --text:#16201e;
+        --muted:#586662;
+        --primary:#0f5c52;
+        --primary-hover:#0b4740;
+        --primary-soft:#e3f1ee;
+        --border:#e2ddd2;
+        --border-strong:#cfc8b8;
+        --danger:#b91c1c;
+        --shadow-sm:0 1px 2px rgba(22,32,30,.04);
+        --shadow-md:0 10px 28px rgba(22,32,30,.06);
+        --radius-lg:18px;
+        --radius-md:12px;
+        --radius-sm:10px;
+      }
       *{box-sizing:border-box}
-      body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-      .app{max-width:680px;margin:0 auto;padding:16px 16px 40px}
-      header h1{margin:0;font-size:1.35rem} header p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
-      .rv-tabs{display:flex;gap:8px;margin:12px 0}
-      .rv-tabs button{padding:8px 14px;font-size:.88rem}
-      .rv-tabs button.active{background:var(--primary-soft);border-color:var(--primary);color:#115e59}
-      .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
-      .search-row{display:flex;gap:8px}
-      input[type="text"],input[type="number"],select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:.95rem;background:var(--card);color:var(--text)}
-      input[type="text"]{flex:1}
-      input[type="number"]{width:96px}
-      button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:600;cursor:pointer}
-      button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-      button.chip{padding:6px 10px;font-size:.82rem;font-weight:500;border-radius:999px}
-      button.chip.active{background:var(--primary-soft);border-color:var(--primary);color:#115e59}
-      .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-      .status{font-size:.85rem;color:var(--muted);margin:8px 0 0}.status.error{color:var(--danger)}
-      .verse-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:.9rem;color:var(--muted)}
-      .arabic{direction:rtl;text-align:right;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:1.9rem;line-height:2.2;margin:8px 0 14px;color:#020617}
-      .translation{margin:0 0 10px;font-size:.96rem}
-      .note{background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#334155;margin-bottom:12px}
-      .audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
-      .audio-controls audio{width:100%;margin-top:6px}
-      .murottal-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-      .murottal-grid label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
-      .murottal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-      .actions-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-      .disclaimer{font-size:.78rem;color:var(--muted);margin-top:14px}.hidden{display:none}
-      #murottalVersePreview{white-space:pre-line}
-      #murottalVersePreview .murottal-ref{font-size:.8rem;color:var(--muted);margin-bottom:4px}
-      #murottalVersePreview .arabic{font-size:1.55rem;line-height:2;margin:2px 0 8px}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+        background:radial-gradient(1100px 420px at 50% -120px,#e7efe9 0%,var(--bg) 62%);
+        color:var(--text);
+        line-height:1.6;
+        min-height:100dvh;
+      }
+      .app{
+        max-width:780px;
+        margin:0 auto;
+        padding:clamp(18px,3.5vw,36px) clamp(14px,3vw,24px) 64px;
+      }
+      header{
+        padding-bottom:14px;
+        border-bottom:1px solid var(--border);
+      }
+      header h1{
+        margin:0;
+        font-family:"Newsreader","Georgia",serif;
+        font-size:clamp(1.65rem,3vw,2.15rem);
+        font-weight:600;
+        letter-spacing:-0.02em;
+        color:var(--text);
+      }
+      header p{
+        margin:6px 0 0;
+        font-size:clamp(.9rem,1.6vw,.98rem);
+        color:var(--muted);
+      }
+
+      /* Segmented Tabs */
+      .rv-tabs{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:6px;
+        margin:16px 0 18px;
+        padding:4px;
+        background:var(--surface-subtle);
+        border:1px solid var(--border);
+        border-radius:14px;
+      }
+      .rv-tabs button{
+        border:1px solid transparent;
+        background:transparent;
+        color:var(--muted);
+        border-radius:10px;
+        padding:9px 14px;
+        font-size:.9rem;
+        font-weight:600;
+        transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+      }
+      .rv-tabs button:hover{color:var(--text)}
+      .rv-tabs button.active{
+        background:var(--surface);
+        border-color:var(--border);
+        color:var(--primary);
+        box-shadow:var(--shadow-sm);
+      }
+
+      /* Panels & Cards */
+      .panel{
+        background:var(--surface);
+        border:1px solid var(--border);
+        border-radius:var(--radius-lg);
+        padding:clamp(14px,2.6vw,22px);
+        margin-bottom:16px;
+        box-shadow:var(--shadow-sm);
+      }
+      #resultCard{box-shadow:var(--shadow-md)}
+
+      /* Search Form */
+      .search-row{
+        display:flex;
+        gap:10px;
+        align-items:stretch;
+      }
+      input[type="text"],input[type="number"],select{
+        padding:11px 13px;
+        border:1px solid var(--border-strong);
+        border-radius:var(--radius-sm);
+        font-size:.96rem;
+        font-family:inherit;
+        background:var(--surface);
+        color:var(--text);
+        transition:border-color .16s ease,box-shadow .16s ease;
+      }
+      input[type="text"]{flex:1;min-width:0}
+      input[type="number"]{width:104px}
+      input:focus,select:focus{
+        outline:none;
+        border-color:var(--primary);
+        box-shadow:0 0 0 3px rgba(15,92,82,.14);
+      }
+
+      /* Buttons */
+      button{
+        border:1px solid var(--border-strong);
+        background:var(--surface);
+        color:var(--text);
+        border-radius:var(--radius-sm);
+        padding:10px 14px;
+        font-size:.88rem;
+        font-weight:600;
+        font-family:inherit;
+        cursor:pointer;
+        transition:background .16s ease,border-color .16s ease,transform .08s ease;
+      }
+      button:hover{background:var(--surface-subtle);border-color:#b8b09e}
+      button:active{transform:translateY(1px)}
+      button.primary{
+        background:var(--primary);
+        border-color:var(--primary);
+        color:#fff;
+      }
+      button.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+
+      /* Chips */
+      .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+      button.chip{
+        padding:6px 12px;
+        font-size:.82rem;
+        font-weight:500;
+        border-radius:999px;
+        background:var(--surface-subtle);
+        border-color:var(--border);
+        color:var(--muted);
+      }
+      button.chip:hover{color:var(--text);border-color:var(--border-strong)}
+      button.chip.active{
+        background:var(--primary-soft);
+        border-color:var(--primary);
+        color:var(--primary);
+        font-weight:600;
+      }
+
+      .status{font-size:.86rem;color:var(--muted);margin:12px 0 0}
+      .status.error{color:var(--danger)}
+
+      /* Verse Content */
+      .verse-meta{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        padding-bottom:10px;
+        margin-bottom:14px;
+        border-bottom:1px solid var(--border);
+        font-size:.9rem;
+        color:var(--muted);
+      }
+      .verse-meta strong{color:var(--primary);font-weight:700}
+      .arabic{
+        direction:rtl;
+        text-align:right;
+        font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;
+        font-size:clamp(1.65rem,3.6vw,2.3rem);
+        line-height:2.15;
+        margin:10px 0 16px;
+        color:#101816;
+      }
+      .translation{
+        margin:0 0 12px;
+        font-size:clamp(.96rem,1.7vw,1.04rem);
+        color:var(--text);
+      }
+      .note{
+        background:var(--surface-subtle);
+        border-left:3px solid var(--primary);
+        border-radius:var(--radius-sm);
+        padding:11px 14px;
+        font-size:.88rem;
+        color:#33413e;
+        margin-bottom:14px;
+      }
+
+      /* Audio & Actions */
+      .audio-controls{
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:8px;
+        padding-top:12px;
+        border-top:1px solid var(--border);
+      }
+      .audio-controls audio{
+        flex:1 1 100%;
+        width:100%;
+        height:40px;
+        margin-top:6px;
+        border-radius:999px;
+      }
+      .murottal-grid{
+        display:grid;
+        grid-template-columns:minmax(0,1.6fr) minmax(96px,.7fr) minmax(130px,.9fr);
+        gap:12px;
+        align-items:end;
+      }
+      .murottal-grid label{
+        display:flex;
+        flex-direction:column;
+        gap:5px;
+        font-size:.82rem;
+        font-weight:600;
+        color:var(--muted);
+      }
+      .murottal-grid select,.murottal-grid input{width:100%}
+      .murottal-actions,.actions-row{
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin-top:12px;
+      }
+      .disclaimer{
+        font-size:.79rem;
+        color:var(--muted);
+        margin-top:14px;
+      }
+      .hidden{display:none}
+
+      /* Murottal Preview */
+      #murottalVersePreview{
+        white-space:normal;
+        margin-top:12px;
+      }
+      #murottalVersePreview .murottal-ref{
+        font-size:.8rem;
+        font-weight:700;
+        letter-spacing:.02em;
+        color:var(--primary);
+        margin-bottom:4px;
+      }
+      #murottalVersePreview .arabic{
+        font-size:clamp(1.45rem,3vw,1.95rem);
+        line-height:2;
+        margin:4px 0 10px;
+      }
+
+      /* Mobile Refinements */
+      @media (max-width:600px){
+        .search-row{flex-direction:column}
+        .search-row button.primary{width:100%}
+        .murottal-grid{grid-template-columns:1fr 1fr}
+        .murottal-grid label:first-child{grid-column:1 / -1}
+        .murottal-actions button,#searchExportActions button{flex:1 1 calc(50% - 4px)}
+      }
 
       @media print {
-        header,
-        .rv-tabs,
-        #panelMurottal,
-        #searchForm,
-        #quickChips,
-        #statusMsg,
-        #searchExportActions,
-        .audio-controls,
-        #resultCard .actions-row,
-        .disclaimer {
+        header,.rv-tabs,#panelMurottal,#searchForm,#quickChips,#statusMsg,
+        #searchExportActions,.audio-controls,#resultCard .actions-row,.disclaimer{
           display:none !important;
         }
-        body {
-          background:#fff !important;
-        }
-        .app {
-          max-width:100% !important;
-          padding:0 !important;
-        }
-        #resultCard {
-          border:none !important;
-          padding:0 !important;
-          margin:0 !important;
-        }
-        .arabic {
-          direction:rtl;
-          text-align:right;
-          break-inside:avoid;
-        }
+        body{background:#fff !important}
+        .app{max-width:100% !important;padding:0 !important}
+        #resultCard{border:none !important;box-shadow:none !important;padding:0 !important;margin:0 !important}
+        .arabic{direction:rtl;text-align:right;break-inside:avoid}
       }
     </style>
   </head>
