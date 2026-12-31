@@ -71,11 +71,33 @@ const setStatus = (m, err = false) => {
   el.status.classList.toggle("error", err);
 };
 
+function rtGetActiveQariBaseUrl() {
+  const tenant = window.__RT_TENANT__;
+  if (!tenant || !Array.isArray(tenant.qaris)) return "";
+  const q = tenant.qaris.find((item) => item && item.id === tenant.selectedQari);
+  return q && typeof q.baseUrl === "string" ? q.baseUrl.trim() : "";
+}
+
+function rtBuildQariUrl(surah, ayah, fallbackUrl) {
+  const base = rtGetActiveQariBaseUrl();
+  if (!base) return fallbackUrl;
+  const sPad = String(Math.min(114, Math.max(1, Number(surah) || 1))).padStart(3, "0");
+  const aPad = String(Math.max(1, Number(ayah) || 1)).padStart(3, "0");
+  if (base.includes("{surah}") || base.includes("{ayah}")) {
+    return base.replace("{surah}", sPad).replace("{ayah}", aPad);
+  }
+  return `${base.replace(/\/+$/, "")}/${sPad}${aPad}.mp3`;
+}
+
 const buildAudioUrl = (entry) => {
+  const [s, a] = String(entry.id || "1:1").split(":");
+  const fallback = entry.audio_url
+    ? entry.audio_url
+    : entry.audio_key
+      ? `${AUDIO_CDN_BASE}/${entry.audio_key}.mp3`
+      : `${AUDIO_CDN_BASE}/${String(s || 1).padStart(3, "0")}${String(a || 1).padStart(3, "0")}.mp3`;
   if (entry.audio_url) return entry.audio_url;
-  if (entry.audio_key) return `${AUDIO_CDN_BASE}/${entry.audio_key}.mp3`;
-  const [s, a] = String(entry.id).split(":");
-  return `${AUDIO_CDN_BASE}/${String(s).padStart(3, "0")}${String(a).padStart(3, "0")}.mp3`;
+  return rtBuildQariUrl(s, a, fallback);
 };
 
 async function loadSurahChunk(surahNum) {
@@ -232,7 +254,7 @@ async function renderActiveVerse() {
     const endA = Number(rangeMatch[3]);
     state.rangeAudioQueue = [];
     for (let a = startA; a <= endA; a++) {
-      state.rangeAudioQueue.push(`${AUDIO_CDN_BASE}/${sPad}${String(a).padStart(3, "0")}.mp3`);
+      state.rangeAudioQueue.push(rtBuildQariUrl(Number(rangeMatch[1]), a, `${AUDIO_CDN_BASE}/${sPad}${String(a).padStart(3, "0")}.mp3`));
     }
     state.rangeAudioIdx = 0;
   } else {
@@ -558,7 +580,7 @@ function initMurottalTab() {
   const player = createMurottalPlayer({
     audioEl,
     audioBase: AUDIO_CDN_BASE,
-    resolveAudioUrl: (surah, ayat, qari) => defaultEveryAyahUrl(surah, ayat, qari || AUDIO_CDN_BASE),
+    resolveAudioUrl: (surah, ayat, qari) => rtBuildQariUrl(surah, ayat, defaultEveryAyahUrl(surah, ayat, qari || AUDIO_CDN_BASE)),
     onStateChange(st) {
       if (statusEl) {
         const label =
