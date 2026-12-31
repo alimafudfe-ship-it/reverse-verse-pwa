@@ -175,6 +175,22 @@ export function createMurottalPlayer({
     emit();
   }
 
+  audioEl.addEventListener("play", () => {
+    if (!state.active) {
+      const saved = loadSavedPosition();
+      const s = saved?.surah || state.surah || 2;
+      const a = saved?.ayat || state.ayat || 1;
+      if (!audioEl.getAttribute("src")) {
+        playVerse(s, a);
+        return;
+      }
+      state.active = true;
+      state.surah = s;
+      state.ayat = a;
+    }
+    state.status = "playing";
+    emit();
+  });
   audioEl.addEventListener("ended", handleEnded);
   audioEl.addEventListener("error", handleError);
 
