@@ -261,9 +261,9 @@ async function init() {
     state.entries = data.entries || [];
     if (metaRes && metaRes.ok) {
       surahMeta = await metaRes.json();
+    }
     initMurottalTab();
     initSituasiExport();
-    }
     if (aliasRes && aliasRes.ok) {
       aliasIndex = await aliasRes.json();
     }
@@ -282,7 +282,8 @@ async function init() {
       state.activeIndex = 0;
       await renderActiveVerse();
     }
-  } catch {
+  } catch (err) {
+    console.error("Init error:", err);
     setStatus("Gagal memuat data/index-situasi.json.", true);
   }
 }
@@ -353,13 +354,15 @@ el.nextBtn.addEventListener("click", () => {
 el.copyBtn.addEventListener("click", async () => {
   const x = state.candidates[state.activeIndex];
   if (!x) return;
-  await navigator.clipboard?.writeText(`QS. ${x.surah} (${x.id})\n${x.arab_uthmani}\n\n"${x.terjemahan}"`).catch(() => {});
+  const surahIdName = formatSurahNameID(String(x.id || '').split(':')[0], x.surah);
+  await navigator.clipboard?.writeText(`QS. ${surahIdName} (${x.id})\n${x.arab_uthmani}\n\n"${x.terjemahan}"`).catch(() => {});
   setStatus("Rujukan disalin.");
 });
 el.reportBtn.addEventListener("click", () => {
   const x = state.candidates[state.activeIndex];
   if (!x) return;
-  navigator.clipboard?.writeText(`Laporan: ${x.id} (${x.surah})`).catch(() => {});
+  const reportSurahName = formatSurahNameID(String(x.id || '').split(':')[0], x.surah);
+  navigator.clipboard?.writeText(`Laporan: ${x.id} (${reportSurahName})`).catch(() => {});
   setStatus(`Laporan ${x.id} disiapkan.`);
 });
 
