@@ -129,12 +129,18 @@ function syncVersePagerUI() {
     document.getElementById("nextCandidateBtn") ||
     document.querySelector("#nextCandidateBtn") ||
     document.querySelector("[data-action='alt-view']");
-  if (!counterEl || !counterEl.parentElement) return;
+  if (!counterEl) return;
 
   const total = Array.isArray(state.candidates) ? state.candidates.length : 0;
   const idx = Math.max(0, Number(state.activeIndex) || 0);
 
-  let host = counterEl.parentElement.querySelector(".verse-pager-top");
+  let host = counterEl.closest(".verse-pager-top");
+  const parentEl = host ? host.parentElement : counterEl.parentElement;
+  if (!parentEl) return;
+
+  if (!host) {
+    host = parentEl.querySelector(".verse-pager-top");
+  }
   if (!host) {
     host = document.createElement("div");
     host.className = "verse-pager-top";
@@ -145,8 +151,10 @@ function syncVersePagerUI() {
     prevBtn.textContent = "\u2190";
     prevBtn.title = "Ayat sebelumnya";
     prevBtn.addEventListener("click", () => {
-      if (total <= 1) return;
-      state.activeIndex = (idx - 1 + total) % total;
+      const curTotal = Array.isArray(state.candidates) ? state.candidates.length : 0;
+      if (curTotal <= 1) return;
+      const curIdx = Math.max(0, Number(state.activeIndex) || 0);
+      state.activeIndex = (curIdx - 1 + curTotal) % curTotal;
       renderActiveVerse();
     });
 
@@ -155,21 +163,20 @@ function syncVersePagerUI() {
     nextBtn.className = "pager-next";
     nextBtn.textContent = "Next \u2192";
     nextBtn.addEventListener("click", () => {
-      if (total <= 1) return;
-      const nextBtnOrig = document.getElementById("nextCandidateBtn");
-      if (nextBtnOrig && typeof nextBtnOrig.click === "function" && total <= 1) {
-        nextBtnOrig.click();
-      } else {
-        state.activeIndex = (idx + 1) % total;
-        renderActiveVerse();
-      }
+      const curTotal = Array.isArray(state.candidates) ? state.candidates.length : 0;
+      if (curTotal <= 1) return;
+      const curIdx = Math.max(0, Number(state.activeIndex) || 0);
+      state.activeIndex = (curIdx + 1) % curTotal;
+      renderActiveVerse();
     });
 
     const noteEl = document.createElement("span");
     noteEl.className = "pager-note";
 
     host.append(prevBtn, counterEl, nextBtn, noteEl);
-    counterEl.parentElement.appendChild(host);
+    if (!parentEl.contains(host) || host.parentElement !== parentEl) {
+      parentEl.appendChild(host);
+    }
   }
 
   const prevBtn = host.querySelector(".pager-prev");
