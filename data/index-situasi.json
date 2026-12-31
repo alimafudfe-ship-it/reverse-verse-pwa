@@ -5686,6 +5686,63 @@
         "kosong",
         "makna"
       ]
+    },
+    {
+      "id": "wave-h-arah",
+      "judul": "Kehilangan arah dan bingung masa depan",
+      "situasi": "kehilangan arah bingung masa depan tidak tahu harus mulai dari mana",
+      "tags": [
+        "arah",
+        "bingung",
+        "masa depan",
+        "ikhtiar",
+        "doa"
+      ],
+      "surah": "Al-Insyirah",
+      "ayat": "94:7",
+      "catatan": "Setelah satu urusan selesai, tetaplah melangkah dan sandarkan tujuan."
+    },
+    {
+      "id": "wave-h-minder",
+      "judul": "Takut gagal dan minder",
+      "situasi": "takut gagal minder ragu diri tidak percaya diri",
+      "tags": [
+        "takut gagal",
+        "minder",
+        "yakin",
+        "tawakal"
+      ],
+      "surah": "Ali 'Imran",
+      "ayat": "3:139",
+      "catatan": "Jangan melemah dan bersedih; kuatkan pijakan sebelum menilai hasil."
+    },
+    {
+      "id": "wave-h-emosi",
+      "judul": "Marah tertahan dan emosi meledak",
+      "situasi": "marah tertahan emosi meledak kesal memuncak",
+      "tags": [
+        "marah",
+        "emosi",
+        "memaafkan",
+        "sabar"
+      ],
+      "surah": "Ali 'Imran",
+      "ayat": "3:134",
+      "catatan": "Menahan amarah dan memaafkan memberi ruang tenang."
+    },
+    {
+      "id": "wave-h-malam",
+      "judul": "Gelisah dan susah tidur di malam hari",
+      "situasi": "susah tidur gelisah malam pikiran muter",
+      "tags": [
+        "gelisah",
+        "malam",
+        "tenang",
+        "dzikir"
+      ],
+      "surah": "Ar-Ra'd",
+      "ayat": "13:28",
+      "catatan": "Mengingat Allah menenangkan hati yang gelisah."
     }
   ]
 }
