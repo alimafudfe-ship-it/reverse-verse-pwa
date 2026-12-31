@@ -6320,13 +6320,14 @@
     },
     {
       "id": "wave-o-tawakal-arah",
-      "judul": "Jalan keluar belum terlihat di tengah tagihan atau target",
-      "situasi": "jalan keluar buntu tawakal cukup rezeki",
+      "judul": "Tawakal saat jalan keluar belum terlihat di tengah tagihan atau target",
+      "situasi": "tawakal jalan keluar buntu cukup rezeki berserah diri",
       "tags": [
         "tawakal",
         "cukup",
         "solusi",
-        "yakin"
+        "yakin",
+        "rezeki"
       ],
       "surah": "At-Talaq",
       "ayat": "65:3",
@@ -6919,6 +6920,216 @@
       "surah": "Al-Kahfi",
       "ayat": "18:24",
       "catatan": "Susun rencana dengan rapi, tetapi tetap sandarkan kepastian akhirnya pada Allah."
+    },
+    {
+      "id": "wave-x-malam-penentu",
+      "judul": "Mencari momentum pembalik keadaan di fase krusial",
+      "situasi": "momentum berkah fase krusial ketenangan batin",
+      "tags": [
+        "berkah",
+        "momentum",
+        "tenang",
+        "harapan"
+      ],
+      "surah": "Al-Qadr",
+      "ayat": "97:1-5",
+      "catatan": "Kualitas momen jauh lebih menentukan daripada lamanya bising."
+    },
+    {
+      "id": "wave-x-benih-ganda",
+      "judul": "Ragu memberi bantuan karena kas sedang ketat",
+      "situasi": "sedekah berbagi benih tumbuh berkah",
+      "tags": [
+        "berbagi",
+        "berkah",
+        "pertumbuhan",
+        "ikhlas"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:261",
+      "catatan": "Beri sesuai kapasitas yang sehat; keberkahan sering tumbuh dari arah tak terduga."
+    },
+    {
+      "id": "wave-x-batas-wajar",
+      "judul": "Terjebak gaya hidup berlebihan atau justru terlalu menyiksa diri",
+      "situasi": "proporsi wajar batas konsumsi keseimbangan",
+      "tags": [
+        "proporsi",
+        "seimbang",
+        "batas",
+        "bijak"
+      ],
+      "surah": "Al-A'raf",
+      "ayat": "7:31",
+      "catatan": "Jaga batas wajar agar tubuh dan dompet sama-sama bertahan."
+    },
+    {
+      "id": "wave-x-poros-adil",
+      "judul": "Butuh kompas moral saat semua pihak menarik ke kepentingan sendiri",
+      "situasi": "keadilan ihsan kerabat kompas etika",
+      "tags": [
+        "adil",
+        "ihsan",
+        "etika",
+        "kompas"
+      ],
+      "surah": "An-Nahl",
+      "ayat": "16:90",
+      "catatan": "Kembali ke poros keadilan dan kebaikan saat situasi memanas."
+    },
+    {
+      "id": "wave-x-cahaya-arah",
+      "judul": "Merasa gelap arah di tengah tumpukan opsi yang membingungkan",
+      "situasi": "cahaya petunjuk buntu arah jelas",
+      "tags": [
+        "cahaya",
+        "petunjuk",
+        "arah",
+        "tenang"
+      ],
+      "surah": "An-Nur",
+      "ayat": "24:35",
+      "catatan": "Satu titik terang yang jernih cukup untuk melangkah ke pos berikutnya."
+    },
+    {
+      "id": "wave-y-pegangan-jelas",
+      "judul": "Butuh pegangan dasar saat mulai goyah oleh opini luar",
+      "situasi": "pegangan yakin ragu keraguan pedoman",
+      "tags": [
+        "yakin",
+        "pedoman",
+        "teguh",
+        "arah"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:2",
+      "catatan": "Kembali ke rujukan utama agar tidak mudah terseret arus sesaat."
+    },
+    {
+      "id": "wave-y-tenang-wali",
+      "judul": "Merasa sendirian memikul tanggung jawab yang tidak dipahami orang lain",
+      "situasi": "sendiri takut cemas perlindungan yakin",
+      "tags": [
+        "tenang",
+        "yakin",
+        "perlindungan",
+        "kuat"
+      ],
+      "surah": "Yunus",
+      "ayat": "10:62-63",
+      "catatan": "Kesendirian dalam prinsip bukan berarti tanpa penyangga."
+    },
+    {
+      "id": "wave-y-larangan-putus",
+      "judul": "Hampir menyerah setelah beberapa kali gagal menembus pasar",
+      "situasi": "putus asa gagal berulang harapan rahmat",
+      "tags": [
+        "harapan",
+        "yakin",
+        "pantangmenyerah",
+        "bangkit"
+      ],
+      "surah": "Yusuf",
+      "ayat": "12:87",
+      "catatan": "Putus asa menutup mata pada peluang yang sedang terbentuk."
+    },
+    {
+      "id": "wave-y-pintu-terbuka",
+      "judul": "Menunda berdoa karena merasa belum pantas meminta",
+      "situasi": "sungkan doa meminta pertolongan yakin",
+      "tags": [
+        "doa",
+        "harapan",
+        "yakin",
+        "dekat"
+      ],
+      "surah": "Ghafir",
+      "ayat": "40:60",
+      "catatan": "Jangan batasi doa dengan rasa tidak layak; sampaikan saja apa adanya."
+    },
+    {
+      "id": "wave-y-jeda-sapaan",
+      "judul": "Merasa ditinggalkan di tengah masa sepi atau penurunan",
+      "situasi": "sepi sunyi ditinggalkan penguat batin",
+      "tags": [
+        "harapan",
+        "tenang",
+        "sabar",
+        "penguat"
+      ],
+      "surah": "Ad-Duha",
+      "ayat": "93:3-5",
+      "catatan": "Jeda sunyi bukan tanda dilupakan; fase berikutnya selalu disiapkan."
+    },
+    {
+      "id": "wave-z-dzikir-banyak",
+      "judul": "Pikiran terpecah ke banyak tugas kecil sepanjang hari",
+      "situasi": "dzikir ingat banyak tugas fokus tenang",
+      "tags": [
+        "dzikir",
+        "fokus",
+        "tenang",
+        "konsisten"
+      ],
+      "surah": "Al-Ahzab",
+      "ayat": "33:41-42",
+      "catatan": "Dzikir singkat di sela pekerjaan merapikan pusat gravitasi pikiran."
+    },
+    {
+      "id": "wave-z-tenteram-ingat",
+      "judul": "Menutup hari dengan gelisah sisa tagihan atau rencana besok",
+      "situasi": "gelisah malam tidur tenang dzikir",
+      "tags": [
+        "tenang",
+        "dzikir",
+        "damai",
+        "tidur"
+      ],
+      "surah": "Ar-Ra'd",
+      "ayat": "13:28",
+      "catatan": "Letakkan beban esok hari; tenangkan hati sebelum istirahat."
+    },
+    {
+      "id": "wave-z-bekal-kekal",
+      "judul": "Mengevaluasi mana yang benar-benar tersisa dari kerja keras bertahun-tahun",
+      "situasi": "evaluasi akhir amal kekal zuhud",
+      "tags": [
+        "zuhud",
+        "amal",
+        "berkah",
+        "refleksi"
+      ],
+      "surah": "Al-Kahfi",
+      "ayat": "18:46",
+      "catatan": "Ukur keberhasilan bukan hanya dari angka sesaat, tapi dari jejak yang bertahan."
+    },
+    {
+      "id": "wave-z-uji-kualitas",
+      "judul": "Ingin menakar kualitas eksekusi harian, bukan sekadar kesibukan",
+      "situasi": "kualitas amal terbaik evaluasi harian",
+      "tags": [
+        "kualitas",
+        "evaluasi",
+        "disiplin",
+        "fokus"
+      ],
+      "surah": "Al-Mulk",
+      "ayat": "67:2",
+      "catatan": "Prioritaskan kerapian dan ketulusan eksekusi di atas sekadar ramai."
+    },
+    {
+      "id": "wave-z-pulang-tauhid",
+      "judul": "Butuh penutup doa singkat untuk menata ulang niat",
+      "situasi": "tauhid penutup doa ringkas menenangkan",
+      "tags": [
+        "tauhid",
+        "doa",
+        "tenang",
+        "penutup"
+      ],
+      "surah": "Al-Ikhlas",
+      "ayat": "112:1-4",
+      "catatan": "Kembalikan seluruh sandaran ke satu titik sebelum melangkah lagi."
     }
   ]
 }
