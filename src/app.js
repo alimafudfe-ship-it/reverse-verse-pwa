@@ -1,3 +1,29 @@
+const SURAH_NAMES_ID = ['Al-Fatihah', 'Al-Baqarah', "Ali 'Imran", "An-Nisa'", "Al-Ma'idah", "Al-An'am", "Al-A'raf", 'Al-Anfal', 'At-Taubah', 'Yunus', 'Hud', 'Yusuf', "Ar-Ra'd", 'Ibrahim', 'Al-Hijr', 'An-Nahl', "Al-Isra'", 'Al-Kahf', 'Maryam', 'Ta Ha', "Al-Anbiya'", 'Al-Hajj', "Al-Mu'minun", 'An-Nur', 'Al-Furqan', "Asy-Syu'ara'", 'An-Naml', 'Al-Qasas', "Al-'Ankabut", 'Ar-Rum', 'Luqman', 'As-Sajdah', 'Al-Ahzab', "Saba'", 'Fatir', 'Ya Sin', 'As-Saffat', 'Sad', 'Az-Zumar', 'Ghafir', 'Fussilat', 'Asy-Syura', 'Az-Zukhruf', 'Ad-Dukhan', 'Al-Jasiyah', 'Al-Ahqaf', 'Muhammad', 'Al-Fath', 'Al-Hujurat', 'Qaf', 'Az-Zariyat', 'At-Tur', 'An-Najm', 'Al-Qamar', 'Ar-Rahman', "Al-Waqi'ah", 'Al-Hadid', 'Al-Mujadilah', 'Al-Hasyr', 'Al-Mumtahanah', 'As-Saff', "Al-Jumu'ah", 'Al-Munafiqun', 'At-Tagabun', 'At-Talaq', 'At-Tahrim', 'Al-Mulk', 'Al-Qalam', 'Al-Haqqah', "Al-Ma'arij", 'Nuh', 'Al-Jinn', 'Al-Muzzammil', 'Al-Muddassir', 'Al-Qiyamah', 'Al-Insan', 'Al-Mursalat', "An-Naba'", "An-Nazi'at", "'Abasa", 'At-Takwir', 'Al-Infitar', 'Al-Mutaffifin', 'Al-Insyiqaq', 'Al-Buruj', 'At-Tariq', "Al-A'la", 'Al-Gasyiyah', 'Al-Fajr', 'Al-Balad', 'Asy-Syams', 'Al-Lail', 'Ad-Duha', 'Asy-Syarh', 'At-Tin', "Al-'Alaq", 'Al-Qadr', 'Al-Bayyinah', 'Az-Zalzalah', "Al-'Adiyat", "Al-Qari'ah", 'At-Takasur', "Al-'Asr", 'Al-Humazah', 'Al-Fil', 'Quraisy', "Al-Ma'un", 'Al-Kausar', 'Al-Kafirun', 'An-Nasr', 'Al-Lahab', 'Al-Ikhlas', 'Al-Falaq', 'An-Nas'];
+const SURAH_ALIAS_ID = {
+  'al-faatiha': 'Al-Fatihah', 'al-fatiha': 'Al-Fatihah',
+  'al-baqara': 'Al-Baqarah', 'aal-i-imraan': "Ali 'Imran", 'ali-imran': "Ali 'Imran",
+  'an-nisaa': "An-Nisa'", 'al-maaida': "Al-Ma'idah", 'al-maida': "Al-Ma'idah",
+  'al-anaam': "Al-An'am", 'al-araaf': "Al-A'raf", 'at-tawba': 'At-Taubah',
+  'al-israa': "Al-Isra'", 'al-anbiyaa': "Al-Anbiya'", 'al-mumtahana': 'Al-Mumtahanah',
+  'ash-shuara': "Asy-Syu'ara'", 'ash-shura': 'Asy-Syura', 'ad-dukhaan': 'Ad-Dukhan',
+  'al-jathiya': 'Al-Jasiyah', 'al-mujadila': 'Al-Mujadilah', 'al-hashr': 'Al-Hasyr',
+  'al-jumua': "Al-Jumu'ah", 'al-munafiqoon': 'Al-Munafiqun', 'at-taghabun': 'At-Tagabun',
+  'at-talaaq': 'At-Talaq', 'al-qalam': 'Al-Qalam', 'al-muddaththir': 'Al-Muddassir',
+  'al-qiyama': 'Al-Qiyamah', 'al-insan': 'Al-Insan', 'an-naba': "An-Naba'",
+  'an-naziat': "An-Nazi'at", 'al-mutaffifin': 'Al-Mutaffifin', 'al-inshiqaq': 'Al-Insyiqaq',
+  'al-ghashiya': 'Al-Gasyiyah', 'ash-shams': 'Asy-Syams', 'adh-dhuha': 'Ad-Duha',
+  'ash-sharh': 'Asy-Syarh', 'al-alaq': "Al-'Alaq", 'al-bayyina': 'Al-Bayyinah',
+  'az-zalzala': 'Az-Zalzalah', 'al-adiyat': "Al-'Adiyat", 'al-qaria': "Al-Qari'ah",
+  'at-takathur': 'At-Takasur', 'al-asr': "Al-'Asr", 'al-kawthar': 'Al-Kausar',
+  'al-masad': 'Al-Lahab'
+};
+function formatSurahNameID(surahNum, fallbackName = '') {
+  const n = Number(surahNum);
+  if (Number.isInteger(n) && n >= 1 && n <= 114) return SURAH_NAMES_ID[n - 1];
+  const key = String(fallbackName || '').trim().toLowerCase().replace(/\s+/g, '-');
+  return SURAH_ALIAS_ID[key] || fallbackName;
+}
+
 import { createMurottalPlayer, defaultEveryAyahUrl } from "./murottal.js";
 import { matchLocalSituations } from "./matcher.js";
 
