@@ -785,6 +785,21 @@ function applyTenantAudioOptions(cfg) {
         }
         return;
       }
+      /* RT_FORCE_AUDIO_SRC */
+      const rtCurId = (typeof state !== "undefined" && state.candidates && state.candidates[state.activeIndex]?.id) || "1:1";
+      const [sRaw, aRaw] = String(rtCurId).split(":");
+      const sNum = Number(sRaw) || 1;
+      const aNum = Number(aRaw) || 1;
+      const fb = `${AUDIO_CDN_BASE}/${String(sNum).padStart(3, "0")}${String(aNum).padStart(3, "0")}.mp3`;
+      const nextUrl = typeof rtBuildQariUrl === "function" ? rtBuildQariUrl(sNum, aNum, fb) : fb;
+      if (activeAudio && nextUrl) {
+        const wasPlaying = !activeAudio.paused;
+        activeAudio.dataset.rtSwitchingQari = "1";
+        activeAudio.src = nextUrl;
+        activeAudio.load();
+        if (wasPlaying) activeAudio.play().catch(() => {});
+        setTimeout(() => { delete activeAudio.dataset.rtSwitchingQari; }, 1200);
+      }
       if (typeof rtPlayTenantSelection === "function") {
         rtPlayTenantSelection(activeAudio);
       }
@@ -859,6 +874,7 @@ function applyTenantSetupCta(cfg) {
 
 
 function rtPlayTenantSelection(audioEl) {
+  audioEl = audioEl || document.getElementById("audioPlayer") || document.querySelector("audio");
   const state = window.__RT_TENANT__;
   if (!state || !audioEl) return false;
 
@@ -903,6 +919,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const s = String(window.__RT_CURRENT_SURAH__ || 1).padStart(3, "0");
     const a = String(window.__RT_CURRENT_AYAH__ || 1).padStart(3, "0");
     const fallback = `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+    if (audio.dataset && audio.dataset.rtSwitchingQari === "1") return;
     if (audio.src && audio.src !== fallback) {
       tenant.selectedQari = "default";
       const sel = document.getElementById("rtQariSelect");
