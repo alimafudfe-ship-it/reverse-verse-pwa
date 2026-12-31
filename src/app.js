@@ -673,6 +673,8 @@ function initTenantConfig() {
       if (!cfg || typeof cfg !== "object") return;
       applyTenantBanner(cfg);
       applyTenantAudioOptions(cfg);
+      applyTenantSetupCta(cfg);
+      applyTenantSetupCta(cfg);
     })
     .catch(() => {});
 }
@@ -770,3 +772,35 @@ function applyTenantAudioOptions(cfg) {
 }
 
 initTenantConfig();
+
+
+function applyTenantSetupCta(cfg) {
+  if (cfg.showSetupCta === false) return;
+  const text = String(cfg.setupCtaText || "Butuh spanduk lembaga, multi-qari, atau playlist maqamat?");
+  const url = String(cfg.setupCtaUrl || "").trim();
+  const host = document.querySelector("footer") || document.body;
+
+  let bar = document.getElementById("rtSetupCta");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "rtSetupCta";
+    bar.className = "rt-setup-cta";
+    const mainEl = document.querySelector("main");
+    if (mainEl && mainEl.parentNode) {
+      mainEl.insertAdjacentElement("afterend", bar);
+    } else {
+      host.appendChild(bar);
+    }
+  }
+
+  bar.replaceChildren();
+  bar.append(document.createTextNode(text + " "));
+  if (url && /^https?:\/\//i.test(url)) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Ajukan setup";
+    bar.appendChild(a);
+  }
+}

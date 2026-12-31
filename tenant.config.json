@@ -41,5 +41,8 @@
       "mode": "playlist",
       "items": []
     }
-  ]
+  ],
+  "setupCtaText": "Butuh spanduk lembaga, multi-qari, atau playlist maqamat? Ajukan setup.",
+  "setupCtaUrl": "https://wa.me/6280000000000?text=Halo%20saya%20tertarik%20setup%20Ruang%20Tadabbur",
+  "showSetupCta": true
 }
