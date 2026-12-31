@@ -641,6 +641,41 @@ function initMurottalTab() {
     }
     window.__RT_CURRENT_SURAH__ = surah;
     window.__RT_CURRENT_AYAH__  = ayat;
+
+    if (previewEl) {
+      loadSurahChunk(surah).then((chunk) => {
+        const verses = chunk?.verses || {};
+        const total = Object.keys(verses).map(Number).filter(Boolean).length || 1;
+        if (statusEl) {
+          statusEl.textContent = `Siap  QS ${surah}:${ayat} / ${total}`;
+        }
+        const v = verses[String(ayat)];
+        const ar = v?.arab_uthmani || v?.arabic || v?.text || "";
+        const tr = v?.terjemahan || v?.translation || "";
+        const hasContent = Boolean(ar || tr);
+        previewEl.classList.toggle("hidden", !hasContent);
+        if (!hasContent) {
+          previewEl.replaceChildren();
+          return;
+        }
+        const refEl = document.createElement("div");
+        refEl.className = "murottal-ref";
+        refEl.textContent = `QS. ${surah}:${ayat}`;
+
+        const arEl = document.createElement("div");
+        arEl.className = "arabic";
+        arEl.setAttribute("lang", "ar");
+        arEl.setAttribute("dir", "rtl");
+        arEl.textContent = ar;
+
+        const trEl = document.createElement("p");
+        trEl.className = "translation";
+        trEl.style.margin = "0";
+        trEl.textContent = tr;
+
+        previewEl.replaceChildren(refEl, arEl, trEl);
+      }).catch(() => {});
+    }
   }
 
   function switchTab(mode) {
@@ -862,6 +897,7 @@ function applyTenantAudioOptions(cfg) {
   }
 
   box.classList.add("is-active");
+  mountTenantAudioExtrasToMurottal();
   boxes.forEach((b) => {
     if (b === box) {
       b.classList.add("is-active");
@@ -1040,3 +1076,58 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
+
+function mountTenantAudioExtrasToMurottal() {
+  const srcBox = document.getElementById("rtAudioExtras");
+  const mAudio = document.getElementById("murottalAudio");
+  if (!srcBox || !mAudio || !mAudio.parentElement) return;
+  if (document.getElementById("rtAudioExtrasMurottal")) return;
+
+  const box = document.createElement("div");
+  box.id = "rtAudioExtrasMurottal";
+  box.className = "rt-audio-extras is-active";
+
+  const srcQari = srcBox.querySelector("#rtQariSelect");
+  const srcMaqam = srcBox.querySelector("#rtMaqamSelect");
+
+  if (srcQari) {
+    const lbl = document.createElement("label");
+    lbl.textContent = "Qari: ";
+    const sel = srcQari.cloneNode(true);
+    sel.id = "rtQariSelectMurottal";
+    sel.value = srcQari.value;
+    sel.addEventListener("change", () => {
+      window.__RT_TENANT__.selectedQari = sel.value;
+      srcQari.value = sel.value;
+      const sNum = Number(document.getElementById("murottalSurahSelect")?.value || window.__RT_CURRENT_SURAH__ || 2);
+      const aNum = Number(document.getElementById("murottalStartAyat")?.value || window.__RT_CURRENT_AYAH__ || 1);
+      const wasPlaying = !mAudio.paused;
+      const fb = `${AUDIO_CDN_BASE}/${String(sNum).padStart(3, "0")}${String(aNum).padStart(3, "0")}.mp3`;
+      mAudio.src = rtBuildQariUrl(sNum, aNum, fb);
+      mAudio.load();
+      if (wasPlaying) mAudio.play().catch(() => {});
+    });
+    lbl.appendChild(sel);
+    box.appendChild(lbl);
+  }
+
+  if (srcMaqam) {
+    const lbl = document.createElement("label");
+    lbl.textContent = "Irama: ";
+    const sel = srcMaqam.cloneNode(true);
+    sel.id = "rtMaqamSelectMurottal";
+    sel.value = srcMaqam.value;
+    sel.addEventListener("change", () => {
+      window.__RT_TENANT__.selectedMaqam = sel.value;
+      srcMaqam.value = sel.value;
+      if (typeof rtPlayTenantSelection === "function") rtPlayTenantSelection(mAudio);
+    });
+    lbl.appendChild(sel);
+    box.appendChild(lbl);
+  }
+
+  if (box.childNodes.length) {
+    mAudio.parentElement.appendChild(box);
+  }
+}
