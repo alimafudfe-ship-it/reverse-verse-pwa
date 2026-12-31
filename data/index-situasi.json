@@ -6709,6 +6709,216 @@
       "surah": "Ar-Ra'd",
       "ayat": "13:11",
       "catatan": "Perubahan keadaan dimulai dari kebiasaan kecil yang sungguh-sungguh diubah."
+    },
+    {
+      "id": "wave-u-uji-kesabaran",
+      "judul": "Menghadapi penurunan penjualan, cuaca buruk, dan lelah fisik sekaligus",
+      "situasi": "ujian berat omzet turun lapar lelah sabar",
+      "tags": [
+        "ujian",
+        "sabar",
+        "ketahanan",
+        "bertahan"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:155",
+      "catatan": "Ujian tidak datang untuk mematikan langkah, melainkan menguji kualitas pijakan."
+    },
+    {
+      "id": "wave-u-bersama-sulit",
+      "judul": "Merasa jalan buntu saat tenggat menumpuk",
+      "situasi": "kesulitan buntu jalan keluar mudah cepat",
+      "tags": [
+        "kemudahan",
+        "harapan",
+        "tenang",
+        "proses"
+      ],
+      "surah": "Asy-Syarh",
+      "ayat": "94:5-6",
+      "catatan": "Satu fase sulit selalu didampingi ruang kemudahan yang sering baru terlihat belakangan."
+    },
+    {
+      "id": "wave-u-klaim-iman",
+      "judul": "Merasa niat baik justru memicu gesekan baru",
+      "situasi": "diuji gesekan klaim iman konsistensi",
+      "tags": [
+        "ujian",
+        "konsistensi",
+        "teguh",
+        "evaluasi"
+      ],
+      "surah": "Al-'Ankabut",
+      "ayat": "29:2",
+      "catatan": "Klaim nilai baru teruji ketika ada friksi nyata."
+    },
+    {
+      "id": "wave-u-uji-harta-jiwa",
+      "judul": "Tertekan oleh komentar miring dan kerugian kecil",
+      "situasi": "harta jiwa kritik ujian mental",
+      "tags": [
+        "ketahanan",
+        "sabar",
+        "mental",
+        "teguh"
+      ],
+      "surah": "Ali 'Imran",
+      "ayat": "3:186",
+      "catatan": "Pisahkan fakta kerugian teknis dari narasi yang menggerus harga diri."
+    },
+    {
+      "id": "wave-u-belum-tiba",
+      "judul": "Pertolongan terasa lambat padahal upaya sudah maksimal",
+      "situasi": "pertolongan tertunda guncangan sabar yakin",
+      "tags": [
+        "sabar",
+        "yakin",
+        "proses",
+        "kuat"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:214",
+      "catatan": "Jaga ritme kerja meski hasil belum menampakkan tanda."
+    },
+    {
+      "id": "wave-v-audit-esok",
+      "judul": "Terlalu sibuk mengejar target harian hingga lupa arah jangka panjang",
+      "situasi": "visi jangka panjang evaluasi diri masa depan",
+      "tags": [
+        "visi",
+        "evaluasi",
+        "arah",
+        "tanggungjawab"
+      ],
+      "surah": "Al-Hasyr",
+      "ayat": "59:18",
+      "catatan": "Tanyakan pada diri sendiri: bekal apa yang sedang disiapkan untuk hari esok?"
+    },
+    {
+      "id": "wave-v-nilai-takwa",
+      "judul": "Canggung saat berhadapan dengan relasi dari latar belakang berbeda",
+      "situasi": "perbedaan latar belakang nilai takwa setara",
+      "tags": [
+        "inklusif",
+        "nilai",
+        "takwa",
+        "adab"
+      ],
+      "surah": "Al-Hujurat",
+      "ayat": "49:13",
+      "catatan": "Perbedaan latar belakang adalah ruang saling mengenal; kualitas diri diukur dari ketakwaan."
+    },
+    {
+      "id": "wave-v-verifikasi-info",
+      "judul": "Tergoda meneruskan kabar atau klaim yang belum dicek sumbernya",
+      "situasi": "hoaks verifikasi fakta pendengaran penglihatan",
+      "tags": [
+        "verifikasi",
+        "integritas",
+        "akurasi",
+        "bijak"
+      ],
+      "surah": "Al-Isra",
+      "ayat": "17:36",
+      "catatan": "Jangan jadikan asumsi sebagai dasar keputusan maupun komentar publik."
+    },
+    {
+      "id": "wave-v-saksi-adil",
+      "judul": "Sulit bersikap objektif karena tidak suka pada pihak tertentu",
+      "situasi": "objektif adil kebencian tidak mempengaruhi",
+      "tags": [
+        "keadilan",
+        "objektif",
+        "integritas",
+        "etika"
+      ],
+      "surah": "Al-Ma'idah",
+      "ayat": "5:8",
+      "catatan": "Keadilan harus tetap berdiri bahkan ketika berhadapan dengan pihak yang tidak disukai."
+    },
+    {
+      "id": "wave-v-rekam-amal",
+      "judul": "Merasa kerja sunyi tidak terlihat oleh pasar maupun atasan",
+      "situasi": "kerja sunyi rekam jejak kualitas karya",
+      "tags": [
+        "kualitas",
+        "amanah",
+        "konsisten",
+        "jejak"
+      ],
+      "surah": "At-Taubah",
+      "ayat": "9:105",
+      "catatan": "Bekerjalah dengan standar terbaik karena setiap jejak tercatat."
+    },
+    {
+      "id": "wave-w-hitungan-hari",
+      "judul": "Hari-hari terasa cepat berlalu tanpa jeda pemulihan",
+      "situasi": "waktu cepat ritme harian jeda pulih",
+      "tags": [
+        "waktu",
+        "ritme",
+        "disiplin",
+        "seimbang"
+      ],
+      "surah": "Al-Baqarah",
+      "ayat": "2:185",
+      "catatan": "Atur jeda yang sadar agar produktivitas tidak berubah menjadi kelelahan kronis."
+    },
+    {
+      "id": "wave-w-sumpah-tempat",
+      "judul": "Butuh pengingat proporsi saat emosi memuncak",
+      "situasi": "emosi memuncak pengingat tenang proporsi",
+      "tags": [
+        "waspada",
+        "tenang",
+        "refleksi",
+        "batas"
+      ],
+      "surah": "Al-Waqi'ah",
+      "ayat": "56:75-76",
+      "catatan": "Tarik mundur sejenak sebelum kata-kata keluar di luar kendali."
+    },
+    {
+      "id": "wave-w-menahan-nafsu",
+      "judul": "Mudah terdorong impuls belanja atau reaksi instan",
+      "situasi": "impulsif tahan diri kontrol nafsu",
+      "tags": [
+        "kontrol",
+        "disiplin",
+        "waspada",
+        "tenang"
+      ],
+      "surah": "An-Nazi'at",
+      "ayat": "79:40-41",
+      "catatan": "Menahan dorongan sesaat sering menyelamatkan rencana yang lebih besar."
+    },
+    {
+      "id": "wave-w-malam-genap-ganjil",
+      "judul": "Ingin menata ulang prioritas hidup di akhir siklus",
+      "situasi": "evaluasi siklus prioritas ulang refleksi",
+      "tags": [
+        "refleksi",
+        "siklus",
+        "fokus",
+        "arah"
+      ],
+      "surah": "Al-Fajr",
+      "ayat": "89:1-4",
+      "catatan": "Gunakan pergantian waktu untuk menyaring mana yang perlu dipertahankan."
+    },
+    {
+      "id": "wave-w-sandar-insyaallah",
+      "judul": "Terlalu yakin pada jadwal sendiri hingga lupa batas kendali",
+      "situasi": "rencana jadwal kepastian berserah diri",
+      "tags": [
+        "tawakal",
+        "rencana",
+        "adab",
+        "rendahhati"
+      ],
+      "surah": "Al-Kahfi",
+      "ayat": "18:24",
+      "catatan": "Susun rencana dengan rapi, tetapi tetap sandarkan kepastian akhirnya pada Allah."
     }
   ]
 }
