@@ -380,6 +380,14 @@ function initMurottalTab() {
       if (pauseBtn) {
         pauseBtn.textContent = st.status === "paused" ? "Lanjut" : "Jeda";
       }
+      if (previewEl) {
+  loadSurahChunk(st.surah).then((chunk) => {
+    const v = chunk?.verses?.[String(st.ayat)];
+    const txt = v?.text || v?.arabic || v?.translation || "";
+    previewEl.classList.toggle("hidden", !txt);
+    previewEl.textContent = txt;
+  }).catch(() => {});
+}
     }
   });
 
