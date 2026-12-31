@@ -380,7 +380,7 @@ function initMurottalTab() {
       if (pauseBtn) {
         pauseBtn.textContent = st.status === "paused" ? "Lanjut" : "Jeda";
       }
-if (previewEl) {
+      if (previewEl) {
         loadSurahChunk(st.surah).then((chunk) => {
           const v = chunk?.verses?.[String(st.ayat)];
           const ar = v?.arab_uthmani || v?.arabic || v?.text || "";
@@ -410,28 +410,27 @@ if (previewEl) {
           previewEl.replaceChildren(refEl, arEl, trEl);
         }).catch(() => {});
       }
-}
     }
   });
 
-function switchTab(mode) {
-  const isMurottal = mode === "murottal";
-  if (panelMurottal) {
-    panelMurottal.hidden = !isMurottal;
-    panelMurottal.classList.toggle("hidden", !isMurottal);
+  function switchTab(mode) {
+    const isMurottal = mode === "murottal";
+    if (panelMurottal) {
+      panelMurottal.hidden = !isMurottal;
+      panelMurottal.classList.toggle("hidden", !isMurottal);
+    }
+    if (panelCari) {
+      panelCari.hidden = isMurottal;
+      panelCari.classList.toggle("hidden", isMurottal);
+    }
+    tabMurottal?.classList.toggle("active", isMurottal);
+    tabCari?.classList.toggle("active", !isMurottal);
+    if (isMurottal) {
+      if (typeof state !== "undefined" && state?.audio && !state.audio.paused) state.audio.pause();
+    } else {
+      player.stop();
+    }
   }
-  if (panelCari) {
-    panelCari.hidden = isMurottal;
-    panelCari.classList.toggle("hidden", isMurottal);
-  }
-  tabMurottal?.classList.toggle("active", isMurottal);
-  tabCari?.classList.toggle("active", !isMurottal);
-  if (isMurottal) {
-    if (typeof state !== "undefined" && state?.audio && !state.audio.paused) state.audio.pause();
-  } else {
-    player.stop();
-  }
-}
 
   tabCari?.addEventListener("click", () => switchTab("cari"));
   tabMurottal?.addEventListener("click", () => switchTab("murottal"));
@@ -442,7 +441,6 @@ function switchTab(mode) {
     const verse = await player.playVerse(surah, ayat);
     if (previewEl && verse) {
       previewEl.classList.remove("hidden");
-      previewEl.textContent = verse.text || verse.translation || "";
     }
   });
 
