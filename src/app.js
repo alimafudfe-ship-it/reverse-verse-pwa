@@ -463,7 +463,7 @@ function initMurottalTab() {
   const entries = Object.entries(surahMeta || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
   if (selectSurah && entries.length) {
     selectSurah.innerHTML = entries
-      .map(([num, meta]) => `<option value="${num}">${num}. ${meta.name || `Surah ${num}`}</option>`)
+      .map(([num, meta]) => `<option value="${num}">${num}. ${formatSurahNameID(num, meta.name || `Surah ${num}`)}</option>`)
       .join("");
     selectSurah.value = "2";
   }
