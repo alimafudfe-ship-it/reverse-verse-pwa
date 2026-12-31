@@ -64,10 +64,12 @@ async function loadSurahChunk(surahNum) {
 
 async function resolveVerseText(entryOrId) {
   const isObj = typeof entryOrId === "object" && entryOrId !== null;
-  const id = isObj ? entryOrId.id : String(entryOrId);
-  const [sRaw, aRaw] = id.split(":");
-  const s = String(Number(sRaw));
-  const a = String(Number(aRaw));
+  const rawRef = isObj
+    ? (entryOrId.ayat || entryOrId.ref || entryOrId.id || "")
+    : String(entryOrId);
+  const refMatch = String(rawRef).match(/(\d+)\s*:\s*(\d+)/);
+  const s = refMatch ? String(Number(refMatch[1])) : "";
+  const a = refMatch ? String(Number(refMatch[2])) : "";
   const meta = surahMeta[s];
 
   let verse = null;
