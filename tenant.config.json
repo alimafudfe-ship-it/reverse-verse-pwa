@@ -1,4 +1,4 @@
-{
+﻿{
   "brandName": "Majelis Taklim / Ruang Tadabbur",
   "tagline": "Cari ayat sesuai kondisi & murottal harian",
   "bannerImage": "",
@@ -12,8 +12,13 @@
     },
     {
       "id": "misyari",
-      "label": "Mishary Rashid (Contoh)",
-      "baseUrl": ""
+      "label": "Mishary Rashid (EveryAyah)",
+      "baseUrl": "https://everyayah.com/data/Alafasy_128kbps/{surah}{ayah}.mp3"
+    },
+    {
+      "id": "minshawi",
+      "label": "Minshawi Murattal",
+      "baseUrl": "https://everyayah.com/data/Minshawi_Murattal_128kbps/{surah}{ayah}.mp3"
     }
   ],
   "maqamat": [
