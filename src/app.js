@@ -236,6 +236,7 @@ async function init() {
     if (metaRes && metaRes.ok) {
       surahMeta = await metaRes.json();
     initMurottalTab();
+    initSituasiExport();
     }
     if (aliasRes && aliasRes.ok) {
       aliasIndex = await aliasRes.json();
@@ -337,6 +338,83 @@ el.reportBtn.addEventListener("click", () => {
 });
 
 init();
+
+function getSituasiExportPayload() {
+  const query = document.getElementById("situationInput")?.value?.trim() || "Cari Situasi";
+  const section = document.getElementById("searchSection");
+  const panel = section?.querySelector("section.panel");
+
+  const cards = Array.from(
+    section?.querySelectorAll(".result-card, .verse-card, .card, article") || []
+  );
+
+  const verses = cards.map((el, idx) => {
+    const ref = el.querySelector(".verse-meta, .ref, h3, h4")?.textContent?.trim() || `Ayat ${idx + 1}`;
+    const ar = el.querySelector(".arabic")?.textContent?.trim() || "";
+    const tr = el.querySelector(".translation")?.textContent?.trim() || "";
+    return { ref, ar, tr };
+  });
+
+  const resultCard = document.getElementById("resultCard");
+  if (!verses.length && resultCard && !resultCard.classList.contains("hidden")) {
+    const ref = document.getElementById("verseRef")?.textContent?.trim() || "Hasil";
+    const ar = document.getElementById("arabicText")?.textContent?.trim() || "";
+    const tr = document.getElementById("translationText")?.textContent?.trim() || "";
+    if (ar || tr) verses.push({ ref, ar, tr });
+  }
+
+  let fallbackText = "";
+  if (!verses.length && section) {
+    const extraNodes = Array.from(section.children).filter((el) => el !== panel && el.id !== "searchExportActions");
+    fallbackText = extraNodes.map((el) => el.innerText.trim()).filter(Boolean).join("\n\n");
+  }
+
+  return { query, verses, fallbackText };
+}
+
+function initSituasiExport() {
+  const printBtn = document.getElementById("btnPrintSituasiPdf");
+  const dlBtn = document.getElementById("btnDownloadSituasiTxt");
+
+  printBtn?.addEventListener("click", () => {
+    window.print();
+  });
+
+  dlBtn?.addEventListener("click", () => {
+    const { query, verses, fallbackText } = getSituasiExportPayload();
+    const lines = [
+      "Reverse Verse  Hasil Cari Situasi",
+      `Kueri: ${query}`,
+      `Tanggal: ${new Date().toLocaleString("id-ID")}`,
+      "=".repeat(40),
+      ""
+    ];
+
+    if (verses.length) {
+      verses.forEach((v) => {
+        lines.push(v.ref);
+        if (v.ar) lines.push(v.ar);
+        if (v.tr) lines.push(v.tr);
+        lines.push("");
+      });
+    } else if (fallbackText) {
+      lines.push(fallbackText);
+    } else {
+      lines.push("Belum ada hasil pencarian untuk diunduh.");
+    }
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const slug = query.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "hasil";
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `reverse-verse-${slug}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+}
 
 function initMurottalTab() {
   const tabCari = document.getElementById("tabCariSituasi");
