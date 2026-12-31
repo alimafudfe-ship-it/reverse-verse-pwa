@@ -130,7 +130,7 @@ async function renderActiveVerse() {
   state.candidates[state.activeIndex] = entry;
 
   el.card.classList.remove("hidden");
-  el.ref.textContent = `QS. ${entry.surah} (${entry.id})`;
+  el.ref.textContent = `QS. ${formatSurahNameID(s, entry.surah)} (${entry.id})`;
   el.counter.textContent = `${state.activeIndex + 1} / ${state.candidates.length}`;
   el.arabic.textContent = entry.arab_uthmani || "(Teks Arab belum tersedia di chunk)";
   el.translation.textContent = entry.terjemahan || "(Terjemahan belum tersedia di chunk)";
@@ -162,7 +162,7 @@ async function renderActiveVerse() {
   el.audio.playbackRate = Number(el.rateSelect.value);
   el.playBtn.textContent = "Putar Audio";
   el.nextBtn.disabled = state.candidates.length <= 1;
-  setStatus(`Menampilkan QS. ${entry.surah} (${entry.id}).`);
+  setStatus(`Menampilkan QS. ${formatSurahNameID(String(entry.id || '').split(':')[0], entry.surah)} (${entry.id}).`);
 }
 
 async function resolveRangeVerse(surahNum, startAyah, endAyah) {
