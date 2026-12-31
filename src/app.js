@@ -383,7 +383,7 @@ function initSituasiExport() {
   dlBtn?.addEventListener("click", () => {
     const { query, verses, fallbackText } = getSituasiExportPayload();
     const lines = [
-      "Reverse Verse  Hasil Cari Situasi",
+      "Ruang Tadabbur  Hasil Cari Situasi",
       `Kueri: ${query}`,
       `Tanggal: ${new Date().toLocaleString("id-ID")}`,
       "=".repeat(40),
@@ -408,7 +408,7 @@ function initSituasiExport() {
     const slug = query.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "hasil";
     const a = document.createElement("a");
     a.href = url;
-    a.download = `reverse-verse-${slug}.txt`;
+    a.download = `ruang-tadabbur-${slug}.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
