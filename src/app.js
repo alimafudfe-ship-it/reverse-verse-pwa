@@ -86,7 +86,7 @@ async function resolveVerseText(entryOrId) {
     ayah: Number(a),
     arab_uthmani: verse?.arab_uthmani || (isObj ? entryOrId.arab_uthmani : "") || "",
     terjemahan: verse?.terjemahan || (isObj ? entryOrId.terjemahan : "") || "",
-    note: isObj ? (entryOrId.note || "") : "",
+    note: isObj ? (entryOrId.note || entryOrId.catatan || "") : "",
     audio_key: (isObj && entryOrId.audio_key) || `${s.padStart(3, "0")}${a.padStart(3, "0")}`
   };
 }
