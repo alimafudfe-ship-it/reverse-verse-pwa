@@ -41,6 +41,38 @@
       #murottalVersePreview{white-space:pre-line}
       #murottalVersePreview .murottal-ref{font-size:.8rem;color:var(--muted);margin-bottom:4px}
       #murottalVersePreview .arabic{font-size:1.55rem;line-height:2;margin:2px 0 8px}
+
+      @media print {
+        header,
+        .rv-tabs,
+        #panelMurottal,
+        #searchForm,
+        #quickChips,
+        #statusMsg,
+        #searchExportActions,
+        .audio-controls,
+        #resultCard .actions-row,
+        .disclaimer {
+          display:none !important;
+        }
+        body {
+          background:#fff !important;
+        }
+        .app {
+          max-width:100% !important;
+          padding:0 !important;
+        }
+        #resultCard {
+          border:none !important;
+          padding:0 !important;
+          margin:0 !important;
+        }
+        .arabic {
+          direction:rtl;
+          text-align:right;
+          break-inside:avoid;
+        }
+      }
     </style>
   </head>
   <body>
@@ -70,6 +102,10 @@
             <button type="button" class="chip" data-query="dzikir">Dzikir</button>
           </div>
           <p id="statusMsg" class="status">Memuat indeks ayat terverifikasi...</p>
+          <div class="actions-row" id="searchExportActions">
+            <button type="button" id="btnPrintSituasiPdf">Print / PDF</button>
+            <button type="button" id="btnDownloadSituasiTxt">Download TXT</button>
+          </div>
         </section>
 
         <section id="resultCard" class="panel hidden" aria-live="polite">
