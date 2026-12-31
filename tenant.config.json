@@ -1,0 +1,40 @@
+{
+  "brandName": "Ruang Tadabbur",
+  "tagline": "Refleksi kondisi & murottal yang tenang",
+  "bannerImage": "",
+  "showBanner": false,
+  "hideCreatorBadge": false,
+  "qaris": [
+    {
+      "id": "default",
+      "label": "Qari Bawaan (Streaming)",
+      "baseUrl": ""
+    }
+  ],
+  "maqamat": [
+    {
+      "id": "standard",
+      "label": "Murattal Standar",
+      "mode": "stream",
+      "items": []
+    },
+    {
+      "id": "bayati",
+      "label": "Koleksi Bayati (Kurasi)",
+      "mode": "playlist",
+      "items": []
+    },
+    {
+      "id": "hijaz",
+      "label": "Koleksi Hijaz (Kurasi)",
+      "mode": "playlist",
+      "items": []
+    },
+    {
+      "id": "nahawand",
+      "label": "Koleksi Nahawand (Kurasi)",
+      "mode": "playlist",
+      "items": []
+    }
+  ]
+}

@@ -457,6 +457,63 @@ input:focus, textarea:focus, select:focus {
 .report-issue-btn {
   display: none !important;
 }
+
+/* === Ruang Tadabbur: Tenant Banner & Kiosk Mode === */
+.rt-tenant-banner {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 26px 22px;
+  margin-bottom: 14px;
+  background: linear-gradient(125deg, rgba(7, 43, 34, 0.92), rgba(14, 66, 53, 0.88));
+  color: #f4efe6;
+  border: 1px solid rgba(198, 156, 70, 0.45);
+  background-size: cover;
+  background-position: center;
+}
+.rt-tenant-banner.is-active { display: block; }
+.rt-tenant-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 43, 34, 0.86) 0%, rgba(7, 43, 34, 0.58) 100%);
+  pointer-events: none;
+}
+.rt-tenant-banner > * { position: relative; z-index: 1; }
+.rt-tenant-banner h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  letter-spacing: 0.01em;
+}
+.rt-tenant-banner p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+
+.rt-audio-extras {
+  display: none;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+.rt-audio-extras.is-active { display: flex; }
+.rt-audio-extras label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.rt-audio-extras select {
+  min-height: 36px;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+body.rt-kiosk-mode .chips,
+body.rt-kiosk-mode .tabs,
+body.rt-kiosk-mode [role="tablist"] { display: none !important; }
+body.rt-kiosk-mode .arabic,
+body.rt-kiosk-mode .arab-uthmani,
+body.rt-kiosk-mode [lang="ar"] { font-size: clamp(2rem, 4.5vw, 3.1rem) !important; }
 </style>
   </head>
   <body>

@@ -652,3 +652,120 @@ function initMurottalTab() {
     player.playVerse(surah, ayat);
   });
 }
+
+
+function initTenantConfig() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("mode") === "kiosk") {
+    document.body.classList.add("rt-kiosk-mode");
+  }
+
+  window.__RT_TENANT__ = {
+    qaris: [{ id: "default", label: "Qari Bawaan (Streaming)", baseUrl: "" }],
+    maqamat: [{ id: "standard", label: "Murattal Standar", mode: "stream", items: [] }],
+    selectedQari: "default",
+    selectedMaqam: "standard"
+  };
+
+  fetch("./tenant.config.json", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((cfg) => {
+      if (!cfg || typeof cfg !== "object") return;
+      applyTenantBanner(cfg);
+      applyTenantAudioOptions(cfg);
+    })
+    .catch(() => {});
+}
+
+function applyTenantBanner(cfg) {
+  if (!cfg.showBanner) return;
+  const hostMain = document.querySelector("main") || document.body;
+  let banner = document.getElementById("rtTenantBanner");
+  if (!banner) {
+    banner = document.createElement("section");
+    banner.id = "rtTenantBanner";
+    banner.className = "rt-tenant-banner";
+    const h2 = document.createElement("h2");
+    const p = document.createElement("p");
+    banner.append(h2, p);
+    hostMain.prepend(banner);
+  }
+  const h2 = banner.querySelector("h2");
+  const p = banner.querySelector("p");
+  if (h2 && cfg.brandName) h2.textContent = String(cfg.brandName);
+  if (p && cfg.tagline) p.textContent = String(cfg.tagline);
+  if (cfg.bannerImage) {
+    banner.style.backgroundImage = `url("${String(cfg.bannerImage).replace(/"/g, "")}")`;
+  }
+  banner.classList.add("is-active");
+}
+
+function applyTenantAudioOptions(cfg) {
+  const qaris = Array.isArray(cfg.qaris) ? cfg.qaris.filter((q) => q && q.id && q.label) : [];
+  const maqamat = Array.isArray(cfg.maqamat) ? cfg.maqamat.filter((m) => m && m.id && m.label) : [];
+  if (qaris.length <= 1 && maqamat.length <= 1) return;
+
+  window.__RT_TENANT__.qaris = qaris.length ? qaris : window.__RT_TENANT__.qaris;
+  window.__RT_TENANT__.maqamat = maqamat.length ? maqamat : window.__RT_TENANT__.maqamat;
+
+  const audioEl = document.querySelector("audio");
+  const anchor = (audioEl && audioEl.parentElement) || document.querySelector(".audio-controls");
+  if (!anchor) return;
+
+  let box = document.getElementById("rtAudioExtras");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "rtAudioExtras";
+    box.className = "rt-audio-extras";
+    anchor.appendChild(box);
+  }
+  box.replaceChildren();
+
+  if (qaris.length > 1) {
+    const lbl = document.createElement("label");
+    lbl.textContent = "Qari: ";
+    const sel = document.createElement("select");
+    sel.id = "rtQariSelect";
+    qaris.forEach((q) => {
+      const opt = document.createElement("option");
+      opt.value = q.id;
+      opt.textContent = q.label;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", () => {
+      window.__RT_TENANT__.selectedQari = sel.value;
+    });
+    lbl.appendChild(sel);
+    box.appendChild(lbl);
+  }
+
+  if (maqamat.length > 1) {
+    const lbl = document.createElement("label");
+    lbl.textContent = "Irama: ";
+    const sel = document.createElement("select");
+    sel.id = "rtMaqamSelect";
+    maqamat.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = m.label;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", () => {
+      window.__RT_TENANT__.selectedMaqam = sel.value;
+      const chosen = window.__RT_TENANT__.maqamat.find((x) => x.id === sel.value);
+      if (chosen && chosen.mode === "playlist" && Array.isArray(chosen.items) && chosen.items.length && audioEl) {
+        const firstUrl = chosen.items[0].url;
+        if (firstUrl) {
+          audioEl.src = firstUrl;
+          audioEl.play().catch(() => {});
+        }
+      }
+    });
+    lbl.appendChild(sel);
+    box.appendChild(lbl);
+  }
+
+  box.classList.add("is-active");
+}
+
+initTenantConfig();
