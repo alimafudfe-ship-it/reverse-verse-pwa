@@ -841,3 +841,24 @@ function rtPlayTenantSelection(audioEl) {
   }
   return false;
 }
+
+
+window.addEventListener("DOMContentLoaded", () => {
+  const audio = document.getElementById("audioPlayer") || document.querySelector("audio");
+  if (!audio || audio.dataset.rtFallbackBound) return;
+  audio.dataset.rtFallbackBound = "1";
+  audio.addEventListener("error", () => {
+    const tenant = window.__RT_TENANT__;
+    if (!tenant || tenant.selectedQari === "default") return;
+    const s = String(window.__RT_CURRENT_SURAH__ || 1).padStart(3, "0");
+    const a = String(window.__RT_CURRENT_AYAH__ || 1).padStart(3, "0");
+    const fallback = `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+    if (audio.src && audio.src !== fallback) {
+      tenant.selectedQari = "default";
+      const sel = document.getElementById("rtQariSelect");
+      if (sel) sel.value = "default";
+      audio.src = fallback;
+      audio.load();
+    }
+  });
+});
