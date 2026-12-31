@@ -631,6 +631,18 @@ function initMurottalTab() {
     }
   });
 
+  function syncMurottalSrcPreview() {
+    const surah = Math.min(114, Math.max(1, Number(selectSurah?.value || 2)));
+    const ayat  = Math.max(1, Number(inputAyat?.value || 1));
+    const url   = rtBuildQariUrl(surah, ayat, defaultEveryAyahUrl(surah, ayat, AUDIO_CDN_BASE));
+    if (audioEl.getAttribute("src") !== url) {
+      audioEl.src = url;
+      audioEl.load();
+    }
+    window.__RT_CURRENT_SURAH__ = surah;
+    window.__RT_CURRENT_AYAH__  = ayat;
+  }
+
   function switchTab(mode) {
     const isMurottal = mode === "murottal";
     if (panelMurottal) {
@@ -645,6 +657,7 @@ function initMurottalTab() {
     tabCari?.classList.toggle("active", !isMurottal);
     if (isMurottal) {
       if (el?.audio && !el.audio.paused) el.audio.pause();
+      syncMurottalSrcPreview();
     } else {
       player.stop();
     }
@@ -669,6 +682,8 @@ function initMurottalTab() {
 
   stopBtn?.addEventListener("click", () => player.stop());
   selectRepeat?.addEventListener("change", () => player.setRepeat(selectRepeat.value));
+  selectSurah?.addEventListener("change", () => { if (player.state.status !== "playing") syncMurottalSrcPreview(); });
+  inputAyat?.addEventListener("change", () => { if (player.state.status !== "playing") syncMurottalSrcPreview(); });
 
   audioEl.addEventListener("click", () => {
     if (!audioEl.getAttribute("src") && player.state.status !== "playing") {
