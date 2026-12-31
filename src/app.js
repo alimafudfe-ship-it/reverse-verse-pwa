@@ -383,18 +383,24 @@ function initMurottalTab() {
     }
   });
 
-  function switchTab(mode) {
-    const isMurottal = mode === "murottal";
-    if (panelMurottal) panelMurottal.hidden = !isMurottal;
-    if (panelCari) panelCari.hidden = isMurottal;
-    tabMurottal?.classList.toggle("active", isMurottal);
-    tabCari?.classList.toggle("active", !isMurottal);
-    if (isMurottal) {
-      if (typeof state !== "undefined" && state?.audio && !state.audio.paused) state.audio.pause();
-    } else {
-      player.stop();
-    }
+function switchTab(mode) {
+  const isMurottal = mode === "murottal";
+  if (panelMurottal) {
+    panelMurottal.hidden = !isMurottal;
+    panelMurottal.classList.toggle("hidden", !isMurottal);
   }
+  if (panelCari) {
+    panelCari.hidden = isMurottal;
+    panelCari.classList.toggle("hidden", isMurottal);
+  }
+  tabMurottal?.classList.toggle("active", isMurottal);
+  tabCari?.classList.toggle("active", !isMurottal);
+  if (isMurottal) {
+    if (typeof state !== "undefined" && state?.audio && !state.audio.paused) state.audio.pause();
+  } else {
+    player.stop();
+  }
+}
 
   tabCari?.addEventListener("click", () => switchTab("cari"));
   tabMurottal?.addEventListener("click", () => switchTab("murottal"));
