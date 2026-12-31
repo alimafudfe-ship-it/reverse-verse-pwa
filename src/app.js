@@ -130,7 +130,7 @@ async function renderActiveVerse() {
   state.candidates[state.activeIndex] = entry;
 
   el.card.classList.remove("hidden");
-  el.ref.textContent = `QS. ${formatSurahNameID(s, entry.surah)} (${entry.id})`;
+  el.ref.textContent = `QS. ${formatSurahNameID(String(entry.id || '').split(':')[0], entry.surah)} (${entry.id})`;
   el.counter.textContent = `${state.activeIndex + 1} / ${state.candidates.length}`;
   el.arabic.textContent = entry.arab_uthmani || "(Teks Arab belum tersedia di chunk)";
   el.translation.textContent = entry.terjemahan || "(Terjemahan belum tersedia di chunk)";
