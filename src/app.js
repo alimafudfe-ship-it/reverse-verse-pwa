@@ -120,6 +120,82 @@ async function resolveVerseText(entryOrId) {
   };
 }
 
+function syncVersePagerUI() {
+  const counterEl =
+    document.getElementById("resultCounter") ||
+    document.querySelector("#resultCounter") ||
+    document.querySelector("[data-verse-counter]");
+  const altBtn =
+    document.getElementById("nextCandidateBtn") ||
+    document.querySelector("#nextCandidateBtn") ||
+    document.querySelector("[data-action='alt-view']");
+  if (!counterEl || !counterEl.parentElement) return;
+
+  const total = Array.isArray(state.candidates) ? state.candidates.length : 0;
+  const idx = Math.max(0, Number(state.activeIndex) || 0);
+
+  let host = counterEl.parentElement.querySelector(".verse-pager-top");
+  if (!host) {
+    host = document.createElement("div");
+    host.className = "verse-pager-top";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "pager-prev";
+    prevBtn.textContent = "\u2190";
+    prevBtn.title = "Ayat sebelumnya";
+    prevBtn.addEventListener("click", () => {
+      if (total <= 1) return;
+      state.activeIndex = (idx - 1 + total) % total;
+      renderActiveVerse();
+    });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "pager-next";
+    nextBtn.textContent = "Next \u2192";
+    nextBtn.addEventListener("click", () => {
+      if (total <= 1) return;
+      const nextBtnOrig = document.getElementById("nextCandidateBtn");
+      if (nextBtnOrig && typeof nextBtnOrig.click === "function" && total <= 1) {
+        nextBtnOrig.click();
+      } else {
+        state.activeIndex = (idx + 1) % total;
+        renderActiveVerse();
+      }
+    });
+
+    const noteEl = document.createElement("span");
+    noteEl.className = "pager-note";
+
+    host.append(prevBtn, counterEl, nextBtn, noteEl);
+    counterEl.parentElement.appendChild(host);
+  }
+
+  const prevBtn = host.querySelector(".pager-prev");
+  const nextBtn = host.querySelector(".pager-next");
+  const noteEl = host.querySelector(".pager-note");
+
+  counterEl.textContent = total > 1 ? `Ayat ${idx + 1} dari ${total}` : `${total || 1}/${total || 1}`;
+
+  if (prevBtn && nextBtn && noteEl) {
+    const hasMany = total > 1;
+    prevBtn.hidden = !hasMany;
+    nextBtn.hidden = !hasMany;
+    if (hasMany) {
+      const nextNum = idx + 2 <= total ? idx + 2 : 1;
+      noteEl.textContent = `Ada ${total} ayat terkait kondisi ini \u2014 klik Next untuk ayat ke-${nextNum}.`;
+    } else {
+      noteEl.textContent = "";
+    }
+  }
+
+  if (altBtn) {
+    altBtn.hidden = true;
+    altBtn.style.display = "none";
+  }
+}
+
 async function renderActiveVerse() {
   const candidate = state.candidates[state.activeIndex];
   if (!candidate) return el.card.classList.add("hidden");
@@ -131,6 +207,7 @@ async function renderActiveVerse() {
 
   el.card.classList.remove("hidden");
   el.ref.textContent = `QS. ${formatSurahNameID(String(entry.id || '').split(':')[0], entry.surah)} (${entry.id})`;
+  syncVersePagerUI();
   el.counter.textContent = `${state.activeIndex + 1} / ${state.candidates.length}`;
   el.arabic.textContent = entry.arab_uthmani || "(Teks Arab belum tersedia di chunk)";
   el.translation.textContent = entry.terjemahan || "(Terjemahan belum tersedia di chunk)";
