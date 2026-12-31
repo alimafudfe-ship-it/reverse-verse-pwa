@@ -698,6 +698,7 @@ function applyTenantBanner(cfg) {
     banner.style.backgroundImage = `url("${String(cfg.bannerImage).replace(/"/g, "")}")`;
   }
   banner.classList.add("is-active");
+  document.body.classList.add("rt-has-tenant-banner");
 }
 
 function applyTenantAudioOptions(cfg) {
