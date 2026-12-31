@@ -36,6 +36,31 @@ const FALLBACK_TAG_PRIORITY = [
   "rezeki"
 ];
 
+const WAVE_PRIORITY = {
+  g: 28,
+  f: 24,
+  e: 20,
+  d: 16,
+  c: 12,
+  b: 8,
+  a: 4
+};
+
+function getWavePriority(entry) {
+  const id = String(entry?.id || "").toLowerCase();
+  const waveField = String(entry?.wave || entry?.gelombang || "").toLowerCase();
+
+  let match = id.match(/^wave[-_]?([a-g])(?:[-_]|$)/);
+  if (match) return WAVE_PRIORITY[match[1]] || 0;
+
+  match = waveField.match(/^([a-g])$/);
+  if (match) return WAVE_PRIORITY[match[1]] || 0;
+
+  // Fallback jika entri A-G memakai judul/situasi/catatan tanpa prefix id wave-*
+  if (entry?.situasi || entry?.judul || entry?.catatan) return 10;
+  return 0;
+}
+
 function normalizeText(text) {
   return String(text || "")
     .toLowerCase()
@@ -48,9 +73,7 @@ function stemIndonesianToken(token) {
   let t = normalizeText(token);
   if (t.length <= 4) return t;
 
-  // Hapus awalan umum secara bertahap
   t = t.replace(/^(meng|meny|men|mem|peng|peny|pen|pem|per|ber|ter|ke|se)-?/u, "");
-  // Hapus akhiran umum (-kan, -an, -i, -nya)
   t = t.replace(/(kan|an|i|nya)$/u, "");
 
   return t.length >= 3 ? t : normalizeText(token);
@@ -136,10 +159,16 @@ function buildFallbackCandidates(entries, limit) {
     FALLBACK_TAG_PRIORITY.forEach((prio, i) => {
       if (tags.includes(prio)) tagScore += (FALLBACK_TAG_PRIORITY.length - i);
     });
-    return { entry, tagScore, idx };
+    const waveScore = getWavePriority(entry);
+    return { entry, tagScore, waveScore, idx };
   });
 
-  scored.sort((a, b) => (b.tagScore - a.tagScore) || (a.idx - b.idx));
+  scored.sort(
+    (a, b) =>
+      (b.waveScore - a.waveScore) ||
+      (b.tagScore - a.tagScore) ||
+      (a.idx - b.idx)
+  );
   return scored.slice(0, Math.min(limit, entries.length)).map((x) => x.entry);
 }
 
@@ -178,54 +207,75 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
   if (!Array.isArray(entries) || entries.length === 0) return [];
   if (!rawTokens.length) return buildFallbackCandidates(entries, limit);
 
-  const expandedTerms = expandStemSynonyms(rawTokens);
+  const expandedTerms = expandStemSynonyms(rawTokens, q);
   const { matchedIds, aliasTokens } = getAliasData(q, aliasIndex, expandedTerms);
 
   const ranked = entries
-    .map((entry) => {
+    .map((entry, idx) => {
       const entryId = String(entry.id || "").toLowerCase();
+      const entryAyat = String(entry.ayat || "").toLowerCase();
       const entryTopic = String(entry.topic || entry.topic_id || entry.sinonim_id || "").toLowerCase();
       const tags = Array.isArray(entry.tags) ? entry.tags.map((t) => normalizeText(t)) : [];
+      const judul = normalizeText(entry.judul || "");
+      const situasi = normalizeText(entry.situasi || "");
+      const noteText = normalizeText(entry.note || entry.catatan || "");
       const hay = normalizeText([
-        entry.id || "",
+        entryId,
+        entryAyat,
         entry.surah || "",
+        judul,
+        situasi,
         tags.join(" "),
         entry.terjemahan || "",
-        entry.note || ""
+        noteText
       ].join(" "));
 
       let score = 0;
 
       for (const t of rawTokens) {
-        if (hay.includes(t)) score += 3;
+        if (situasi.includes(t) || judul.includes(t)) score += 6;
+        else if (hay.includes(t)) score += 3;
+
         const stemmed = stemIndonesianToken(t);
         if (stemmed && hay.includes(stemmed)) score += 2;
       }
 
-      if (hay.includes(q)) score += 5;
+      if (q && (situasi.includes(q) || judul.includes(q))) score += 16;
+      else if (q && hay.includes(q)) score += 5;
 
       for (const term of expandedTerms) {
         if (tags.includes(term)) score += 4;
+        else if (situasi.includes(term) || judul.includes(term)) score += 3;
         else if (hay.includes(term)) score += 2;
       }
 
       if (entryTopic && matchedIds.has(entryTopic)) score += 12;
       if (entryId && matchedIds.has(entryId)) score += 12;
+      if (entryAyat && matchedIds.has(entryAyat)) score += 12;
 
       for (const at of aliasTokens) {
         if (tags.includes(at)) score += 3;
         else if (hay.includes(at)) score += 2;
       }
 
-      return { entry, score };
+      const waveScore = getWavePriority(entry);
+      if (score > 0 && waveScore > 0) {
+        score += waveScore;
+      }
+
+      return { entry, score, waveScore, idx };
     })
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort(
+      (a, b) =>
+        (b.score - a.score) ||
+        (b.waveScore - a.waveScore) ||
+        (a.idx - b.idx)
+    )
     .slice(0, limit)
     .map((x) => x.entry);
 
   if (ranked.length > 0) return diversifyBySurah(ranked);
 
-  // Tier terakhir: selalu kembalikan kandidat rujukan terdekat agar tidak pernah kosong
   return buildFallbackCandidates(entries, limit);
 }
