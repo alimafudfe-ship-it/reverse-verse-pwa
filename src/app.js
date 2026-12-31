@@ -670,6 +670,15 @@ function initMurottalTab() {
   stopBtn?.addEventListener("click", () => player.stop());
   selectRepeat?.addEventListener("change", () => player.setRepeat(selectRepeat.value));
 
+  audioEl.addEventListener("click", () => {
+    if (!audioEl.getAttribute("src") && player.state.status !== "playing") {
+      const saved = player.loadSavedPosition();
+      const surah = Number(selectSurah?.value || saved?.surah || 2);
+      const ayat = Math.max(1, Number(inputAyat?.value || saved?.ayat || 1));
+      player.playVerse(surah, ayat);
+    }
+  });
+
   resumeSavedBtn?.addEventListener("click", () => {
     const saved = player.loadSavedPosition();
     const surah = saved?.surah || 2;
