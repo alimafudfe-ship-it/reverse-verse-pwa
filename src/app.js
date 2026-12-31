@@ -1,3 +1,4 @@
+import { createMurottalPlayer, defaultEveryAyahUrl } from "./murottal.js";
 import { matchLocalSituations } from "./matcher.js";
 
 const INDEX_URL = "./data/index-situasi.json";
@@ -234,6 +235,7 @@ async function init() {
     state.entries = data.entries || [];
     if (metaRes && metaRes.ok) {
       surahMeta = await metaRes.json();
+    initMurottalTab();
     }
     if (aliasRes && aliasRes.ok) {
       aliasIndex = await aliasRes.json();
@@ -335,3 +337,92 @@ el.reportBtn.addEventListener("click", () => {
 });
 
 init();
+
+function initMurottalTab() {
+  const tabCari = document.getElementById("tabCariSituasi");
+  const tabMurottal = document.getElementById("tabMurottalSurah");
+  const panelCari = document.getElementById("searchSection");
+  const panelMurottal = document.getElementById("panelMurottal");
+  const selectSurah = document.getElementById("murottalSurahSelect");
+  const inputAyat = document.getElementById("murottalStartAyat");
+  const selectRepeat = document.getElementById("murottalRepeat");
+  const playBtn = document.getElementById("murottalPlayBtn");
+  const pauseBtn = document.getElementById("murottalPauseBtn");
+  const stopBtn = document.getElementById("murottalStopBtn");
+  const resumeSavedBtn = document.getElementById("murottalResumeSavedBtn");
+  const statusEl = document.getElementById("murottalStatus");
+  const previewEl = document.getElementById("murottalVersePreview");
+  const audioEl = document.getElementById("murottalAudio");
+
+  if (!panelMurottal || !audioEl) return;
+
+  const entries = Object.entries(surahMeta || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
+  if (selectSurah && entries.length) {
+    selectSurah.innerHTML = entries
+      .map(([num, meta]) => `<option value="${num}">${num}. ${meta.name || `Surah ${num}`}</option>`)
+      .join("");
+    selectSurah.value = "2";
+  }
+
+  const player = createMurottalPlayer({
+    audioEl,
+    audioBase: AUDIO_CDN_BASE,
+    resolveAudioUrl: (surah, ayat, qari) => defaultEveryAyahUrl(surah, ayat, qari || AUDIO_CDN_BASE),
+    onStateChange(st) {
+      if (statusEl) {
+        const label =
+          st.status === "playing" ? "Memutar" :
+          st.status === "paused" ? "Dijeda" :
+          st.status === "error" ? "Gangguan" : "Siap";
+        const errPart = st.lastError ? ` (${st.lastError})` : "";
+        statusEl.textContent = `${label}  QS ${st.surah}:${st.ayat} / ${st.totalAyat}${errPart}`;
+      }
+      if (pauseBtn) {
+        pauseBtn.textContent = st.status === "paused" ? "Lanjut" : "Jeda";
+      }
+    }
+  });
+
+  function switchTab(mode) {
+    const isMurottal = mode === "murottal";
+    if (panelMurottal) panelMurottal.hidden = !isMurottal;
+    if (panelCari) panelCari.hidden = isMurottal;
+    tabMurottal?.classList.toggle("active", isMurottal);
+    tabCari?.classList.toggle("active", !isMurottal);
+    if (isMurottal) {
+      if (typeof state !== "undefined" && state?.audio && !state.audio.paused) state.audio.pause();
+    } else {
+      player.stop();
+    }
+  }
+
+  tabCari?.addEventListener("click", () => switchTab("cari"));
+  tabMurottal?.addEventListener("click", () => switchTab("murottal"));
+
+  playBtn?.addEventListener("click", async () => {
+    const surah = Number(selectSurah?.value || 2);
+    const ayat = Math.max(1, Number(inputAyat?.value || 1));
+    const verse = await player.playVerse(surah, ayat);
+    if (previewEl && verse) {
+      previewEl.classList.remove("hidden");
+      previewEl.textContent = verse.text || verse.translation || "";
+    }
+  });
+
+  pauseBtn?.addEventListener("click", () => {
+    if (player.state.status === "playing") player.pause();
+    else player.resume();
+  });
+
+  stopBtn?.addEventListener("click", () => player.stop());
+  selectRepeat?.addEventListener("change", () => player.setRepeat(selectRepeat.value));
+
+  resumeSavedBtn?.addEventListener("click", () => {
+    const saved = player.loadSavedPosition();
+    const surah = saved?.surah || 2;
+    const ayat = saved?.ayat || 1;
+    if (selectSurah) selectSurah.value = String(surah);
+    if (inputAyat) inputAyat.value = String(ayat);
+    player.playVerse(surah, ayat);
+  });
+}

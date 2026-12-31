@@ -13,9 +13,14 @@
       body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
       .app{max-width:680px;margin:0 auto;padding:16px 16px 40px}
       header h1{margin:0;font-size:1.35rem} header p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+      .rv-tabs{display:flex;gap:8px;margin:12px 0}
+      .rv-tabs button{padding:8px 14px;font-size:.88rem}
+      .rv-tabs button.active{background:var(--primary-soft);border-color:var(--primary);color:#115e59}
       .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
       .search-row{display:flex;gap:8px}
-      input[type="text"]{flex:1;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:.95rem}
+      input[type="text"],input[type="number"],select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:.95rem;background:var(--card);color:var(--text)}
+      input[type="text"]{flex:1}
+      input[type="number"]{width:96px}
       button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:600;cursor:pointer}
       button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
       button.chip{padding:6px 10px;font-size:.82rem;font-weight:500;border-radius:999px}
@@ -28,45 +33,93 @@
       .note{background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#334155;margin-bottom:12px}
       .audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
       .audio-controls audio{width:100%;margin-top:6px}
+      .murottal-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+      .murottal-grid label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
+      .murottal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
       .actions-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
       .disclaimer{font-size:.78rem;color:var(--muted);margin-top:14px}.hidden{display:none}
     </style>
   </head>
   <body>
     <main class="app">
-      <header><h1>Reverse Verse</h1><p>Cari ayat dari situasi sehari-hari atau lompat langsung (contoh: <strong>1:1-7</strong>).</p></header>
-      <section class="panel">
-        <form id="searchForm" class="search-row">
-          <input id="situationInput" type="text" placeholder="Contoh: gelisah rezeki, sabar, atau 1:1-7" autocomplete="off" />
-          <button type="submit" class="primary">Cari</button>
-        </form>
-        <div class="chips" id="quickChips">
-          <button type="button" class="chip" data-query="rezeki">Gelisah rezeki</button>
-          <button type="button" class="chip" data-query="sabar">Butuh sabar</button>
-          <button type="button" class="chip" data-query="syukur">Syukur</button>
-          <button type="button" class="chip" data-query="keluarga">Keluarga</button>
-          <button type="button" class="chip" data-query="amanah">Amanah</button>
-          <button type="button" class="chip" data-query="dzikir">Dzikir</button>
+      <header>
+        <h1>Reverse Verse</h1>
+        <p>Cari ayat dari situasi sehari-hari atau lompat langsung (contoh: <strong>1:1-7</strong>).</p>
+      </header>
+
+      <div class="rv-tabs" role="tablist" aria-label="Mode aplikasi">
+        <button type="button" id="tabCariSituasi" class="active" role="tab" aria-selected="true">Cari Situasi</button>
+        <button type="button" id="tabMurottalSurah" role="tab" aria-selected="false">Murottal Surah</button>
+      </div>
+
+      <div id="searchSection">
+        <section class="panel">
+          <form id="searchForm" class="search-row">
+            <input id="situationInput" type="text" placeholder="Contoh: gelisah rezeki, sabar, atau 1:1-7" autocomplete="off" />
+            <button type="submit" class="primary">Cari</button>
+          </form>
+          <div class="chips" id="quickChips">
+            <button type="button" class="chip" data-query="rezeki">Gelisah rezeki</button>
+            <button type="button" class="chip" data-query="sabar">Butuh sabar</button>
+            <button type="button" class="chip" data-query="syukur">Syukur</button>
+            <button type="button" class="chip" data-query="keluarga">Keluarga</button>
+            <button type="button" class="chip" data-query="amanah">Amanah</button>
+            <button type="button" class="chip" data-query="dzikir">Dzikir</button>
+          </div>
+          <p id="statusMsg" class="status">Memuat indeks ayat terverifikasi...</p>
+        </section>
+
+        <section id="resultCard" class="panel hidden" aria-live="polite">
+          <div class="verse-meta"><strong id="verseRef">QS. - : -</strong><span id="resultCounter">1 / 1</span></div>
+          <div id="arabicText" class="arabic" lang="ar" dir="rtl"></div>
+          <p id="translationText" class="translation"></p>
+          <div id="noteText" class="note hidden"></div>
+          <div class="audio-controls">
+            <button type="button" id="playBtn" class="primary">Putar Audio</button>
+            <button type="button" id="loopBtn">Loop: Mati</button>
+            <label style="font-size:.84rem;color:var(--muted)">Kecepatan: <select id="rateSelect"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select></label>
+            <audio id="audioPlayer" preload="none" controls></audio>
+          </div>
+          <div class="actions-row">
+            <button type="button" id="nextCandidateBtn">Sudut pandang lain</button>
+            <button type="button" id="copyBtn">Salin rujukan</button>
+            <button type="button" id="reportBtn">Lapor salah teks/audio</button>
+          </div>
+          <p class="disclaimer">Alat bantu refleksi, bukan fatwa. Silakan verifikasi ke guru/ustaz atau mushaf resmi.</p>
+        </section>
+      </div>
+
+      <section id="panelMurottal" class="panel hidden" aria-label="Pemutar Murottal Surah">
+        <div class="murottal-grid">
+          <label>
+            Surah
+            <select id="murottalSurahSelect"></select>
+          </label>
+          <label>
+            Mulai ayat
+            <input type="number" id="murottalStartAyat" min="1" value="1" />
+          </label>
+          <label>
+            Repeat
+            <select id="murottalRepeat">
+              <option value="none">Sekali jalan</option>
+              <option value="verse">Ulang ayat</option>
+              <option value="surah">Ulang surah</option>
+            </select>
+          </label>
         </div>
-        <p id="statusMsg" class="status">Memuat indeks ayat terverifikasi...</p>
-      </section>
-      <section id="resultCard" class="panel hidden" aria-live="polite">
-        <div class="verse-meta"><strong id="verseRef">QS. - : -</strong><span id="resultCounter">1 / 1</span></div>
-        <div id="arabicText" class="arabic" lang="ar" dir="rtl"></div>
-        <p id="translationText" class="translation"></p>
-        <div id="noteText" class="note hidden"></div>
+        <div class="murottal-actions">
+          <button type="button" id="murottalPlayBtn" class="primary">Putar Surah</button>
+          <button type="button" id="murottalPauseBtn">Jeda</button>
+          <button type="button" id="murottalStopBtn">Stop</button>
+          <button type="button" id="murottalResumeSavedBtn">Lanjutkan Terakhir</button>
+        </div>
+        <p id="murottalStatus" class="status">Siap.</p>
+        <div id="murottalVersePreview" class="note hidden"></div>
         <div class="audio-controls">
-          <button type="button" id="playBtn" class="primary">Putar Audio</button>
-          <button type="button" id="loopBtn">Loop: Mati</button>
-          <label style="font-size:.84rem;color:var(--muted)">Kecepatan: <select id="rateSelect"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select></label>
-          <audio id="audioPlayer" preload="none" controls></audio>
+          <audio id="murottalAudio" controls preload="none"></audio>
         </div>
-        <div class="actions-row">
-          <button type="button" id="nextCandidateBtn">Sudut pandang lain</button>
-          <button type="button" id="copyBtn">Salin rujukan</button>
-          <button type="button" id="reportBtn">Lapor salah teks/audio</button>
-        </div>
-        <p class="disclaimer">Alat bantu refleksi, bukan fatwa. Silakan verifikasi ke guru/ustaz atau mushaf resmi.</p>
+        <p class="disclaimer">Audio diputar berantai per ayat (streaming), tidak di-precache ke Service Worker statis.</p>
       </section>
     </main>
     <script type="module" src="./src/app.js"></script>
