@@ -35,15 +35,6 @@ const FALLBACK_TAG_PRIORITY = [
   "ibadah",
   "rezeki"
 ];
-const hay = normalizeText([
-        entry.id || "",
-        entry.surah || "",
-        entry.judul || "",
-        entry.situasi || "",
-        tags.join(" "),
-        entry.terjemahan || "",
-        entry.note || ""
-      ].join(" "));
 
 function normalizeText(text) {
   return String(text || "")
