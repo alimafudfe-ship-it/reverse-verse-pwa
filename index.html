@@ -330,6 +330,40 @@ button:hover, .chip:hover {
   border-color: var(--rt-gold) !important;
 }
 
+
+/* === Ruang Tadabbur: Final Luxury Micro-Polish === */
+header h1, .hero h1, .brand-banner h1 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+header h1::after, .hero h1::after, .brand-banner h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, #e5c47a, rgba(229, 196, 122, 0.1));
+  border-radius: 999px;
+}
+
+[role="tab"][aria-selected="true"],
+.tab.active,
+.tab-btn.active,
+button.active[data-tab] {
+  background: linear-gradient(135deg, #072b22, #124b3c) !important;
+  color: #f7ebd0 !important;
+  border-color: rgba(229, 196, 122, 0.55) !important;
+  box-shadow: 0 8px 18px -10px rgba(7, 43, 34, 0.55);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #c69c46 !important;
+  box-shadow: 0 0 0 3px rgba(198, 156, 70, 0.22) !important;
+}
+
 </style>
   </head>
   <body>
