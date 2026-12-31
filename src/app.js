@@ -737,6 +737,7 @@ function applyTenantAudioOptions(cfg) {
     });
     sel.addEventListener("change", () => {
       window.__RT_TENANT__.selectedQari = sel.value;
+      rtPlayTenantSelection(audioEl);
     });
     lbl.appendChild(sel);
     box.appendChild(lbl);
@@ -755,6 +756,7 @@ function applyTenantAudioOptions(cfg) {
     });
     sel.addEventListener("change", () => {
       window.__RT_TENANT__.selectedMaqam = sel.value;
+      if (rtPlayTenantSelection(audioEl)) return;
       const chosen = window.__RT_TENANT__.maqamat.find((x) => x.id === sel.value);
       if (chosen && chosen.mode === "playlist" && Array.isArray(chosen.items) && chosen.items.length && audioEl) {
         const firstUrl = chosen.items[0].url;
@@ -803,4 +805,39 @@ function applyTenantSetupCta(cfg) {
     a.textContent = "Ajukan setup";
     bar.appendChild(a);
   }
+}
+
+
+function rtPlayTenantSelection(audioEl) {
+  const state = window.__RT_TENANT__;
+  if (!state || !audioEl) return false;
+
+  const maqam = (state.maqamat || []).find((m) => m.id === state.selectedMaqam);
+  if (maqam && maqam.mode === "playlist" && Array.isArray(maqam.items)) {
+    const first = maqam.items.find((it) => it && it.url && /^https?:\/\//i.test(String(it.url).trim()));
+    if (first) {
+      audioEl.pause();
+      audioEl.src = String(first.url).trim();
+      audioEl.load();
+      audioEl.play().catch(() => {});
+      return true;
+    }
+  }
+
+  const qari = (state.qaris || []).find((q) => q.id === state.selectedQari);
+  if (qari && qari.baseUrl && /^https?:\/\//i.test(String(qari.baseUrl).trim())) {
+    const base = String(qari.baseUrl).trim().replace(/\/+$/, "");
+    // Contoh pola surah 3-digit (001.mp3) jika player bawaan memakai surah aktif
+    const surahNum = Number(window.__RT_CURRENT_SURAH__ || 1);
+    const pad3 = String(Math.min(114, Math.max(1, surahNum))).padStart(3, "0");
+    const candidate = base.includes("{surah}")
+      ? base.replace("{surah}", pad3)
+      : `${base}/${pad3}.mp3`;
+    audioEl.pause();
+    audioEl.src = candidate;
+    audioEl.load();
+    audioEl.play().catch(() => {});
+    return true;
+  }
+  return false;
 }
