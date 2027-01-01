@@ -21,8 +21,8 @@ export function createMurottalPlayer({
     totalAyat: 286,
     qari: audioBase,
     playbackRate: 1,
-    repeat: "none", // "none" | "verse" | "surah"
-    status: "idle", // "idle" | "playing" | "paused" | "error"
+    repeat: "none",
+    status: "idle",
     lastError: ""
   };
 
@@ -31,6 +31,7 @@ export function createMurottalPlayer({
   let prefetchAudio = null;
   let prefetchedSrc = "";
   let playingBasmalah = false;
+  let basmalahDoneForSurah = 0;
   const chunkCache = new Map();
 
   function loadSavedPosition() {
@@ -82,12 +83,7 @@ export function createMurottalPlayer({
   }
 
   function prefetchNextVerse() {
-        if (!state.active) return;
-    if (playingBasmalah) {
-      playingBasmalah = false;
-      nextTimer = setTimeout(() => playVerse(state.surah, 1), 80);
-      return;
-    }
+    if (!state.active) return;
     const next = getNextTarget();
     if (!next || (next.surah === state.surah && next.ayat === state.ayat) || next.ayat > state.totalAyat) return;
     const nextSrc = resolveAudioUrl(next.surah, next.ayat, state.qari);
@@ -112,12 +108,26 @@ export function createMurottalPlayer({
     return data;
   }
 
-  async function playVerse(surah, ayat, { resetRetry = true } = {}) {
+  async function setAudioSrcAndPlay(src) {
+    audioEl.playbackRate = state.playbackRate;
+    audioEl.loop = false;
+    audioEl.pause();
+    audioEl.removeAttribute("src");
+    audioEl.src = src;
+    audioEl.load();
+    await audioEl.play();
+  }
+
+  async function playVerse(surah, ayat, { resetRetry = true, skipBasmalah = false } = {}) {
     clearTimer();
     if (resetRetry) retryCount = 0;
 
+    const prevSurah = state.surah;
     state.surah = Number(surah) || 2;
-    state.ayat = Number(ayat) || 1;
+    state.ayat = Math.max(1, Number(ayat) || 1);
+    if (prevSurah !== state.surah) {
+      basmalahDoneForSurah = 0;
+    }
     state.active = true;
     state.lastError = "";
 
@@ -130,22 +140,35 @@ export function createMurottalPlayer({
       verseObj = verses[String(state.ayat)] || null;
     }
 
-        const needsBasmalah = state.ayat === 1 && state.surah !== 1 && state.surah !== 9 && !playingBasmalah;
-    const src = needsBasmalah
-      ? resolveAudioUrl(1, 1, state.qari)
-      : resolveAudioUrl(state.surah, state.ayat, state.qari);
-    if (needsBasmalah) playingBasmalah = true;
-    audioEl.playbackRate = state.playbackRate;
-    audioEl.loop = false;
-    if (audioEl.src !== src) {
-      audioEl.src = src;
-      audioEl.load();
+    const shouldPlayBasmalah =
+      !skipBasmalah &&
+      state.ayat === 1 &&
+      state.surah !== 1 &&
+      state.surah !== 9 &&
+      basmalahDoneForSurah !== state.surah;
+
+    if (shouldPlayBasmalah) {
+      playingBasmalah = true;
+      const basmalahSrc = resolveAudioUrl(1, 1, state.qari);
+      emit();
+      try {
+        await setAudioSrcAndPlay(basmalahSrc);
+        state.status = "playing";
+        emit();
+      } catch (_) {
+        playingBasmalah = false;
+        basmalahDoneForSurah = state.surah;
+        await playVerse(state.surah, 1, { resetRetry: false, skipBasmalah: true });
+      }
+      return verseObj;
     }
 
+    playingBasmalah = false;
+    const src = resolveAudioUrl(state.surah, state.ayat, state.qari);
     emit();
 
     try {
-      await audioEl.play();
+      await setAudioSrcAndPlay(src);
       state.status = "playing";
       savePosition();
       emit();
@@ -175,21 +198,23 @@ export function createMurottalPlayer({
   }
 
   function handleEnded() {
-        if (!state.active) return;
+    if (!state.active) return;
     if (playingBasmalah) {
       playingBasmalah = false;
-      nextTimer = setTimeout(() => playVerse(state.surah, 1), 80);
+      basmalahDoneForSurah = state.surah;
+      nextTimer = setTimeout(() => playVerse(state.surah, 1, { skipBasmalah: true }), 80);
       return;
     }
     if (state.repeat === "verse") {
-      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat), 80);
+      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat, { skipBasmalah: true }), 80);
       return;
     }
     if (state.ayat < state.totalAyat) {
-      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat + 1), 100);
+      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat + 1, { skipBasmalah: true }), 100);
       return;
     }
     if (state.repeat === "surah") {
+      basmalahDoneForSurah = 0;
       nextTimer = setTimeout(() => playVerse(state.surah, 1), 180);
       return;
     }
@@ -197,27 +222,28 @@ export function createMurottalPlayer({
   }
 
   function handleError() {
-        if (!state.active) return;
+    if (!state.active) return;
     if (playingBasmalah) {
       playingBasmalah = false;
-      nextTimer = setTimeout(() => playVerse(state.surah, 1), 80);
+      basmalahDoneForSurah = state.surah;
+      nextTimer = setTimeout(() => playVerse(state.surah, 1, { skipBasmalah: true }), 120);
       return;
     }
     if (retryCount < 1) {
       retryCount += 1;
-      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat, { resetRetry: false }), 250);
+      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat, { resetRetry: false, skipBasmalah: true }), 250);
       return;
     }
     state.lastError = `Audio ${state.surah}:${state.ayat} gagal, melewati ke ayat berikutnya.`;
     if (state.ayat < state.totalAyat) {
-      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat + 1), 200);
+      nextTimer = setTimeout(() => playVerse(state.surah, state.ayat + 1, { skipBasmalah: true }), 200);
     } else {
       stop();
     }
   }
 
   function handleTimeUpdate() {
-    if (!state.active || !audioEl.duration || Number.isNaN(audioEl.duration)) return;
+    if (!state.active || playingBasmalah || !audioEl.duration || Number.isNaN(audioEl.duration)) return;
     if (audioEl.currentTime / audioEl.duration >= 0.5) {
       prefetchNextVerse();
     }
@@ -239,13 +265,15 @@ export function createMurottalPlayer({
     audioEl.play().then(() => {
       state.status = "playing";
       emit();
-      prefetchNextVerse();
+      if (!playingBasmalah) prefetchNextVerse();
     }).catch(() => {});
   }
 
   function stop() {
     clearTimer();
     clearPrefetch();
+    playingBasmalah = false;
+    basmalahDoneForSurah = 0;
     state.active = false;
     state.status = "idle";
     audioEl.pause();
@@ -269,7 +297,7 @@ export function createMurottalPlayer({
     }
     state.status = "playing";
     emit();
-    prefetchNextVerse();
+    if (!playingBasmalah) prefetchNextVerse();
   });
   audioEl.addEventListener("timeupdate", handleTimeUpdate);
   audioEl.addEventListener("ended", handleEnded);
@@ -289,7 +317,7 @@ export function createMurottalPlayer({
     },
     setRepeat(mode) {
       state.repeat = mode;
-      prefetchNextVerse();
+      if (!playingBasmalah) prefetchNextVerse();
       emit();
     },
     setQari(qari) {
