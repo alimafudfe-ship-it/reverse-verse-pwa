@@ -1345,84 +1345,24 @@ function mountTenantAudioExtrasToMurottal() {
 
 
 
+
 // RT_ARABIC_VERSE_NUMBERS
 (() => {
-  const DIGIT_MAP = {
-    "0": "", "1": "", "2": "", "3": "", "4": "",
-    "5": "", "6": "", "7": "", "8": "", "9": ""
+  window.__RT_CONVERT_ARABIC_NUMS__ = () => {
+    if (typeof convertArabicDivs === "function") convertArabicDivs(document);
   };
-
-  function toIndic(str) {
-    return String(str || "").replace(/[0-9]/g, (ch) => DIGIT_MAP[ch] || ch);
-  }
-
-  function convertArabicDivs(root = document) {
-    const els = root.querySelectorAll('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
-    els.forEach((el) => {
-      if (el.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const orig = node.nodeValue;
-        if (!orig) continue;
-
-        let next = orig
-          .replace(/\(\s*([0-9]+)\s*\)/g, function (_m, d) {
-            return "\uFD3E" + toIndic(d) + "\uFD3F";
-          })
-          .replace(/(\uFD3E|)\s*([0-9]+)\s*(\uFD3F|)/g, function (_m, open, d, close) {
-            return open + toIndic(d) + close;
-          })
-          .replace(/\s*([0-9]+)/g, function (_m, d) {
-            return "" + toIndic(d);
-          });
-
-          next = next
-          .replace(/^\uFEFF/, "")
-          .replace(/\uFD3F([٠-٩]+)\uFD3E/g, "\uFD3E$1\uFD3F");
-
-        if (next !== orig) {
-          node.nodeValue = next;
-        }
-      }
-    });
-  }
-
-  window.__RT_CONVERT_ARABIC_NUMS__ = function () {
-    convertArabicDivs(document);
+  const run = () => {
+    if (typeof convertArabicDivs === "function") convertArabicDivs(document);
   };
-
-  function start() {
-    convertArabicDivs(document);
-  }
-
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
+    document.addEventListener("DOMContentLoaded", run, { once: true });
   } else {
-    start();
+    run();
   }
-
-  const obs = new MutationObserver((muts) => {
-    for (const m of muts) {
-      if (m.type === "characterData" && m.target && m.target.parentElement) {
-        const host = m.target.parentElement.closest('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
-        if (host) convertArabicDivs(host.parentElement || document);
-      } else if (m.addedNodes) {
-        m.addedNodes.forEach((n) => {
-          if (n.nodeType === 1) convertArabicDivs(n.parentElement || n);
-        });
-      }
-    }
-  });
-
+  const obs = new MutationObserver(() => run());
   const attach = () => {
-    if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    }
+    if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   if (document.body) attach();
   else document.addEventListener("DOMContentLoaded", attach, { once: true });
-
-  setTimeout(start, 400);
-  setTimeout(start, 1500);
 })();
