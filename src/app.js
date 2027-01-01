@@ -1689,7 +1689,65 @@ function mountTenantAudioExtrasToMurottal() {
   function closeModal() {
     document.getElementById("rtKajianBackdrop")?.classList.remove("is-open");
   }
+function toPad3(n) {
+    return String(Math.min(114, Math.max(1, Number(n) || 1))).padStart(3, "0");
+  }
 
+  async function fetchVerseForKajian(rawRef) {
+    const q = String(rawRef || "").trim();
+    const rangeMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})\s*-\s*(\d{1,3})$/);
+    const singleMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})$/);
+    if (!rangeMatch && !singleMatch) {
+      throw new Error("Format harus surah:ayat (mis. 2:255) atau rentang (mis. 1:1-7).");
+    }
+
+    const sNum = Number((rangeMatch || singleMatch)[1]);
+    const res = await fetch(`./data/surah/${toPad3(sNum)}.json`);
+    if (!res.ok) throw new Error(`Data surah ${sNum} gagal dimuat.`);
+    const chunk = await res.json();
+    const surahName = typeof formatSurahNameID === "function"
+      ? formatSurahNameID(sNum, chunk.name || `Surah ${sNum}`)
+      : (chunk.name || `Surah ${sNum}`);
+
+    if (singleMatch) {
+      const aNum = Number(singleMatch[2]);
+      const v = chunk.verses?.[String(aNum)];
+      if (!v) throw new Error(`Ayat ${sNum}:${aNum} tidak ditemukan.`);
+      const arRaw = `${v.arab_uthmani || ""} (${aNum})`.trim();
+      return {
+        ref: `QS. ${surahName} (${sNum}:${aNum})`,
+        arabic: typeof formatArabicVerseNumbers === "function" ? formatArabicVerseNumbers(arRaw) : arRaw,
+        translation: `[${aNum}] ${v.terjemahan || ""}`.trim(),
+        note: ""
+      };
+    }
+
+    const startA = Number(rangeMatch[2]);
+    const endA = Number(rangeMatch[3]);
+    if (startA > endA || endA - startA > 14) {
+      throw new Error("Rentang ayat tidak valid atau maksimal 15 ayat.");
+    }
+
+    const arParts = [];
+    const trParts = [];
+    for (let a = startA; a <= endA; a++) {
+      const v = chunk.verses?.[String(a)];
+      if (!v) continue;
+      arParts.push(`${v.arab_uthmani || ""} (${a})`.trim());
+      trParts.push(`[${a}] ${v.terjemahan || ""}`.trim());
+    }
+    if (!arParts.length && !trParts.length) {
+      throw new Error("Ayat dalam rentang tidak ditemukan.");
+    }
+
+    const arJoined = arParts.join(" ");
+    return {
+      ref: `QS. ${surahName} (${sNum}:${startA}-${endA})`,
+      arabic: typeof formatArabicVerseNumbers === "function" ? formatArabicVerseNumbers(arJoined) : arJoined,
+      translation: trParts.join(" "),
+      note: ""
+    };
+  }
   function initLembarKajian() {
     const sheet = loadSheet();
     updateBadges(sheet.items.length);
@@ -1764,6 +1822,47 @@ function mountTenantAudioExtrasToMurottal() {
       setTimeout(() => {
         document.body.classList.remove("rt-printing-kajian");
       }, 400);
+    });
+    const addRefBtn = document.getElementById("btnAddRefToKajian");
+    const addRefInput = document.getElementById("kajianAddRefInput");
+    addRefBtn?.addEventListener("click", async () => {
+      const raw = addRefInput?.value || "";
+      addRefBtn.disabled = true;
+      const prevLabel = addRefBtn.textContent;
+      addRefBtn.textContent = "Memuat...";
+      try {
+        const entry = await fetchVerseForKajian(raw);
+        const cur = loadSheet();
+        if (!cur.items.some((x) => x.ref === entry.ref)) {
+          cur.items.push(entry);
+          saveSheet(cur);
+        }
+        renderModalList(cur);
+        if (addRefInput) addRefInput.value = "";
+        addRefBtn.textContent = "Masuk!";
+      } catch (err) {
+        alert(err?.message || "Gagal mengambil ayat.");
+        addRefBtn.textContent = prevLabel;
+      } finally {
+        addRefBtn.disabled = false;
+        setTimeout(() => { addRefBtn.textContent = "+ Ambil Ayat"; }, 1200);
+      }
+    });
+
+    document.getElementById("btnAddActiveToKajian")?.addEventListener("click", () => {
+      const ref = cleanText(document.getElementById("verseRef"));
+      const arabic = cleanText(document.getElementById("arabicText"));
+      const translation = cleanText(document.getElementById("translationText"));
+      if (!ref || (!arabic && !translation)) {
+        alert("Belum ada ayat aktif di halaman utama. Ketik surah:ayat di kolom di atas.");
+        return;
+      }
+      const cur = loadSheet();
+      if (!cur.items.some((x) => x.ref === ref)) {
+        cur.items.push({ ref, arabic, translation, note: "" });
+        saveSheet(cur);
+      }
+      renderModalList(cur);
     });
   }
 
