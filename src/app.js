@@ -2169,3 +2169,77 @@ function mountAllSurahAyatPickers() {
   setTimeout(clean, 1200);
 })();
 
+
+// RT_AUDIO_VOLUME_NORMALIZER
+(() => {
+  if (window.__rtInstallAudioNormalizer) return;
+  window.__rtInstallAudioNormalizer = true;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  const nodesByEl = new WeakMap();
+  let sharedCtx = null;
+
+  function ensureContext() {
+    if (!sharedCtx) {
+      sharedCtx = new AudioCtx();
+    }
+    if (sharedCtx.state === "suspended") {
+      sharedCtx.resume().catch(() => {});
+    }
+    return sharedCtx;
+  }
+
+  function attachNormalizer(audioEl) {
+    if (!audioEl || nodesByEl.has(audioEl)) return;
+    if (!audioEl.crossOrigin) {
+      audioEl.crossOrigin = "anonymous";
+    }
+
+    const bind = () => {
+      if (nodesByEl.has(audioEl)) return;
+      try {
+        const ctx = ensureContext();
+        const source = ctx.createMediaElementSource(audioEl);
+
+        // Kompresor lembut untuk meratakan ayat yang pelan vs keras
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.2;
+
+        const makeupGain = ctx.createGain();
+        makeupGain.gain.value = 1.15;
+
+        source.connect(comp);
+        comp.connect(makeupGain);
+        makeupGain.connect(ctx.destination);
+
+        nodesByEl.set(audioEl, { ctx, source, comp, makeupGain });
+      } catch (_) {
+        // Fallback aman: biarkan pemutaran <audio> standar berjalan jika CORS memblokir Web Audio
+      }
+    };
+
+    audioEl.addEventListener("play", () => {
+      ensureContext();
+      bind();
+    }, { passive: true });
+  }
+
+  const initTargets = () => {
+    ["audioPlayer", "murottalAudio"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) attachNormalizer(el);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTargets, { once: true });
+  } else {
+    initTargets();
+  }
+})();
