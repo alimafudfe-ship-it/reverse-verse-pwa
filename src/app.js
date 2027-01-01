@@ -1543,7 +1543,7 @@ function mountTenantAudioExtrasToMurottal() {
       if (rawV2) {
         const parsed = JSON.parse(rawV2);
         const sheets = Array.isArray(parsed.sheets) && parsed.sheets.length
-          ? parsed.sheets.map((s) => makeSheet({ ...s, items: Array.isArray(s.items) ? s.items : [] }))
+          ? parsed.sheets.map((s) => makeSheet({ ...s, items: Array.isArray(s.items) ? s.items.filter(x => !/Al-Fatihah\s*\(1:1-7\)/i.test(String(x?.ref || ""))) : [] }))
           : [makeSheet({ title: "Kajian Utama" })];
         const activeId = sheets.some((s) => s.id === parsed.activeId) ? parsed.activeId : sheets[0].id;
         return { activeId, sheets };
@@ -1555,7 +1555,7 @@ function mountTenantAudioExtrasToMurottal() {
           title: String(v1.title || "Kajian Utama"),
           host: String(v1.host || ""),
           date: String(v1.date || todayLabel()),
-          items: Array.isArray(v1.items) ? v1.items : []
+          items: Array.isArray(v1.items) ? v1.items.filter(x => !/Al-Fatihah\s*\(1:1-7\)/i.test(String(x?.ref || ""))) : []
         });
         return { activeId: migrated.id, sheets: [migrated] };
       }
@@ -1931,7 +1931,7 @@ function mountTenantAudioExtrasToMurottal() {
             title: String(s.title || "Import Kajian"),
             host: String(s.host || ""),
             date: String(s.date || todayLabel()),
-            items: Array.isArray(s.items) ? s.items : []
+            items: Array.isArray(s.items) ? s.items.filter(x => !/Al-Fatihah\s*\(1:1-7\)/i.test(String(x?.ref || ""))) : []
           }));
         });
         store.activeId = store.sheets[store.sheets.length - 1].id;
