@@ -1592,8 +1592,16 @@ function mountTenantAudioExtrasToMurottal() {
   const toPad3 = (n) => String(Math.min(114, Math.max(1, Number(n) || 1))).padStart(3, "0");
 
   function normalizeQueryDigits(raw) {
-    const map = { "": "0", "": "1", "": "2", "": "3", "": "4", "": "5", "": "6", "": "7", "": "8", "": "9" };
-    return String(raw || "").replace(/[-]/g, (d) => map[d] || d).replace(/[]/g, "-").trim();
+    const map = {
+      "": "0", "": "1", "": "2", "": "3", "": "4",
+      "": "5", "": "6", "": "7", "": "8", "": "9",
+      "": "0", "": "1", "": "2", "": "3", "": "4",
+      "": "5", "": "6", "": "7", "": "8", "": "9"
+    };
+    return String(raw || "")
+      .replace(/[--]/g, (d) => map[d] || d)
+      .replace(/[]/g, "-")
+      .trim();
   }
 
   function parseKajianQuery(raw) {
@@ -1948,18 +1956,22 @@ function mountTenantAudioExtrasToMurottal() {
   const sSel = document.querySelector('#rtKajianPicker select[aria-label="Pilih Surah"]');
   const a1Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Awal"]');
   const a2Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Akhir"]');
-  const raw = (sSel && a1Sel)
+  const typedRaw = normalizeQueryDigits(addRefInput?.value || "");
+  const pickerRaw = (sSel && a1Sel)
     ? (a2Sel && Number(a2Sel.value) > Number(a1Sel.value)
         ? `${sSel.value}:${a1Sel.value}-${a2Sel.value}`
         : `${sSel.value}:${a1Sel.value}`)
-    : (addRefInput?.value || "").trim();
+    : "";
+  const raw = typedRaw || pickerRaw;
   if (addRefInput && raw) addRefInput.value = raw;
   if (!raw) return setAddStatus("Pilih surah/ayat dulu.", true);
   if (addRefBtn) addRefBtn.disabled = true;
   try {
+    const parsed = parseKajianQuery(raw);
+    if (!parsed) throw new Error("Format harus surah:ayat (mis. 2:3-5).");
     const entry = await fetchVerseForKajian(raw);
-    const expectedPrefix = `(${raw.split("-")[0]}:`;
-    if (!String(entry?.ref || "").includes(expectedPrefix)) {
+    const expectedRef = `(${parsed.sNum}:`;
+    if (!String(entry?.ref || "").includes(expectedRef)) {
       throw new Error(`Hasil tidak cocok: diminta ${raw}, dapat ${entry?.ref || "-"}`);
     }
     const exists = pushEntryToActive(entry);
@@ -1973,7 +1985,7 @@ function mountTenantAudioExtrasToMurottal() {
 
     addRefInput?.addEventListener("input", () => {
       clearTimeout(kajianPreviewTimer);
-      kajianFilterQuery = (addRefInput.value || "").trim();
+      const v = (addRefInput.value || "").trim(); kajianFilterQuery = /^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(v) ? "" : v;
       renderModalList(getActiveSheet(loadStore()));
     });
 
