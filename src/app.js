@@ -2016,7 +2016,12 @@ function mountTenantAudioExtrasToMurottal() {
     };
 
 
-    addRefBtn?.addEventListener("click", handleAddRef);
+        const freshAddBtn = addRefBtn?.cloneNode(true);
+    if (addRefBtn && freshAddBtn && addRefBtn.parentNode) {
+      addRefBtn.parentNode.replaceChild(freshAddBtn, addRefBtn);
+    }
+    const targetAddBtn = freshAddBtn || addRefBtn;
+    targetAddBtn?.addEventListener("click", handleAddRef);
     addRefInput?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); handleAddRef(); }
     });
