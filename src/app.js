@@ -1477,7 +1477,7 @@ function mountTenantAudioExtrasToMurottal() {
   }
 
   function syncArabicContainers(root = document) {
-    const targets = root.querySelectorAll('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
+    const targets = root.querySelectorAll('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview, .k-arabic, .kp-arabic');
     targets.forEach(enhanceArabicElement);
 
     const trTargets = root.querySelectorAll('.translation, #translationText, #murottalVersePreview .translation');
