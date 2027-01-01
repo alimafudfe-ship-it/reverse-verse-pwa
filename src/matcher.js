@@ -1,4 +1,4 @@
-const STOPWORDS = new Set([
+﻿const STOPWORDS = new Set([
   "sinonim", "dan", "yang", "di", "ke", "dari", "dalam", "dengan",
   "atau", "untuk", "pada", "karena", "saat", "tidak", "lebih", "seperti",
   "orang", "merasa", "fikih", "kisah", "doa", "keutamaan", "larangan",
@@ -236,7 +236,12 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
         else if (hay.includes(at)) score += 2;
       }
 
-      const waveScore = getWavePriority(entry);
+      const isWave = String(entry?.id || "").startsWith("wave-");
+      const hay = [entry?.note, entry?.catatan, entry?.situasi, entry?.judul, ...(Array.isArray(entry?.tags) ? entry.tags : [])].join(" ").toLowerCase();
+      if (q && (Array.isArray(entry?.tags) && entry.tags.map(t => String(t).toLowerCase()).includes(q))) { score += 45; reasons.add("exact-tag-boost:" + q); }
+      else if (q && hay.includes(q)) { score += 25; reasons.add("exact-hay-boost:" + q); }
+      const rawWave = getWavePriority(entry);
+      const waveScore = isWave ? Math.min(4, Math.round(rawWave * 0.08)) : Math.min(6, Math.round(rawWave * 0.1));
       if (score > 0 && waveScore > 0) score += waveScore;
 
       const outEntry = options.includeReasons
@@ -250,6 +255,6 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
     .slice(0, limit)
     .map((x) => x.entry);
 
-  if (ranked.length > 0) return diversifyBySurah(ranked);
+  if (ranked.length > 0) { const exact = ranked.filter(r => r.score >= 45); return exact.length >= limit ? exact.slice(0, limit) : diversifyBySurah(ranked); }
   return buildFallbackCandidates(entries, limit);
 }
