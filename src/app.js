@@ -2149,3 +2149,20 @@ function mountAllSurahAyatPickers() {
 
 
 
+
+(function __rtPageshowClean11() {
+  if (window.__rtPageshowClean11Done) return;
+  window.__rtPageshowClean11Done = true;
+  const clean = () => {
+    const el = document.getElementById("situationInput");
+    if (!el) return;
+    const v = String(el.value || "").trim();
+    if (/^1:1(?:\s*[-]\s*7)?$/.test(v)) {
+      el.value = "";
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  };
+  window.addEventListener("pageshow", () => setTimeout(clean, 0));
+  setTimeout(clean, 400);
+  setTimeout(clean, 1200);
+})();

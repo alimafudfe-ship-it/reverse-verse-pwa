@@ -1,4 +1,4 @@
-﻿const STATIC_CACHE = "rv-static-20270102-004430";
+﻿const STATIC_CACHE = "rv-static-20270102-004748";
 const AUDIO_CACHE = "rv-audio-v3";
 const MAX_AUDIO_ITEMS = 25;
 const CORE_ASSETS = [
@@ -132,6 +132,7 @@ event.respondWith(
     })()
   );
 });
+
 
 
 
