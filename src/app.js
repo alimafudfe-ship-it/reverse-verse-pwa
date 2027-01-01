@@ -2203,24 +2203,33 @@ function mountAllSurahAyatPickers() {
         const ctx = ensureContext();
         const source = ctx.createMediaElementSource(audioEl);
 
-        // Kompresor lembut untuk meratakan ayat yang pelan vs keras
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -18;
-        comp.knee.value = 18;
-        comp.ratio.value = 4;
-        comp.attack.value = 0.005;
-        comp.release.value = 0.2;
+        // Leveler: menekan bagian keras lebih tegas tanpa menaikkan puncak
+        const leveler = ctx.createDynamicsCompressor();
+        leveler.threshold.value = -24;
+        leveler.knee.value = 24;
+        leveler.ratio.value = 6;
+        leveler.attack.value = 0.003;
+        leveler.release.value = 0.25;
 
-        const makeupGain = ctx.createGain();
-        makeupGain.gain.value = 1.15;
+        // Ceiling / Limiter: mencegah ayat keras makin meledak/clipping
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -3;
+        limiter.knee.value = 2;
+        limiter.ratio.value = 20;
+        limiter.attack.value = 0.001;
+        limiter.release.value = 0.1;
 
-        source.connect(comp);
-        comp.connect(makeupGain);
-        makeupGain.connect(ctx.destination);
+        const trimGain = ctx.createGain();
+        trimGain.gain.value = 0.92;
 
-        nodesByEl.set(audioEl, { ctx, source, comp, makeupGain });
+        source.connect(leveler);
+        leveler.connect(limiter);
+        limiter.connect(trimGain);
+        trimGain.connect(ctx.destination);
+
+        nodesByEl.set(audioEl, { ctx, source, leveler, limiter, trimGain });
       } catch (_) {
-        // Fallback aman: biarkan pemutaran <audio> standar berjalan jika CORS memblokir Web Audio
+        // Fallback aman: biarkan <audio> standar berjalan jika CORS memblokir Web Audio
       }
     };
 
@@ -2243,3 +2252,4 @@ function mountAllSurahAyatPickers() {
     initTargets();
   }
 })();
+
