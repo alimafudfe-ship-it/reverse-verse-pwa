@@ -23,7 +23,10 @@ const STEM_SYNONYMS = {
   overthinking: ["gelisah", "cemas", "takut", "tenang", "dzikir"],
   menyesal: ["taubat", "tobat", "ampunan", "istighfar", "maaf"],
   suudzon: ["prasangka", "curiga", "ghibah", "gosip"],
-  "jalan buntu": ["mentok", "buntu", "solusi", "harapan", "sabar"]
+  "jalan buntu": ["mentok", "buntu", "solusi", "harapan", "sabar"],
+  zakat: ["sedekah", "infak", "infaq", "harta", "nafkah", "fakir", "miskin", "rezeki"],
+  infak: ["zakat", "infaq", "sedekah", "nafkah", "harta"],
+  sedekah: ["zakat", "infak", "infaq", "harta", "rezeki"]
 };
 
 const FALLBACK_TAG_PRIORITY = [
@@ -242,7 +245,7 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
       else if (q && hay.includes(q)) { score += 25; reasons.add("exact-hay-boost:" + q); }
       const rawWave = getWavePriority(entry);
       const waveScore = isWave ? Math.min(4, Math.round(rawWave * 0.08)) : Math.min(6, Math.round(rawWave * 0.1));
-      if (score > 0 && waveScore > 0) score += waveScore;
+      if (score > 0 && waveScore > 0) score += Math.min(8, Math.round(waveScore * 0.15));
 
       const outEntry = options.includeReasons
         ? { ...entry, _matchReasons: Array.from(reasons).slice(0, 4) }
@@ -258,3 +261,4 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
   if (ranked.length > 0) { const exact = ranked.filter(r => r.score >= 45); return exact.length >= limit ? exact.slice(0, limit) : diversifyBySurah(ranked); }
   return buildFallbackCandidates(entries, limit);
 }
+
