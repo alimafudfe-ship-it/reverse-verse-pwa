@@ -2082,7 +2082,9 @@ function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
     const a1 = Number(startSel.value || 1);
     const a2 = Math.min(a1 + 14, Math.max(a1, Number(endSel.value || a1)));
     const ref = a1 === a2 ? `${s}:${a1}` : `${s}:${a1}-${a2}`;
-    inputEl.value = ref;
+    if (id !== "rtSearchPicker" || shouldTrigger) {
+      inputEl.value = ref;
+    }
     if (inputEl.id === "kajianAddRefInput") {
       const st = document.getElementById("rtKajianAddStatus");
       if (st) st.textContent = "";
@@ -2166,3 +2168,4 @@ function mountAllSurahAyatPickers() {
   setTimeout(clean, 400);
   setTimeout(clean, 1200);
 })();
+
