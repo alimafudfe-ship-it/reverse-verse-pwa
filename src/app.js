@@ -1508,20 +1508,12 @@ function mountTenantAudioExtrasToMurottal() {
   if (document.body) startObserver();
   else document.addEventListener("DOMContentLoaded", startObserver, { once: true });
 })();
-// RT_LEMBAR_KAJIAN_FEATURE (Multi-Sheet v2)
+// RT_LEMBAR_KAJIAN_FEATURE (Multi-Sheet v2 - Clean)
 (() => {
   const STORAGE_KEY_V2 = "rt_kajian_sheets_v2";
   const STORAGE_KEY_V1 = "rt_kajian_sheet_v1";
-  let kajianPendingPreview = null;
   let kajianFilterQuery = "";
-  const getFilteredItems = (sheet) => {
-    const q = kajianFilterQuery.trim().toLowerCase();
-    const mapped = sheet.items.map((item, idx) => ({ item, idx }));
-    if (!q) return mapped;
-    return mapped.filter(({ item }) =>
-      `${item.ref || ""} ${item.translation || ""} ${item.note || ""}`.toLowerCase().includes(q)
-    );
-  };
+  let kajianPreviewTimer = null;
 
   const todayLabel = () =>
     new Date().toLocaleDateString("id-ID", {
@@ -1544,7 +1536,7 @@ function mountTenantAudioExtrasToMurottal() {
       if (rawV2) {
         const parsed = JSON.parse(rawV2);
         const sheets = Array.isArray(parsed.sheets) && parsed.sheets.length
-          ? parsed.sheets.map((s) => makeSheet({ ...s, items: Array.isArray(s.items) ? s.items.filter(x => !/Al-Fatihah\s*\(1:1-7\)/i.test(String(x?.ref || ""))) : [] }))
+          ? parsed.sheets.map((s) => makeSheet({ ...s, items: Array.isArray(s.items) ? s.items : [] }))
           : [makeSheet({ title: "Kajian Utama" })];
         const activeId = sheets.some((s) => s.id === parsed.activeId) ? parsed.activeId : sheets[0].id;
         return { activeId, sheets };
@@ -1556,7 +1548,7 @@ function mountTenantAudioExtrasToMurottal() {
           title: String(v1.title || "Kajian Utama"),
           host: String(v1.host || ""),
           date: String(v1.date || todayLabel()),
-          items: Array.isArray(v1.items) ? v1.items.filter(x => !/Al-Fatihah\s*\(1:1-7\)/i.test(String(x?.ref || ""))) : []
+          items: Array.isArray(v1.items) ? v1.items : []
         });
         return { activeId: migrated.id, sheets: [migrated] };
       }
@@ -1566,9 +1558,7 @@ function mountTenantAudioExtrasToMurottal() {
   }
 
   function saveStore(store) {
-    try {
-      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(store));
-    } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(store)); } catch {}
     const active = getActiveSheet(store);
     updateBadges(active.items.length, store.sheets.length);
   }
@@ -1578,7 +1568,7 @@ function mountTenantAudioExtrasToMurottal() {
   }
 
   function updateBadges(itemCount, sheetCount = 1) {
-    const label = sheetCount > 1 ? `Lembar Kajian (${itemCount} · ${sheetCount} sheet)` : `Lembar Kajian (${itemCount})`;
+    const label = sheetCount > 1 ? `Lembar Kajian (${itemCount}  ${sheetCount} sheet)` : `Lembar Kajian (${itemCount})`;
     const b1 = document.getElementById("btnOpenKajianModal");
     const b2 = document.getElementById("btnOpenKajianFromCard");
     if (b1) b1.textContent = label;
@@ -1598,12 +1588,12 @@ function mountTenantAudioExtrasToMurottal() {
     });
   }
 
-  const cleanText = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
+  const cleanText = (node) => (node?.textContent || "").replace(/\s+/g, " ").trim();
   const toPad3 = (n) => String(Math.min(114, Math.max(1, Number(n) || 1))).padStart(3, "0");
 
   function normalizeQueryDigits(raw) {
-    const map = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
-    return String(raw || "").replace(/[٠-٩]/g, (d) => map[d] || d).replace(/[–—]/g, "-").trim();
+    const map = { "": "0", "": "1", "": "2", "": "3", "": "4", "": "5", "": "6", "": "7", "": "8", "": "9" };
+    return String(raw || "").replace(/[-]/g, (d) => map[d] || d).replace(/[]/g, "-").trim();
   }
 
   function parseKajianQuery(raw) {
@@ -1620,89 +1610,31 @@ function mountTenantAudioExtrasToMurottal() {
     return null;
   }
 
-  async function buildKajianPreview(raw) {
-    const parsed = parseKajianQuery(raw);
-    if (!parsed || parsed.sNum < 1 || parsed.sNum > 114) return null;
-    const res = await fetch(`./data/surah/${toPad3(parsed.sNum)}.json`);
-    if (!res.ok) return null;
-    const chunk = await res.json();
-    const totalVerses = Object.keys(chunk.verses || {}).length || 1;
-    const surahName = typeof formatSurahNameID === "function" ? formatSurahNameID(parsed.sNum, chunk.name || `Surah ${parsed.sNum}`) : (chunk.name || `Surah ${parsed.sNum}`);
-    const startA = Math.max(1, Math.min(totalVerses, parsed.startA));
-    const maxEnd = parsed.isSurahOnly ? Math.min(totalVerses, 7) : Math.min(totalVerses, parsed.endA);
-    if (startA > maxEnd || maxEnd - startA > 14) return null;
-    const verses = [];
-    for (let a = startA; a <= maxEnd; a++) if (chunk.verses?.[String(a)]) verses.push(a);
-    if (!verses.length) return null;
-    return { sNum: parsed.sNum, surahName, chunk, available: verses, selected: new Set(verses) };
-  }
-
-  function renderKajianPreview(preview) {
-    const box = document.getElementById("rtKajianPreview");
-    const titleEl = document.getElementById("rtKajianPreviewTitle");
-    const chipsEl = document.getElementById("rtKajianPreviewChips");
-    if (!box || !titleEl || !chipsEl) return;
-    if (!preview) {
-      kajianPendingPreview = null;
-      box.classList.add("hidden");
-      chipsEl.replaceChildren();
-      return;
-    }
-    kajianPendingPreview = preview;
-    const listText = [...preview.selected].sort((a, b) => a - b).join("-");
-    titleEl.textContent = `QS. ${preview.surahName} (${preview.sNum}:${listText || "pilih ayat"})`;
-    chipsEl.replaceChildren();
-    preview.available.forEach((aNum) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "rt-kajian-chip" + (preview.selected.has(aNum) ? " is-selected" : "");
-      chip.textContent = `Ayat ${aNum}`;
-      chip.addEventListener("click", () => {
-        if (preview.selected.has(aNum) && preview.selected.size > 1) preview.selected.delete(aNum);
-        else preview.selected.add(aNum);
-        renderKajianPreview(preview);
-      });
-      chipsEl.appendChild(chip);
-    });
-    box.classList.remove("hidden");
-  }
-
-  function previewToEntry(preview) {
-    const nums = [...preview.selected].sort((a, b) => a - b);
-    const arParts = [], trParts = [];
-    nums.forEach((a) => {
-      const v = preview.chunk.verses?.[String(a)];
-      if (!v) return;
-      arParts.push(`${v.arab_uthmani || ""} (${a})`.trim());
-      trParts.push(`[${a}] ${v.terjemahan || ""}`.trim());
-    });
-    const refRange = nums.length === 1 ? `${nums[0]}` : `${nums[0]}-${nums[nums.length - 1]}`;
-    const arJoined = arParts.join(" ");
-    return {
-      ref: `QS. ${preview.surahName} (${preview.sNum}:${refRange})`,
-      arabic: typeof formatArabicVerseNumbers === "function" ? formatArabicVerseNumbers(arJoined) : arJoined,
-      translation: trParts.join(" "),
-      note: ""
-    };
-  }
-
   async function fetchVerseForKajian(rawRef) {
     const parsed = parseKajianQuery(rawRef);
-    if (!parsed) throw new Error("Format harus surah:ayat (mis. 2:255) atau rentang (mis. 1:1-7).");
-    const res = await fetch(`./data/surah/${toPad3(parsed.sNum)}.json`);
-    if (!res.ok) throw new Error(`Data surah ${parsed.sNum} gagal dimuat.`);
-    const chunk = await res.json();
-    const surahName = typeof formatSurahNameID === "function" ? formatSurahNameID(parsed.sNum, chunk.name || `Surah ${parsed.sNum}`) : (chunk.name || `Surah ${parsed.sNum}`);
-    const startA = parsed.startA, endA = parsed.endA;
-    if (startA > endA || endA - startA > 14) throw new Error("Rentang ayat tidak valid atau maksimal 15 ayat.");
-    const arParts = [], trParts = [];
+    if (!parsed || parsed.sNum < 1 || parsed.sNum > 114) {
+      throw new Error("Format harus surah:ayat (mis. 2:255) atau rentang (mis. 1:1-7).");
+    }
+    const chunk = await loadSurahChunk(parsed.sNum);
+    const versesObj = chunk?.verses || {};
+    const maxVerse = Math.max(1, ...Object.keys(versesObj).map(Number).filter(Boolean));
+    const startA = Math.max(1, Math.min(maxVerse, parsed.startA));
+    const endA = parsed.isSurahOnly ? Math.min(maxVerse, 7) : Math.max(startA, Math.min(maxVerse, parsed.endA));
+    if (endA - startA > 14) throw new Error("Rentang ayat maksimal 15 ayat.");
+
+    const arParts = [];
+    const trParts = [];
     for (let a = startA; a <= endA; a++) {
-      const v = chunk.verses?.[String(a)];
+      const v = versesObj[String(a)];
       if (!v) continue;
       arParts.push(`${v.arab_uthmani || ""} (${a})`.trim());
       trParts.push(`[${a}] ${v.terjemahan || ""}`.trim());
     }
     if (!arParts.length && !trParts.length) throw new Error("Ayat tidak ditemukan.");
+
+    const surahName = typeof formatSurahNameID === "function"
+      ? formatSurahNameID(parsed.sNum, chunk.name || `Surah ${parsed.sNum}`)
+      : (chunk.name || `Surah ${parsed.sNum}`);
     const refRange = startA === endA ? `${startA}` : `${startA}-${endA}`;
     const arJoined = arParts.join(" ");
     return {
@@ -1729,24 +1661,26 @@ function mountTenantAudioExtrasToMurottal() {
     return lines.join("\n");
   }
 
+  function getFilteredItems(sheet) {
+    const q = kajianFilterQuery.trim().toLowerCase();
+    const mapped = sheet.items.map((item, idx) => ({ item, idx }));
+    if (!q) return mapped;
+    return mapped.filter(({ item }) =>
+      `${item.ref || ""} ${item.translation || ""} ${item.note || ""}`.toLowerCase().includes(q)
+    );
+  }
+
   function renderModalList(sheet) {
     const listEl = document.getElementById("rtKajianList");
     if (!listEl) return;
     listEl.replaceChildren();
-    if (!sheet.items.length) {
-      const empty = document.createElement("div");
-      empty.className = "rt-kajian-empty";
-      empty.textContent = 'Belum ada ayat tersimpan di lembar ini. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
-      listEl.appendChild(empty);
-      return;
-    }
     const rows = getFilteredItems(sheet);
     if (!rows.length) {
       const empty = document.createElement("div");
       empty.className = "rt-kajian-empty";
       empty.textContent = kajianFilterQuery.trim()
         ? `Tidak ada ayat cocok dengan "${kajianFilterQuery.trim()}" di lembar ini.`
-        : 'Belum ada ayat tersimpan di lembar ini. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
+        : 'Belum ada ayat tersimpan di lembar ini. Pilih surah/ayat lalu klik "+ Ambil Ayat".';
       listEl.appendChild(empty);
       return;
     }
@@ -1794,6 +1728,9 @@ function mountTenantAudioExtrasToMurottal() {
       card.append(head, ar, tr, ta);
       listEl.appendChild(card);
     });
+    if (typeof window.__RT_SYNC_ARABIC_NUMS__ === "function") {
+      setTimeout(() => window.__RT_SYNC_ARABIC_NUMS__(), 20);
+    }
   }
 
   function renderPrintArea(sheet) {
@@ -1806,7 +1743,7 @@ function mountTenantAudioExtrasToMurottal() {
     h1.textContent = sheet.title.trim() || "Lembar Kajian";
     const meta = document.createElement("div");
     meta.className = "kp-meta";
-    meta.textContent = [sheet.host.trim(), sheet.date.trim()].filter(Boolean).join(" · ") || "Ruang Tadabbur";
+    meta.textContent = [sheet.host.trim(), sheet.date.trim()].filter(Boolean).join("  ") || "Ruang Tadabbur";
     header.append(h1, meta);
     area.appendChild(header);
 
@@ -1831,6 +1768,9 @@ function mountTenantAudioExtrasToMurottal() {
       }
       area.appendChild(box);
     });
+    if (typeof window.__RT_SYNC_ARABIC_NUMS__ === "function") {
+      setTimeout(() => window.__RT_SYNC_ARABIC_NUMS__(), 20);
+    }
   }
 
   function syncModalFromStore(store) {
@@ -1846,12 +1786,13 @@ function mountTenantAudioExtrasToMurottal() {
   }
 
   function openModal() {
-    mountAllSurahAyatPickers();
     const backdrop = document.getElementById("rtKajianBackdrop");
     if (!backdrop) return;
+    kajianFilterQuery = "";
     const store = loadStore();
     saveStore(store);
     syncModalFromStore(store);
+    mountAllSurahAyatPickers();
     backdrop.classList.add("is-open");
   }
 
@@ -1866,6 +1807,7 @@ function mountTenantAudioExtrasToMurottal() {
       cur.updatedAt = Date.now();
       saveStore(store);
     }
+    kajianFilterQuery = "";
     syncModalFromStore(store);
     return exists;
   }
@@ -1876,7 +1818,10 @@ function mountTenantAudioExtrasToMurottal() {
 
     document.getElementById("kajianSheetSelect")?.addEventListener("change", (e) => {
       const store = loadStore();
-      store.activeId = e.target.value; kajianFilterQuery = ""; renderKajianPreview(null); saveStore(store); syncModalFromStore(store);
+      store.activeId = e.target.value;
+      kajianFilterQuery = "";
+      saveStore(store);
+      syncModalFromStore(store);
     });
 
     document.getElementById("btnNewKajianSheet")?.addEventListener("click", () => {
@@ -1884,6 +1829,7 @@ function mountTenantAudioExtrasToMurottal() {
       const next = makeSheet({ title: `Kajian ${store.sheets.length + 1}` });
       store.sheets.push(next);
       store.activeId = next.id;
+      kajianFilterQuery = "";
       saveStore(store);
       syncModalFromStore(store);
     });
@@ -1899,6 +1845,7 @@ function mountTenantAudioExtrasToMurottal() {
       });
       store.sheets.push(copy);
       store.activeId = copy.id;
+      kajianFilterQuery = "";
       saveStore(store);
       syncModalFromStore(store);
     });
@@ -1931,7 +1878,7 @@ function mountTenantAudioExtrasToMurottal() {
             title: String(s.title || "Import Kajian"),
             host: String(s.host || ""),
             date: String(s.date || todayLabel()),
-            items: Array.isArray(s.items) ? s.items.filter(x => !/Al-Fatihah\s*\(1:1-7\)/i.test(String(x?.ref || ""))) : []
+            items: Array.isArray(s.items) ? s.items : []
           }));
         });
         store.activeId = store.sheets[store.sheets.length - 1].id;
@@ -1999,14 +1946,11 @@ function mountTenantAudioExtrasToMurottal() {
 
     const handleAddRef = async () => {
       const raw = (addRefInput?.value || "").trim();
-      if (!raw) return setAddStatus("Ketik surah:ayat dulu, contoh: 2:255 atau 1:1-7.", true);
+      if (!raw) return setAddStatus("Pilih surah/ayat atau ketik surah:ayat dulu.", true);
       if (addRefBtn) addRefBtn.disabled = true;
       try {
         const entry = await fetchVerseForKajian(raw);
         const exists = pushEntryToActive(entry);
-        renderKajianPreview(null);
-        kajianFilterQuery = "";
-        if (addRefInput) addRefInput.value = "";
         setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
       } catch (err) {
         setAddStatus(err?.message || "Gagal mengambil ayat.", true);
@@ -2015,13 +1959,13 @@ function mountTenantAudioExtrasToMurottal() {
       }
     };
 
+    addRefInput?.addEventListener("input", () => {
+      clearTimeout(kajianPreviewTimer);
+      kajianFilterQuery = (addRefInput.value || "").trim();
+      renderModalList(getActiveSheet(loadStore()));
+    });
 
-        const freshAddBtn = addRefBtn?.cloneNode(true);
-    if (addRefBtn && freshAddBtn && addRefBtn.parentNode) {
-      addRefBtn.parentNode.replaceChild(freshAddBtn, addRefBtn);
-    }
-    const targetAddBtn = freshAddBtn || addRefBtn;
-    targetAddBtn?.addEventListener("click", handleAddRef);
+    addRefBtn?.addEventListener("click", handleAddRef);
     addRefInput?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); handleAddRef(); }
     });
@@ -2062,7 +2006,6 @@ function mountTenantAudioExtrasToMurottal() {
   else initLembarKajian();
 })();
 
-// RT_SURAH_AYAT_PICKER_BOTH
 function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
   if (!inputEl || document.getElementById(id)) return;
   const wrap = document.createElement("div");
@@ -2101,7 +2044,6 @@ function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
     const a2 = Math.min(a1 + 14, Math.max(a1, Number(endSel.value || a1)));
     const ref = a1 === a2 ? `${s}:${a1}` : `${s}:${a1}-${a2}`;
     inputEl.value = ref;
-    inputEl.dispatchEvent(new Event("input", { bubbles: true }));
     if (inputEl.id === "kajianAddRefInput") {
       const st = document.getElementById("rtKajianAddStatus");
       if (st) st.textContent = "";
@@ -2135,7 +2077,7 @@ function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
     if (Number(endSel.value) < Number(startSel.value)) endSel.value = startSel.value;
     syncValue(true);
   });
-  endSel.addEventListener("change", () => syncValue(true));
+  endSel.addEventListener("change", syncValue.bind(null, true));
 
   wrap.append(surahSel, startSel, endSel);
   inputEl.parentElement?.insertBefore(wrap, inputEl);
@@ -2153,7 +2095,6 @@ function mountAllSurahAyatPickers() {
       onPick: (ref) => runSearch(ref)
     });
   }
-
   const kajianInput = document.getElementById("kajianAddRefInput");
   if (kajianInput) {
     createSurahAyatPicker({
