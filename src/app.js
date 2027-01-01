@@ -1383,10 +1383,7 @@ function mountTenantAudioExtrasToMurottal() {
 
 // RT_ARABIC_INDIC_FINAL_SYNC
 (() => {
-  const INDIC_MAP = {
-    "0": "", "1": "", "2": "", "3": "", "4": "",
-    "5": "", "6": "", "7": "", "8": "", "9": ""
-  };
+  const INDIC_MAP = { "0": "", "1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "" };
 
   function toIndicDigits(str) {
     return String(str || "").replace(/[0-9-]/g, (d) => INDIC_MAP[d] || d);
@@ -1515,6 +1512,15 @@ function mountTenantAudioExtrasToMurottal() {
   const STORAGE_KEY_V2 = "rt_kajian_sheets_v2";
   const STORAGE_KEY_V1 = "rt_kajian_sheet_v1";
   let kajianPendingPreview = null;
+  let kajianFilterQuery = "";
+  const getFilteredItems = (sheet) => {
+    const q = kajianFilterQuery.trim().toLowerCase();
+    const mapped = sheet.items.map((item, idx) => ({ item, idx }));
+    if (!q) return mapped;
+    return mapped.filter(({ item }) =>
+      `${item.ref || ""} ${item.translation || ""} ${item.note || ""}`.toLowerCase().includes(q)
+    );
+  };
 
   const todayLabel = () =>
     new Date().toLocaleDateString("id-ID", {
@@ -1733,7 +1739,17 @@ function mountTenantAudioExtrasToMurottal() {
       listEl.appendChild(empty);
       return;
     }
-    sheet.items.forEach((item, idx) => {
+    const rows = getFilteredItems(sheet);
+    if (!rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "rt-kajian-empty";
+      empty.textContent = kajianFilterQuery.trim()
+        ? `Tidak ada ayat cocok dengan "${kajianFilterQuery.trim()}" di lembar ini.`
+        : 'Belum ada ayat tersimpan di lembar ini. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
+      listEl.appendChild(empty);
+      return;
+    }
+    rows.forEach(({ item, idx }) => {
       const card = document.createElement("div");
       card.className = "rt-kajian-item";
       const head = document.createElement("div");
@@ -1989,6 +2005,7 @@ function mountTenantAudioExtrasToMurottal() {
         const entry = kajianPendingPreview?.selected.size ? previewToEntry(kajianPendingPreview) : await fetchVerseForKajian(raw);
         const exists = pushEntryToActive(entry);
         renderKajianPreview(null);
+        kajianFilterQuery = "";
         if (addRefInput) addRefInput.value = "";
         setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
       } catch (err) {
@@ -1998,57 +2015,6 @@ function mountTenantAudioExtrasToMurottal() {
       }
     };
 
-// Tambahan state filter di dalam initLembarKajian()
-let kajianFilterQuery = "";
-
-const getFilteredItems = (sheet) => {
-  const q = kajianFilterQuery.trim().toLowerCase();
-  if (!q) return sheet.items.map((item, idx) => ({ item, idx }));
-  return sheet.items
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) =>
-      `${item.ref || ""} ${item.translation || ""} ${item.note || ""}`
-        .toLowerCase()
-        .includes(q)
-    );
-};
-
-// Di renderModalList(sheet), ganti loop sheet.items.forEach(...) dengan:
-const rows = getFilteredItems(sheet);
-if (!rows.length) {
-  const empty = document.createElement("div");
-  empty.className = "rt-kajian-empty";
-  empty.textContent = kajianFilterQuery.trim()
-    ? `Tidak ada ayat cocok dengan "${kajianFilterQuery.trim()}" di lembar ini.`
-    : 'Belum ada ayat tersimpan di lembar ini. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
-  listEl.appendChild(empty);
-  return;
-}
-
-rows.forEach(({ item, idx }) => {
-  // ...render kartu seperti biasa, pakai idx untuk Hapus & catatan...
-});
-
-// Di listener input addRefInput:
-addRefInput?.addEventListener("input", () => {
-  clearTimeout(previewTimer);
-  const val = (addRefInput.value || "").trim();
-  kajianFilterQuery = val;
-  const store = loadStore();
-  renderModalList(getActiveSheet(store));
-
-  if (!val) return renderKajianPreview(null);
-  previewTimer = setTimeout(async () => renderKajianPreview(await buildKajianPreview(val)), 220);
-});
-
-    document.getElementById("btnConfirmKajianPreview")?.addEventListener("click", () => {
-      if (!kajianPendingPreview?.selected.size) return;
-      const entry = previewToEntry(kajianPendingPreview);
-      const exists = pushEntryToActive(entry);
-      renderKajianPreview(null);
-      if (addRefInput) addRefInput.value = "";
-      setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
-    });
 
     addRefBtn?.addEventListener("click", handleAddRef);
     addRefInput?.addEventListener("keydown", (e) => {
