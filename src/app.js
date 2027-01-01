@@ -1317,3 +1317,26 @@ function mountTenantAudioExtrasToMurottal() {
     });
   }
 })();
+
+// RT_HIDE_EMPTY_MAQAM
+(() => {
+  const hideMaqamUi = () => {
+    const t = window.__RT_TENANT__;
+    const hasCurated = Array.isArray(t?.maqamat) && t.maqamat.some(
+      (m) => m && m.mode === "playlist" && Array.isArray(m.items) && m.items.length > 0
+    );
+    if (hasCurated) return;
+
+    document.querySelectorAll('select[id^="rtMaqamSelect"]').forEach((sel) => {
+      const wrap = sel.closest("label") || sel.parentElement;
+      if (wrap) wrap.style.display = "none";
+      else sel.style.display = "none";
+    });
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    hideMaqamUi();
+    setTimeout(hideMaqamUi, 300);
+    setTimeout(hideMaqamUi, 1200);
+  });
+})();
