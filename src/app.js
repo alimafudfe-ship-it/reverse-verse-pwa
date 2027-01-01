@@ -1,4 +1,12 @@
-﻿function formatArabicVerseNumbers(raw) {
+﻿function __rtClearDefaultRefInput() {
+  const el = document.getElementById("situationInput");
+  if (!el) return;
+  const val = String(el.value || "").trim();
+  if (val === "1:1" || val === "1:1-7" || val === "1:17") {
+    el.value = "";
+  }
+}
+function formatArabicVerseNumbers(raw) {
   const map = {
     "0": "٠", "1": "١", "2": "٢", "3": "٣", "4": "٤",
     "5": "٥", "6": "٦", "7": "٧", "8": "٨", "9": "٩"
@@ -2135,6 +2143,7 @@ function mountAllSurahAyatPickers() {
     });
   }
 }
+
 
 
 
