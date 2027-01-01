@@ -1950,6 +1950,7 @@ function mountTenantAudioExtrasToMurottal() {
       if (addRefBtn) addRefBtn.disabled = true;
       try {
         const entry = await fetchVerseForKajian(raw);
+        const expectedS = String(raw.split(":")[0] || "").trim(); if (expectedS && !new RegExp("\\(" + expectedS + ":").test(entry?.ref || "")) throw new Error("Surah tidak cocok (" + raw + " vs " + entry?.ref + ")");
         const exists = pushEntryToActive(entry);
         setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
       } catch (err) {
