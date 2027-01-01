@@ -1342,12 +1342,19 @@ function mountTenantAudioExtrasToMurottal() {
 })();
 
 
+
 // RT_ARABIC_VERSE_NUMBERS
 (() => {
-  const INDIC = "";
-  const toIndic = (n) => String(n || "").replace(/\d/g, (d) => INDIC[Number(d)]);
+  const DIGIT_MAP = {
+    "0": "", "1": "", "2": "", "3": "", "4": "",
+    "5": "", "6": "", "7": "", "8": "", "9": ""
+  };
 
-  const convertArabicDivs = (root = document) => {
+  function toIndic(str) {
+    return String(str || "").replace(/[0-9]/g, (ch) => DIGIT_MAP[ch] || ch);
+  }
+
+  function convertArabicDivs(root = document) {
     const els = root.querySelectorAll('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
     els.forEach((el) => {
       if (el.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
@@ -1355,41 +1362,67 @@ function mountTenantAudioExtrasToMurottal() {
       let node;
       while ((node = walker.nextNode())) {
         const orig = node.nodeValue;
-        if (!orig || !/\(\s*\d+\s*\)|\s*\d+/.test(orig)) continue;
-        const next = orig
-          .replace(/\(\s*(\d+)\s*\)/g, (_, d) => `${toIndic(d)}`)
-          .replace(/\s*(\d+)/g, (_, d) => `${toIndic(d)}`);
-        if (next !== orig) node.nodeValue = next;
-      }
-    });
-  };
+        if (!orig) continue;
 
-  window.__RT_CONVERT_ARABIC_NUMS__ = () => convertArabicDivs(document);
+        let next = orig.replace(/\(\s*([0-9]+)\s*\)/g, function (_match, digits) {
+          return "\uFD3E" + toIndic(digits) + "\uFD3F";
+        });
 
-  const start = () => {
-    convertArabicDivs(document);
-    const obs = new MutationObserver((muts) => {
-      for (const m of muts) {
-        if (m.type === "characterData" && m.target?.parentElement) {
-          const host = m.target.parentElement.closest('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
-          if (host) convertArabicDivs(host.parentElement || document);
-        } else {
-          m.addedNodes.forEach((n) => {
-            if (n.nodeType === 1) convertArabicDivs(n.parentElement || n);
+        next = next.replace(/\s*([0-9]+)/g, function (_match, digits) {
+          return "" + toIndic(digits);
+        });
+
+        // Perbaiki sisa "undefined" yang sempat muncul di sela teks Arab akibat patch sebelumnya
+        if (/\s+undefined(?=\s|$)/i.test(next) && /[\u0600-\u06FF]/.test(next)) {
+          let idx = 0;
+          next = next.replace(/\s+undefined(?=\s|$)/gi, function () {
+            idx += 1;
+            return " \uFD3E" + toIndic(idx) + "\uFD3F";
           });
+        }
+
+        if (next !== orig) {
+          node.nodeValue = next;
         }
       }
     });
-    if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    }
+  }
+
+  window.__RT_CONVERT_ARABIC_NUMS__ = function () {
+    convertArabicDivs(document);
   };
+
+  function start() {
+    convertArabicDivs(document);
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
     start();
   }
+
+  const obs = new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.type === "characterData" && m.target && m.target.parentElement) {
+        const host = m.target.parentElement.closest('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
+        if (host) convertArabicDivs(host.parentElement || document);
+      } else if (m.addedNodes) {
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) convertArabicDivs(n.parentElement || n);
+        });
+      }
+    }
+  });
+
+  const attach = () => {
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+  if (document.body) attach();
+  else document.addEventListener("DOMContentLoaded", attach, { once: true });
+
   setTimeout(start, 400);
   setTimeout(start, 1500);
 })();
