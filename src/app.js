@@ -2005,7 +2005,9 @@ function mountTenantAudioExtrasToMurottal() {
       const translation = cleanText(document.getElementById("translationText"));
       if (!ref || (!arabic && !translation)) return setAddStatus("Belum ada ayat aktif di halaman utama.", true);
       const exists = pushEntryToActive({ ref, arabic, translation, note: "" });
-      setAddStatus(exists ? `${ref} sudah ada di lembar ini.` : `Masuk: ${ref}`);
+      setAddStatus(exists ? `${ref} sudah ada di lembar ini.` : `Masuk (Ayat Aktif): ${ref}`);
+      const listEl = document.getElementById("rtKajianList");
+      if (listEl) listEl.scrollTop = listEl.scrollHeight;
     });
 
     document.getElementById("btnCopyKajianWa")?.addEventListener("click", async () => {
@@ -2133,5 +2135,6 @@ function mountAllSurahAyatPickers() {
     });
   }
 }
+
 
 
