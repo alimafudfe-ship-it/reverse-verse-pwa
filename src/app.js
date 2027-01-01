@@ -1957,21 +1957,21 @@ function mountTenantAudioExtrasToMurottal() {
       const a1Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Awal"]');
       const a2Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Akhir"]');
 
-      const rawInput = normalizeQueryDigits(addRefInput?.value || "");
+      const typedRaw = normalizeQueryDigits(addRefInput?.value || "");
       const pickerRef = (sSel && a1Sel)
         ? (a2Sel && Number(a2Sel.value) > Number(a1Sel.value)
             ? `${sSel.value}:${a1Sel.value}-${a2Sel.value}`
             : `${sSel.value}:${a1Sel.value}`)
         : "";
 
-      const raw = rawInput || pickerRef;
+      const raw = typedRaw || pickerRef;
       if (!raw) return setAddStatus("Pilih surah/ayat dulu.", true);
       if (addRefInput) addRefInput.value = raw;
 
       if (addRefBtn) addRefBtn.disabled = true;
       try {
         const parsed = parseKajianQuery(raw);
-        if (!parsed) throw new Error("Format harus surah:ayat (mis. 2:4 atau 2:3-5).");
+        if (!parsed) throw new Error("Format harus surah:ayat (mis. 2:1 atau 2:3-5).");
 
         const entry = await fetchVerseForKajian(raw);
         const expected = `(${parsed.sNum}:`;
@@ -1990,7 +1990,7 @@ function mountTenantAudioExtrasToMurottal() {
 
     addRefInput?.addEventListener("input", () => {
       clearTimeout(kajianPreviewTimer);
-      const v = (addRefInput.value || "").trim(); kajianFilterQuery = /^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(v) ? "" : v;
+      const v = (addRefInput.value || "").trim(); kajianFilterQuery = /^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(v) ? "" : v; setAddStatus("");
       renderModalList(getActiveSheet(loadStore()));
     });
 
@@ -2133,4 +2133,5 @@ function mountAllSurahAyatPickers() {
     });
   }
 }
+
 
