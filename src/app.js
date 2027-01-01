@@ -1876,9 +1876,7 @@ function mountTenantAudioExtrasToMurottal() {
 
     document.getElementById("kajianSheetSelect")?.addEventListener("change", (e) => {
       const store = loadStore();
-      store.activeId = e.target.value;
-      saveStore(store);
-      syncModalFromStore(store);
+      store.activeId = e.target.value; kajianFilterQuery = ""; renderKajianPreview(null); saveStore(store); syncModalFromStore(store);
     });
 
     document.getElementById("btnNewKajianSheet")?.addEventListener("click", () => {
@@ -2004,7 +2002,7 @@ function mountTenantAudioExtrasToMurottal() {
       if (!raw) return setAddStatus("Ketik surah:ayat dulu, contoh: 2:255 atau 1:1-7.", true);
       if (addRefBtn) addRefBtn.disabled = true;
       try {
-        const entry = kajianPendingPreview?.selected.size ? previewToEntry(kajianPendingPreview) : await fetchVerseForKajian(raw);
+        const entry = await fetchVerseForKajian(raw);
         const exists = pushEntryToActive(entry);
         renderKajianPreview(null);
         kajianFilterQuery = "";
@@ -2099,6 +2097,10 @@ function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
     const ref = a1 === a2 ? `${s}:${a1}` : `${s}:${a1}-${a2}`;
     inputEl.value = ref;
     inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+    if (inputEl.id === "kajianAddRefInput") {
+      const st = document.getElementById("rtKajianAddStatus");
+      if (st) st.textContent = "";
+    }
     if (shouldTrigger && typeof onPick === "function") onPick(ref);
   };
 
