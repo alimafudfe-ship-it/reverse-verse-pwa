@@ -1017,6 +1017,14 @@ body.rt-kiosk-mode .rt-setup-cta { display: none !important; }
       <button type="button" id="btnCloseKajianModal" class="rt-kajian-close">Tutup</button>
     </div>
     <div class="rt-kajian-body">
+      <div class="rt-kajian-quick-add" id="rtKajianSheetBar">
+  <select id="kajianSheetSelect" aria-label="Pilih Lembar Kajian"></select>
+  <button type="button" id="btnNewKajianSheet" class="rt-btn-kajian">+ Lembar Baru</button>
+  <button type="button" id="btnDuplicateKajianSheet">Duplikat</button>
+  <button type="button" id="btnExportKajianJson">Export JSON</button>
+  <button type="button" id="btnImportKajianJson">Import JSON</button>
+  <input type="file" id="kajianImportFileInput" accept="application/json" class="hidden" />
+</div>
       <div class="rt-kajian-meta-grid">
         <label class="full">
           Judul Kajian

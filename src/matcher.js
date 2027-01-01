@@ -27,55 +27,22 @@ const STEM_SYNONYMS = {
 };
 
 const FALLBACK_TAG_PRIORITY = [
-  "keluarga",
-  "sabar",
-  "dzikir",
-  "syukur",
-  "amanah",
-  "ibadah",
-  "rezeki"
+  "keluarga", "sabar", "dzikir", "syukur", "amanah", "ibadah", "rezeki"
 ];
 
 const WAVE_PRIORITY = {
-  z: 104,
-  y: 100,
-  x: 96,
-  w: 92,
-  v: 88,
-  u: 84,
-  t: 80,
-  s: 76,
-  r: 72,
-  q: 68,
-  p: 64,
-  o: 60,
-  n: 56,
-  m: 52,
-  l: 48,
-  k: 44,
-  j: 40,
-  i: 36,
-  h: 32,
-  g: 28,
-  f: 24,
-  e: 20,
-  d: 16,
-  c: 12,
-  b: 8,
-  a: 4
+  z: 104, y: 100, x: 96, w: 92, v: 88, u: 84, t: 80, s: 76, r: 72,
+  q: 68, p: 64, o: 60, n: 56, m: 52, l: 48, k: 44, j: 40, i: 36, h: 32,
+  g: 28, f: 24, e: 20, d: 16, c: 12, b: 8, a: 4
 };
 
 function getWavePriority(entry) {
   const id = String(entry?.id || "").toLowerCase();
   const waveField = String(entry?.wave || entry?.gelombang || "").toLowerCase();
-
   let match = id.match(/^wave[-_]?([a-z])(?:[-_]|$)/);
   if (match) return WAVE_PRIORITY[match[1]] || 0;
-
   match = waveField.match(/^([a-z])$/);
   if (match) return WAVE_PRIORITY[match[1]] || 0;
-
-  // Fallback jika entri A-H memakai judul/situasi/catatan tanpa prefix id wave-*
   if (entry?.situasi || entry?.judul || entry?.catatan) return 10;
   return 0;
 }
@@ -83,7 +50,8 @@ function getWavePriority(entry) {
 function normalizeText(text) {
   return String(text || "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]+/gu, " ")
+    .replace(/([^\p{L}\p{N}\s-]+)/gu, " ")
+    .replace(/(\p{L})\1{2,}/gu, "$1$1")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -91,59 +59,54 @@ function normalizeText(text) {
 function stemIndonesianToken(token) {
   let t = normalizeText(token);
   if (t.length <= 4) return t;
-
   t = t.replace(/^(meng|meny|men|mem|peng|peny|pen|pem|per|ber|ter|ke|se)-?/u, "");
   t = t.replace(/(kan|an|i|nya)$/u, "");
-
   return t.length >= 3 ? t : normalizeText(token);
 }
 
 function expandStemSynonyms(tokens, fullQuery = "") {
   const expanded = new Set(tokens);
   const normQuery = normalizeText(fullQuery);
-
   if (normQuery && Array.isArray(STEM_SYNONYMS[normQuery])) {
     STEM_SYNONYMS[normQuery].forEach((s) => expanded.add(normalizeText(s)));
   }
-
   for (const tok of tokens) {
     const stemmed = stemIndonesianToken(tok);
     if (stemmed && stemmed !== tok) expanded.add(stemmed);
-
-    const direct = STEM_SYNONYMS[tok];
-    if (Array.isArray(direct)) {
-      direct.forEach((s) => expanded.add(normalizeText(s)));
-    }
-
-    const stemmedHits = STEM_SYNONYMS[stemmed];
-    if (Array.isArray(stemmedHits)) {
-      stemmedHits.forEach((s) => expanded.add(normalizeText(s)));
+    for (const key of [tok, stemmed]) {
+      if (Array.isArray(STEM_SYNONYMS[key])) {
+        STEM_SYNONYMS[key].forEach((s) => expanded.add(normalizeText(s)));
+      }
     }
   }
   return Array.from(expanded).filter(Boolean);
+}
+
+function isNearMatch(token, haystackTokens) {
+  if (token.length < 5) return false;
+  return haystackTokens.some((h) => {
+    if (Math.abs(h.length - token.length) > 1) return false;
+    if (h.startsWith(token.slice(0, 4)) && h.endsWith(token.slice(-1))) return true;
+    return false;
+  });
 }
 
 function getAliasData(query, aliasIndex = {}, searchTerms = []) {
   const q = normalizeText(query);
   const matchedIds = new Set();
   const aliasTokens = new Set();
-
   if (!q || !aliasIndex || typeof aliasIndex !== "object") {
     return { matchedIds, aliasTokens };
   }
-
   const terms = Array.from(new Set([q, ...searchTerms.map(normalizeText).filter(Boolean)]));
-
   for (const term of terms) {
     if (Array.isArray(aliasIndex[term])) {
       aliasIndex[term].forEach((id) => matchedIds.add(String(id).toLowerCase()));
     }
   }
-
   for (const [alias, ids] of Object.entries(aliasIndex)) {
     const normAlias = normalizeText(alias);
     if (!normAlias) continue;
-
     const idList = Array.isArray(ids) ? ids.map((x) => String(x).toLowerCase()) : [];
     const hitAlias = terms.some(
       (term) => term.length >= 3 && (normAlias.includes(term) || term.includes(normAlias))
@@ -151,7 +114,6 @@ function getAliasData(query, aliasIndex = {}, searchTerms = []) {
     const hitId = terms.some(
       (term) => term.length >= 3 && idList.some((id) => id.includes(term))
     );
-
     if (hitAlias || hitId) {
       normAlias.split(" ").forEach((t) => {
         if (t.length >= 3 && !STOPWORDS.has(t)) aliasTokens.add(t);
@@ -159,15 +121,11 @@ function getAliasData(query, aliasIndex = {}, searchTerms = []) {
       idList.forEach((id) => matchedIds.add(id));
     }
   }
-
   for (const id of matchedIds) {
     id.split("_").forEach((tok) => {
-      if (tok.length >= 4 && !/^\d+$/.test(tok) && !STOPWORDS.has(tok)) {
-        aliasTokens.add(tok);
-      }
+      if (tok.length >= 4 && !/^\d+$/.test(tok) && !STOPWORDS.has(tok)) aliasTokens.add(tok);
     });
   }
-
   return { matchedIds, aliasTokens };
 }
 
@@ -178,23 +136,15 @@ function buildFallbackCandidates(entries, limit) {
     FALLBACK_TAG_PRIORITY.forEach((prio, i) => {
       if (tags.includes(prio)) tagScore += (FALLBACK_TAG_PRIORITY.length - i);
     });
-    const waveScore = getWavePriority(entry);
-    return { entry, tagScore, waveScore, idx };
+    return { entry, tagScore, waveScore: getWavePriority(entry), idx };
   });
-
-  scored.sort(
-    (a, b) =>
-      (b.waveScore - a.waveScore) ||
-      (b.tagScore - a.tagScore) ||
-      (a.idx - b.idx)
-  );
+  scored.sort((a, b) => (b.waveScore - a.waveScore) || (b.tagScore - a.tagScore) || (a.idx - b.idx));
   return scored.slice(0, Math.min(limit, entries.length)).map((x) => x.entry);
 }
 
 function diversifyBySurah(entries) {
   const buckets = new Map();
   const surahOrder = [];
-
   for (const entry of entries) {
     const surahKey = String(entry?.surah ?? "");
     if (!buckets.has(surahKey)) {
@@ -203,7 +153,6 @@ function diversifyBySurah(entries) {
     }
     buckets.get(surahKey).push(entry);
   }
-
   const ordered = [];
   let added = true;
   while (added) {
@@ -216,11 +165,10 @@ function diversifyBySurah(entries) {
       }
     }
   }
-
   return ordered;
 }
 
-export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex = {}) {
+export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex = {}, options = {}) {
   const q = normalizeText(query);
   const rawTokens = q.split(/\s+/).filter(Boolean);
   if (!Array.isArray(entries) || entries.length === 0) return [];
@@ -238,39 +186,50 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
       const judul = normalizeText(entry.judul || "");
       const situasi = normalizeText(entry.situasi || "");
       const noteText = normalizeText(entry.note || entry.catatan || "");
-      const hay = normalizeText([
-        entryId,
-        entryAyat,
-        entry.surah || "",
-        judul,
-        situasi,
-        tags.join(" "),
-        entry.terjemahan || "",
-        noteText
-      ].join(" "));
+      const hayRaw = [entryId, entryAyat, entry.surah || "", judul, situasi, tags.join(" "), entry.terjemahan || "", noteText].join(" ");
+      const hay = normalizeText(hayRaw);
+      const hayTokens = hay.split(/\s+/).filter(Boolean);
 
       let score = 0;
+      const reasons = new Set();
 
       for (const t of rawTokens) {
-        if (situasi.includes(t) || judul.includes(t)) score += 6;
-        else if (hay.includes(t)) score += 3;
-
+        if (situasi.includes(t) || judul.includes(t)) {
+          score += 6;
+          reasons.add(`situasi:${t}`);
+        } else if (hay.includes(t)) {
+          score += 3;
+          reasons.add(`teks:${t}`);
+        } else if (isNearMatch(t, hayTokens)) {
+          score += 2;
+          reasons.add(`mirip:${t}`);
+        }
         const stemmed = stemIndonesianToken(t);
         if (stemmed && hay.includes(stemmed)) score += 2;
       }
 
-      if (q && (situasi.includes(q) || judul.includes(q))) score += 16;
-      else if (q && hay.includes(q)) score += 5;
-
-      for (const term of expandedTerms) {
-        if (tags.includes(term)) score += 4;
-        else if (situasi.includes(term) || judul.includes(term)) score += 3;
-        else if (hay.includes(term)) score += 2;
+      if (q && (situasi.includes(q) || judul.includes(q))) {
+        score += 16;
+        reasons.add("frasa-tepat");
+      } else if (q && hay.includes(q)) {
+        score += 5;
       }
 
-      if (entryTopic && matchedIds.has(entryTopic)) score += 12;
-      if (entryId && matchedIds.has(entryId)) score += 12;
-      if (entryAyat && matchedIds.has(entryAyat)) score += 12;
+      for (const term of expandedTerms) {
+        if (tags.includes(term)) {
+          score += 4;
+          reasons.add(`tag:${term}`);
+        } else if (situasi.includes(term) || judul.includes(term)) {
+          score += 3;
+        } else if (hay.includes(term)) {
+          score += 2;
+        }
+      }
+
+      if ((entryTopic && matchedIds.has(entryTopic)) || (entryId && matchedIds.has(entryId)) || (entryAyat && matchedIds.has(entryAyat))) {
+        score += 12;
+        reasons.add("alias");
+      }
 
       for (const at of aliasTokens) {
         if (tags.includes(at)) score += 3;
@@ -278,23 +237,19 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
       }
 
       const waveScore = getWavePriority(entry);
-      if (score > 0 && waveScore > 0) {
-        score += waveScore;
-      }
+      if (score > 0 && waveScore > 0) score += waveScore;
 
-      return { entry, score, waveScore, idx };
+      const outEntry = options.includeReasons
+        ? { ...entry, _matchReasons: Array.from(reasons).slice(0, 4) }
+        : entry;
+
+      return { entry: outEntry, score, waveScore, idx };
     })
     .filter((x) => x.score > 0)
-    .sort(
-      (a, b) =>
-        (b.score - a.score) ||
-        (b.waveScore - a.waveScore) ||
-        (a.idx - b.idx)
-    )
+    .sort((a, b) => (b.score - a.score) || (b.waveScore - a.waveScore) || (a.idx - b.idx))
     .slice(0, limit)
     .map((x) => x.entry);
 
   if (ranked.length > 0) return diversifyBySurah(ranked);
-
   return buildFallbackCandidates(entries, limit);
 }
