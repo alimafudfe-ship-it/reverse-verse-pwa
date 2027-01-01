@@ -1384,18 +1384,18 @@ function mountTenantAudioExtrasToMurottal() {
 // RT_ARABIC_INDIC_FINAL_SYNC
 (() => {
   const INDIC_MAP = {
-    "0": "٠", "1": "١", "2": "٢", "3": "٣", "4": "٤",
-    "5": "٥", "6": "٦", "7": "٧", "8": "٨", "9": "٩"
+    "0": "", "1": "", "2": "", "3": "", "4": "",
+    "5": "", "6": "", "7": "", "8": "", "9": ""
   };
 
   function toIndicDigits(str) {
-    return String(str || "").replace(/[0-9٠-٩]/g, (d) => INDIC_MAP[d] || d);
+    return String(str || "").replace(/[0-9-]/g, (d) => INDIC_MAP[d] || d);
   }
 
   function enhanceArabicElement(el) {
     if (!el || el.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
 
-    const pattern = /(?:[\uFD3E\uFD3F﴿﴾]\s*([0-9٠-٩]+)\s*[\uFD3E\uFD3F﴿﴾]|\(\s*([0-9٠-٩]+)\s*\)|۝\s*([0-9٠-٩]+))/g;
+    const pattern = /(?:[\uFD3E\uFD3F]\s*([0-9-]+)\s*[\uFD3E\uFD3F]|\(\s*([0-9-]+)\s*\)|\s*([0-9-]+))/g;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     let node;
@@ -1437,9 +1437,54 @@ function mountTenantAudioExtrasToMurottal() {
     });
   }
 
+  function enhanceTranslationElement(el) {
+    if (!el || el.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
+
+    const pattern = /\[(\d+)\]/g;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement?.closest(".rt-tr-num")) continue;
+      if (node.nodeValue && pattern.test(node.nodeValue)) {
+        pattern.lastIndex = 0;
+        textNodes.push(node);
+      }
+      pattern.lastIndex = 0;
+    }
+
+    textNodes.forEach((textNode) => {
+      const raw = textNode.nodeValue;
+      pattern.lastIndex = 0;
+      if (!pattern.test(raw)) return;
+      pattern.lastIndex = 0;
+
+      const frag = document.createDocumentFragment();
+      let lastIndex = 0;
+      let match;
+      while ((match = pattern.exec(raw)) !== null) {
+        if (match.index > lastIndex) {
+          frag.appendChild(document.createTextNode(raw.slice(lastIndex, match.index)));
+        }
+        const badge = document.createElement("span");
+        badge.className = "rt-tr-num";
+        badge.textContent = match[1];
+        frag.appendChild(badge);
+        lastIndex = pattern.lastIndex;
+      }
+      if (lastIndex < raw.length) {
+        frag.appendChild(document.createTextNode(raw.slice(lastIndex)));
+      }
+      textNode.parentNode?.replaceChild(frag, textNode);
+    });
+  }
+
   function syncArabicContainers(root = document) {
     const targets = root.querySelectorAll('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
     targets.forEach(enhanceArabicElement);
+
+    const trTargets = root.querySelectorAll('.translation, #translationText, #murottalVersePreview .translation');
+    trTargets.forEach(enhanceTranslationElement);
   }
 
   window.__RT_SYNC_ARABIC_NUMS__ = () => syncArabicContainers(document);
