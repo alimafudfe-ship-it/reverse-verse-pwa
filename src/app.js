@@ -1513,11 +1513,19 @@ function mountTenantAudioExtrasToMurottal() {
 // RT_LEMBAR_KAJIAN_FEATURE
 (() => {
   const STORAGE_KEY = "rt_kajian_sheet_v1";
+  let kajianPendingPreview = null;
 
   function loadSheet() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { title: "", host: "", date: new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }), items: [] };
+      if (!raw) {
+        return {
+          title: "",
+          host: "",
+          date: new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+          items: []
+        };
+      }
       const parsed = JSON.parse(raw);
       return {
         title: String(parsed.title || ""),
@@ -1548,184 +1556,21 @@ function mountTenantAudioExtrasToMurottal() {
     return (el?.textContent || "").replace(/\s+/g, " ").trim();
   }
 
-  function formatWhatsAppText(sheet) {
-    const lines = [];
-    lines.push(`*${sheet.title.trim() || "LEMBAR KAJIAN"}*`);
-    if (sheet.host.trim()) lines.push(`_${sheet.host.trim()}_`);
-    if (sheet.date.trim()) lines.push(`Tanggal: ${sheet.date.trim()}`);
-    lines.push("────────────────────");
-    lines.push("");
-
-    sheet.items.forEach((item, idx) => {
-      lines.push(`*${idx + 1}. ${item.ref}*`);
-      if (item.arabic) lines.push(item.arabic);
-      if (item.translation) lines.push(`"${item.translation}"`);
-      if (item.note && item.note.trim()) {
-        lines.push(`• *Catatan:* ${item.note.trim()}`);
-      }
-      lines.push("");
-    });
-
-    lines.push("────────────────────");
-    lines.push("_Disusun dengan Ruang Tadabbur_");
-    return lines.join("\n");
-  }
-
-  function renderModalList(sheet) {
-    const listEl = document.getElementById("rtKajianList");
-    if (!listEl) return;
-    listEl.replaceChildren();
-
-    if (!sheet.items.length) {
-      const empty = document.createElement("div");
-      empty.className = "rt-kajian-empty";
-      empty.textContent = 'Belum ada ayat tersimpan. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
-      listEl.appendChild(empty);
-      return;
-    }
-
-    sheet.items.forEach((item, idx) => {
-      const card = document.createElement("div");
-      card.className = "rt-kajian-item";
-
-      const head = document.createElement("div");
-      head.className = "rt-kajian-item-head";
-      const title = document.createElement("strong");
-      title.textContent = `${idx + 1}. ${item.ref}`;
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.textContent = "Hapus";
-      delBtn.style.padding = "4px 10px";
-      delBtn.style.fontSize = "0.78rem";
-      delBtn.addEventListener("click", () => {
-        const cur = loadSheet();
-        cur.items.splice(idx, 1);
-        saveSheet(cur);
-        renderModalList(cur);
-      });
-      head.append(title, delBtn);
-
-      const ar = document.createElement("div");
-      ar.className = "k-arabic";
-      ar.textContent = item.arabic;
-
-      const tr = document.createElement("p");
-      tr.className = "k-tr";
-      tr.textContent = item.translation;
-
-      const ta = document.createElement("textarea");
-      ta.placeholder = "Tambahkan poin renungan / catatan kajian untuk ayat ini (opsional)...";
-      ta.value = item.note || "";
-      ta.addEventListener("input", () => {
-        const cur = loadSheet();
-        if (cur.items[idx]) {
-          cur.items[idx].note = ta.value;
-          saveSheet(cur);
-        }
-      });
-
-      card.append(head, ar, tr, ta);
-      listEl.appendChild(card);
-    });
-  }
-
-  function renderPrintArea(sheet) {
-    const area = document.getElementById("rtKajianPrintArea");
-    if (!area) return;
-    area.replaceChildren();
-
-    const header = document.createElement("div");
-    header.className = "kp-header";
-    const h1 = document.createElement("h1");
-    h1.textContent = sheet.title.trim() || "Lembar Kajian";
-    const meta = document.createElement("div");
-    meta.className = "kp-meta";
-    const parts = [sheet.host.trim(), sheet.date.trim()].filter(Boolean);
-    meta.textContent = parts.join(" • ") || "Ruang Tadabbur";
-    header.append(h1, meta);
-    area.appendChild(header);
-
-    sheet.items.forEach((item, idx) => {
-      const box = document.createElement("div");
-      box.className = "kp-item";
-
-      const ref = document.createElement("div");
-      ref.className = "kp-ref";
-      ref.textContent = `${idx + 1}. ${item.ref}`;
-
-      const ar = document.createElement("div");
-      ar.className = "kp-arabic";
-      ar.textContent = item.arabic;
-
-      const tr = document.createElement("p");
-      tr.className = "kp-tr";
-      tr.textContent = item.translation;
-
-      box.append(ref, ar, tr);
-      if (item.note && item.note.trim()) {
-        const note = document.createElement("div");
-        note.className = "kp-note";
-        note.textContent = `Catatan: ${item.note.trim()}`;
-        box.appendChild(note);
-      }
-      area.appendChild(box);
-    });
-  }
-
-  function openModal() {
-    const backdrop = document.getElementById("rtKajianBackdrop");
-    if (!backdrop) return;
-    const sheet = loadSheet();
-    const titleIn = document.getElementById("kajianTitleInput");
-    const hostIn = document.getElementById("kajianHostInput");
-    const dateIn = document.getElementById("kajianDateInput");
-    if (titleIn) titleIn.value = sheet.title;
-    if (hostIn) hostIn.value = sheet.host;
-    if (dateIn) dateIn.value = sheet.date;
-    renderModalList(sheet);
-    backdrop.classList.add("is-open");
-  }
-
-  function closeModal() {
-    document.getElementById("rtKajianBackdrop")?.classList.remove("is-open");
-  }
-function toPad3(n) {
+  function toPad3(n) {
     return String(Math.min(114, Math.max(1, Number(n) || 1))).padStart(3, "0");
   }
 
-  async function fetchVerseForKajian(rawRef) {
-    const q = String(rawRef || "").trim();
-    const rangeMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})\s*-\s*(\d{1,3})$/);
-    const singleMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})$/);
-    if (!rangeMatch && !singleMatch) {
-      throw new Error("Format harus surah:ayat (mis. 2:255) atau rentang (mis. 1:1-7).");
-    }
-
-    const sNum = Number((rangeMatch || singleMatch)[1]);
-    const res = await fetch(`./data/surah/${toPad3(sNum)}.json`);
-    if (!res.ok) throw new Error(`Data surah ${sNum} gagal dimuat.`);
-    const chunk = await res.json();
-    const surahName = typeof formatSurahNameID === "function"
-      ? formatSurahNameID(sNum, chunk.name || `Surah ${sNum}`)
-      : (chunk.name || `Surah ${sNum}`);
-
-    if (singleMatch) {
-      const aNum = Number(singleMatch[2]);
-      const v = chunk.verses?.[String(aNum)];
-      if (!v) throw new Error(`Ayat ${sNum}:${aNum} tidak ditemukan.`);
-      const arRaw = `${v.arab_uthmani || ""} (${aNum})`.trim();
-      return {
-        ref: `QS. ${surahName} (${sNum}:${aNum})`,
-        arabic: typeof formatArabicVerseNumbers === "function" ? formatArabicVerseNumbers(arRaw) : arRaw,
-        translation: `[${aNum}] ${v.terjemahan || ""}`.trim(),
-        note: ""
-      };
-    }
-let kajianPendingPreview = null;
+  function normalizeQueryDigits(raw) {
+    const map = { "": "0", "": "1", "": "2", "": "3", "": "4", "": "5", "": "6", "": "7", "": "8", "": "9" };
+    return String(raw || "")
+      .replace(/[-]/g, (d) => map[d] || d)
+      .replace(/[]/g, "-")
+      .trim();
+  }
 
   function parseKajianQuery(raw) {
-    const q = String(raw || "").trim();
-    const rangeMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})\s*[-–—]\s*(\d{1,3})$/);
+    const q = normalizeQueryDigits(raw);
+    const rangeMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})\s*-\s*(\d{1,3})$/);
     if (rangeMatch) {
       return {
         sNum: Number(rangeMatch[1]),
@@ -1833,8 +1678,21 @@ let kajianPendingPreview = null;
       note: ""
     };
   }
-    const startA = Number(rangeMatch[2]);
-    const endA = Number(rangeMatch[3]);
+
+  async function fetchVerseForKajian(rawRef) {
+    const parsed = parseKajianQuery(rawRef);
+    if (!parsed) {
+      throw new Error("Format harus surah:ayat (mis. 2:255) atau rentang (mis. 1:1-7).");
+    }
+    const res = await fetch(`./data/surah/${toPad3(parsed.sNum)}.json`);
+    if (!res.ok) throw new Error(`Data surah ${parsed.sNum} gagal dimuat.`);
+    const chunk = await res.json();
+    const surahName = typeof formatSurahNameID === "function"
+      ? formatSurahNameID(parsed.sNum, chunk.name || `Surah ${parsed.sNum}`)
+      : (chunk.name || `Surah ${parsed.sNum}`);
+
+    const startA = parsed.startA;
+    const endA = parsed.endA;
     if (startA > endA || endA - startA > 14) {
       throw new Error("Rentang ayat tidak valid atau maksimal 15 ayat.");
     }
@@ -1848,17 +1706,161 @@ let kajianPendingPreview = null;
       trParts.push(`[${a}] ${v.terjemahan || ""}`.trim());
     }
     if (!arParts.length && !trParts.length) {
-      throw new Error("Ayat dalam rentang tidak ditemukan.");
+      throw new Error(`Ayat ${parsed.sNum}:${startA}${endA !== startA ? `-${endA}` : ""} tidak ditemukan.`);
     }
 
+    const refRange = startA === endA ? `${startA}` : `${startA}-${endA}`;
     const arJoined = arParts.join(" ");
     return {
-      ref: `QS. ${surahName} (${sNum}:${startA}-${endA})`,
+      ref: `QS. ${surahName} (${parsed.sNum}:${refRange})`,
       arabic: typeof formatArabicVerseNumbers === "function" ? formatArabicVerseNumbers(arJoined) : arJoined,
       translation: trParts.join(" "),
       note: ""
     };
   }
+
+  function formatWhatsAppText(sheet) {
+    const lines = [];
+    lines.push(`*${sheet.title.trim() || "LEMBAR KAJIAN"}*`);
+    if (sheet.host.trim()) lines.push(`_${sheet.host.trim()}_`);
+    if (sheet.date.trim()) lines.push(`Tanggal: ${sheet.date.trim()}`);
+    lines.push("");
+    lines.push("");
+
+    sheet.items.forEach((item, idx) => {
+      lines.push(`*${idx + 1}. ${item.ref}*`);
+      if (item.arabic) lines.push(item.arabic);
+      if (item.translation) lines.push(`"${item.translation}"`);
+      if (item.note && item.note.trim()) {
+        lines.push(` *Catatan:* ${item.note.trim()}`);
+      }
+      lines.push("");
+    });
+
+    lines.push("");
+    lines.push("_Disusun dengan Ruang Tadabbur_");
+    return lines.join("\n");
+  }
+
+  function renderModalList(sheet) {
+    const listEl = document.getElementById("rtKajianList");
+    if (!listEl) return;
+    listEl.replaceChildren();
+
+    if (!sheet.items.length) {
+      const empty = document.createElement("div");
+      empty.className = "rt-kajian-empty";
+      empty.textContent = 'Belum ada ayat tersimpan. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    sheet.items.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "rt-kajian-item";
+
+      const head = document.createElement("div");
+      head.className = "rt-kajian-item-head";
+      const title = document.createElement("strong");
+      title.textContent = `${idx + 1}. ${item.ref}`;
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "Hapus";
+      delBtn.style.padding = "4px 10px";
+      delBtn.style.fontSize = "0.78rem";
+      delBtn.addEventListener("click", () => {
+        const cur = loadSheet();
+        cur.items.splice(idx, 1);
+        saveSheet(cur);
+        renderModalList(cur);
+      });
+      head.append(title, delBtn);
+
+      const ar = document.createElement("div");
+      ar.className = "k-arabic";
+      ar.textContent = item.arabic;
+
+      const tr = document.createElement("p");
+      tr.className = "k-tr";
+      tr.textContent = item.translation;
+
+      const ta = document.createElement("textarea");
+      ta.placeholder = "Tambahkan poin renungan / catatan kajian untuk ayat ini (opsional)...";
+      ta.value = item.note || "";
+      ta.addEventListener("input", () => {
+        const cur = loadSheet();
+        if (cur.items[idx]) {
+          cur.items[idx].note = ta.value;
+          saveSheet(cur);
+        }
+      });
+
+      card.append(head, ar, tr, ta);
+      listEl.appendChild(card);
+    });
+  }
+
+  function renderPrintArea(sheet) {
+    const area = document.getElementById("rtKajianPrintArea");
+    if (!area) return;
+    area.replaceChildren();
+
+    const header = document.createElement("div");
+    header.className = "kp-header";
+    const h1 = document.createElement("h1");
+    h1.textContent = sheet.title.trim() || "Lembar Kajian";
+    const meta = document.createElement("div");
+    meta.className = "kp-meta";
+    const parts = [sheet.host.trim(), sheet.date.trim()].filter(Boolean);
+    meta.textContent = parts.join("  ") || "Ruang Tadabbur";
+    header.append(h1, meta);
+    area.appendChild(header);
+
+    sheet.items.forEach((item, idx) => {
+      const box = document.createElement("div");
+      box.className = "kp-item";
+
+      const ref = document.createElement("div");
+      ref.className = "kp-ref";
+      ref.textContent = `${idx + 1}. ${item.ref}`;
+
+      const ar = document.createElement("div");
+      ar.className = "kp-arabic";
+      ar.textContent = item.arabic;
+
+      const tr = document.createElement("p");
+      tr.className = "kp-tr";
+      tr.textContent = item.translation;
+
+      box.append(ref, ar, tr);
+      if (item.note && item.note.trim()) {
+        const note = document.createElement("div");
+        note.className = "kp-note";
+        note.textContent = `Catatan: ${item.note.trim()}`;
+        box.appendChild(note);
+      }
+      area.appendChild(box);
+    });
+  }
+
+  function openModal() {
+    const backdrop = document.getElementById("rtKajianBackdrop");
+    if (!backdrop) return;
+    const sheet = loadSheet();
+    const titleIn = document.getElementById("kajianTitleInput");
+    const hostIn = document.getElementById("kajianHostInput");
+    const dateIn = document.getElementById("kajianDateInput");
+    if (titleIn) titleIn.value = sheet.title;
+    if (hostIn) hostIn.value = sheet.host;
+    if (dateIn) dateIn.value = sheet.date;
+    renderModalList(sheet);
+    backdrop.classList.add("is-open");
+  }
+
+  function closeModal() {
+    document.getElementById("rtKajianBackdrop")?.classList.remove("is-open");
+  }
+
   function initLembarKajian() {
     const sheet = loadSheet();
     updateBadges(sheet.items.length);
@@ -1908,32 +1910,6 @@ let kajianPendingPreview = null;
       renderModalList(cur);
     });
 
-    document.getElementById("btnCopyKajianWa")?.addEventListener("click", async () => {
-      const cur = loadSheet();
-      if (!cur.items.length) return;
-      const text = formatWhatsAppText(cur);
-      try {
-        await navigator.clipboard.writeText(text);
-        const btn = document.getElementById("btnCopyKajianWa");
-        if (btn) {
-          btn.textContent = "Tersalin! Tempel di WA";
-          setTimeout(() => { btn.textContent = "Salin untuk WhatsApp"; }, 1600);
-        }
-      } catch {
-        prompt("Salin teks berikut untuk WhatsApp:", text);
-      }
-    });
-
-    document.getElementById("btnPrintKajianPdf")?.addEventListener("click", () => {
-      const cur = loadSheet();
-      if (!cur.items.length) return;
-      renderPrintArea(cur);
-      document.body.classList.add("rt-printing-kajian");
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove("rt-printing-kajian");
-      }, 400);
-    });
     const addRefBtn = document.getElementById("btnAddRefToKajian");
     const addRefInput = document.getElementById("kajianAddRefInput");
     const addStatusEl = document.getElementById("rtKajianAddStatus");
@@ -1956,7 +1932,9 @@ let kajianPendingPreview = null;
       if (addRefBtn) addRefBtn.textContent = "Memuat...";
       setAddStatus("Mengambil data ayat...");
       try {
-        const entry = await fetchVerseForKajian(raw);
+        const entry = kajianPendingPreview && kajianPendingPreview.selected.size
+          ? previewToEntry(kajianPendingPreview)
+          : await fetchVerseForKajian(raw);
         const cur = loadSheet();
         const exists = cur.items.some((x) => x.ref === entry.ref);
         if (!exists) {
@@ -1964,6 +1942,7 @@ let kajianPendingPreview = null;
           saveSheet(cur);
         }
         renderModalList(cur);
+        renderKajianPreview(null);
         if (addRefInput) addRefInput.value = "";
         setAddStatus(exists ? `${entry.ref} sudah ada di Lembar Kajian.` : `Masuk: ${entry.ref}`);
         if (addRefBtn) addRefBtn.textContent = "Masuk!";
@@ -1977,7 +1956,8 @@ let kajianPendingPreview = null;
         }, 1200);
       }
     };
-let previewTimer = null;
+
+    let previewTimer = null;
     addRefInput?.addEventListener("input", () => {
       clearTimeout(previewTimer);
       const val = (addRefInput.value || "").trim();
@@ -2005,26 +1985,58 @@ let previewTimer = null;
       if (addRefInput) addRefInput.value = "";
       setAddStatus(exists ? `${entry.ref} sudah ada di Lembar Kajian.` : `Masuk: ${entry.ref}`);
     });
+
     addRefBtn?.addEventListener("click", handleAddRef);
     addRefInput?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         handleAddRef();
       }
-    });document.getElementById("btnAddActiveToKajian")?.addEventListener("click", () => {
+    });
+
+    document.getElementById("btnAddActiveToKajian")?.addEventListener("click", () => {
       const ref = cleanText(document.getElementById("verseRef"));
       const arabic = cleanText(document.getElementById("arabicText"));
       const translation = cleanText(document.getElementById("translationText"));
       if (!ref || (!arabic && !translation)) {
-        alert("Belum ada ayat aktif di halaman utama. Ketik surah:ayat di kolom di atas.");
+        setAddStatus("Belum ada ayat aktif di halaman utama. Ketik surah:ayat di kolom di atas.", true);
         return;
       }
       const cur = loadSheet();
-      if (!cur.items.some((x) => x.ref === ref)) {
+      const exists = cur.items.some((x) => x.ref === ref);
+      if (!exists) {
         cur.items.push({ ref, arabic, translation, note: "" });
         saveSheet(cur);
       }
       renderModalList(cur);
+      setAddStatus(exists ? `${ref} sudah ada di Lembar Kajian.` : `Masuk: ${ref}`);
+    });
+
+    document.getElementById("btnCopyKajianWa")?.addEventListener("click", async () => {
+      const cur = loadSheet();
+      if (!cur.items.length) return;
+      const text = formatWhatsAppText(cur);
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("btnCopyKajianWa");
+        if (btn) {
+          btn.textContent = "Tersalin! Tempel di WA";
+          setTimeout(() => { btn.textContent = "Salin untuk WhatsApp"; }, 1600);
+        }
+      } catch {
+        prompt("Salin teks berikut untuk WhatsApp:", text);
+      }
+    });
+
+    document.getElementById("btnPrintKajianPdf")?.addEventListener("click", () => {
+      const cur = loadSheet();
+      if (!cur.items.length) return;
+      renderPrintArea(cur);
+      document.body.classList.add("rt-printing-kajian");
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove("rt-printing-kajian");
+      }, 400);
     });
   }
 
