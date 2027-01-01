@@ -179,8 +179,7 @@ function __rtTopicScore(entry, rawQuery) {
   const note = String(entry?.note || entry?.catatan || "").toLowerCase();
   const judul = String(entry?.judul || "").toLowerCase();
   const situasi = String(entry?.situasi || "").toLowerCase();
-  const id = String(entry?.id || "").toLowerCase();
-  const isWave = id.startsWith("wave-");
+  const isWave = String(entry?.id || "").toLowerCase().startsWith("wave-");
 
   let s = 0;
   if (tags.includes(q)) s += 120;
@@ -194,7 +193,6 @@ function __rtTopicScore(entry, rawQuery) {
     if (note.includes(term)) s += 16;
   }
 
-  // Gelombang A-Z hanya jadi tie-breaker kecil agar tidak mengalahkan topik
   if (s > 0 && isWave) s -= 6;
   return s;
 }
@@ -267,7 +265,7 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
       }
 
       const isWave = String(entry?.id || "").startsWith("wave-");
-      const hay = [entry?.note, entry?.catatan, entry?.situasi, entry?.judul, ...(Array.isArray(entry?.tags) ? entry.tags : [])].join(" ").toLowerCase();
+      
       if (q && (Array.isArray(entry?.tags) && entry.tags.map(t => String(t).toLowerCase()).includes(q))) { score += 45; reasons.add("exact-tag-boost:" + q); }
       else if (q && hay.includes(q)) { score += 25; reasons.add("exact-hay-boost:" + q); }
       const rawWave = getWavePriority(entry);
