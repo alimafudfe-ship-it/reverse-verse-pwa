@@ -1825,31 +1825,55 @@ function toPad3(n) {
     });
     const addRefBtn = document.getElementById("btnAddRefToKajian");
     const addRefInput = document.getElementById("kajianAddRefInput");
-    addRefBtn?.addEventListener("click", async () => {
-      const raw = addRefInput?.value || "";
-      addRefBtn.disabled = true;
-      const prevLabel = addRefBtn.textContent;
-      addRefBtn.textContent = "Memuat...";
+    const addStatusEl = document.getElementById("rtKajianAddStatus");
+
+    const setAddStatus = (msg, isErr = false) => {
+      if (!addStatusEl) return;
+      addStatusEl.textContent = msg;
+      addStatusEl.style.color = isErr ? "#9b2c2c" : "#0b4f46";
+    };
+
+    const handleAddRef = async () => {
+      const raw = (addRefInput?.value || "").trim();
+      if (!raw) {
+        setAddStatus("Ketik surah:ayat dulu, contoh: 2:255 atau 1:1-7.", true);
+        addRefInput?.focus();
+        return;
+      }
+      if (addRefBtn) addRefBtn.disabled = true;
+      const prevLabel = addRefBtn?.textContent || "+ Ambil Ayat";
+      if (addRefBtn) addRefBtn.textContent = "Memuat...";
+      setAddStatus("Mengambil data ayat...");
       try {
         const entry = await fetchVerseForKajian(raw);
         const cur = loadSheet();
-        if (!cur.items.some((x) => x.ref === entry.ref)) {
+        const exists = cur.items.some((x) => x.ref === entry.ref);
+        if (!exists) {
           cur.items.push(entry);
           saveSheet(cur);
         }
         renderModalList(cur);
         if (addRefInput) addRefInput.value = "";
-        addRefBtn.textContent = "Masuk!";
+        setAddStatus(exists ? `${entry.ref} sudah ada di Lembar Kajian.` : `Masuk: ${entry.ref}`);
+        if (addRefBtn) addRefBtn.textContent = "Masuk!";
       } catch (err) {
-        alert(err?.message || "Gagal mengambil ayat.");
-        addRefBtn.textContent = prevLabel;
+        setAddStatus(err?.message || "Gagal mengambil ayat.", true);
+        if (addRefBtn) addRefBtn.textContent = prevLabel;
       } finally {
-        addRefBtn.disabled = false;
-        setTimeout(() => { addRefBtn.textContent = "+ Ambil Ayat"; }, 1200);
+        if (addRefBtn) addRefBtn.disabled = false;
+        setTimeout(() => {
+          if (addRefBtn) addRefBtn.textContent = "+ Ambil Ayat";
+        }, 1200);
       }
-    });
+    };
 
-    document.getElementById("btnAddActiveToKajian")?.addEventListener("click", () => {
+    addRefBtn?.addEventListener("click", handleAddRef);
+    addRefInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddRef();
+      }
+    });document.getElementById("btnAddActiveToKajian")?.addEventListener("click", () => {
       const ref = cleanText(document.getElementById("verseRef"));
       const arabic = cleanText(document.getElementById("arabicText"));
       const translation = cleanText(document.getElementById("translationText"));
