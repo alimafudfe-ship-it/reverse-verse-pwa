@@ -264,27 +264,64 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
         else if (hay.includes(at)) score += 2;
       }
 
-      const isWave = String(entry?.id || "").startsWith("wave-");
-      
-      if (q && (Array.isArray(entry?.tags) && entry.tags.map(t => String(t).toLowerCase()).includes(q))) { score += 45; reasons.add("exact-tag-boost:" + q); }
-      else if (q && hay.includes(q)) { score += 25; reasons.add("exact-hay-boost:" + q); }
-      const rawWave = getWavePriority(entry);
-      const waveScore = isWave ? Math.min(4, Math.round(rawWave * 0.08)) : Math.min(6, Math.round(rawWave * 0.1));
-      if (score > 0 && waveScore > 0) score += Math.min(8, Math.round(waveScore * 0.15));
+      const isWave = entryId.startsWith("wave-");
+      const exactTagHit = Boolean(q && tags.includes(q));
+      const exactPhraseHit = Boolean(
+        q && (
+          situasi.includes(q) ||
+          judul.includes(q) ||
+          noteText.includes(q) ||
+          rawTokens.some((t) => tags.includes(t))
+        )
+      );
 
+      if (exactTagHit) {
+        score += 120;
+        reasons.add(`exact-tag:${q}`);
+      } else if (exactPhraseHit) {
+        score += 55;
+        reasons.add(`exact-hit:${q}`);
+      }
+
+      const rawWave = getWavePriority(entry);
+      const waveScore = isWave ? Math.min(3, Math.round(rawWave * 0.04)) : Math.min(5, Math.round(rawWave * 0.06));
+      if (score > 0 && waveScore > 0) score += waveScore;
+
+      const topicRank = exactTagHit ? 3 : (exactPhraseHit ? 2 : (isWave ? 0 : 1));
       const outEntry = options.includeReasons
         ? { ...entry, _matchReasons: Array.from(reasons).slice(0, 4) }
         : entry;
 
-      return { entry: outEntry, score, waveScore, idx };
+      return { entry: outEntry, score, topicRank, isWave, waveScore, idx };
     })
     .filter((x) => x.score > 0)
-    .sort((a, b) => (b.score - a.score) || (b.waveScore - a.waveScore) || (a.idx - b.idx))
-    .slice(0, limit)
-    .map((x) => x.entry);
+    .sort((a, b) =>
+      (b.topicRank - a.topicRank) ||
+      (b.score - a.score) ||
+      (Number(a.isWave) - Number(b.isWave)) ||
+      (b.waveScore - a.waveScore) ||
+      (a.idx - b.idx)
+    );
 
-  if (ranked.length > 0) { const exact = ranked.filter(r => r.score >= 45); return exact.length >= limit ? exact.slice(0, limit) : diversifyBySurah(ranked); }
-  return buildFallbackCandidates(entries, limit);
+  if (ranked.length > 0) {
+    const exactPool = ranked.filter((x) => x.topicRank >= 2);
+    const pool = exactPool.length > 0 ? exactPool : ranked;
+    const diversified = diversifyBySurah(pool.map((x) => x.entry));
+    const seen = new Set(diversified.map((e) => String(e?.id || "")));
+    const filled = [...diversified];
+    for (const item of pool) {
+      if (filled.length >= limit) break;
+      const id = String(item.entry?.id || "");
+      if (!seen.has(id)) {
+        seen.add(id);
+        filled.push(item.entry);
+      }
+    }
+    return filled.slice(0, limit);
+  }
+
+  return options.allowFallback === true ? buildFallbackCandidates(entries, limit) : [];
 }
+
 
 
