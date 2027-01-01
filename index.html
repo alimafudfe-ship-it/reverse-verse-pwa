@@ -867,6 +867,54 @@ body.rt-kiosk-mode .rt-setup-cta { display: none !important; }
   padding: 9px 12px;
   font-size: 0.9rem;
 }
+.rt-kajian-preview {
+  border: 1px solid rgba(181, 139, 60, 0.5);
+  background: #fffdf9;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.rt-kajian-preview.hidden {
+  display: none;
+}
+
+.rt-kajian-preview .kp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rt-kajian-preview .kp-top strong {
+  color: #0b4f46;
+  font-size: 0.92rem;
+}
+
+.rt-kajian-preview .kp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rt-kajian-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbbd9f;
+  background: #f6f2e9;
+  color: #14211e;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rt-kajian-chip.is-selected {
+  background: #0b4f46;
+  border-color: #0b4f46;
+  color: #fff;
+}
 }
 </style>
   </head>
@@ -989,6 +1037,13 @@ body.rt-kiosk-mode .rt-setup-cta { display: none !important; }
   <button type="button" id="btnAddActiveToKajian">Pakai Ayat Aktif</button>
 </div>
 <div id="rtKajianAddStatus" style="font-size:0.82rem;color:#546460;margin:-4px 0 10px;"></div>
+<div id="rtKajianPreview" class="rt-kajian-preview hidden" aria-live="polite">
+  <div class="kp-top">
+    <strong id="rtKajianPreviewTitle"></strong>
+    <button type="button" id="btnConfirmKajianPreview" class="rt-btn-kajian">Masukkan ke Lembar Kajian</button>
+  </div>
+  <div id="rtKajianPreviewChips" class="kp-chips"></div>
+</div>
       <div id="rtKajianList"></div>
     </div>
     <div class="rt-kajian-footer">

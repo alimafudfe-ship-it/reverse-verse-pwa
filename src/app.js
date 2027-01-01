@@ -1721,7 +1721,118 @@ function toPad3(n) {
         note: ""
       };
     }
+let kajianPendingPreview = null;
 
+  function parseKajianQuery(raw) {
+    const q = String(raw || "").trim();
+    const rangeMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})\s*[-–—]\s*(\d{1,3})$/);
+    if (rangeMatch) {
+      return {
+        sNum: Number(rangeMatch[1]),
+        startA: Number(rangeMatch[2]),
+        endA: Number(rangeMatch[3]),
+        isSurahOnly: false
+      };
+    }
+    const singleMatch = q.match(/^(\d{1,3})\s*:\s*(\d{1,3})$/);
+    if (singleMatch) {
+      const a = Number(singleMatch[2]);
+      return { sNum: Number(singleMatch[1]), startA: a, endA: a, isSurahOnly: false };
+    }
+    const surahOnly = q.match(/^(\d{1,3})$/);
+    if (surahOnly) {
+      return { sNum: Number(surahOnly[1]), startA: 1, endA: 7, isSurahOnly: true };
+    }
+    return null;
+  }
+
+  async function buildKajianPreview(raw) {
+    const parsed = parseKajianQuery(raw);
+    if (!parsed || parsed.sNum < 1 || parsed.sNum > 114) return null;
+
+    const res = await fetch(`./data/surah/${toPad3(parsed.sNum)}.json`);
+    if (!res.ok) return null;
+    const chunk = await res.json();
+    const totalVerses = Object.keys(chunk.verses || {}).length || 1;
+    const surahName = typeof formatSurahNameID === "function"
+      ? formatSurahNameID(parsed.sNum, chunk.name || `Surah ${parsed.sNum}`)
+      : (chunk.name || `Surah ${parsed.sNum}`);
+
+    const startA = Math.max(1, Math.min(totalVerses, parsed.startA));
+    const maxEnd = parsed.isSurahOnly ? Math.min(totalVerses, 7) : Math.min(totalVerses, parsed.endA);
+    if (startA > maxEnd || maxEnd - startA > 14) return null;
+
+    const verses = [];
+    for (let a = startA; a <= maxEnd; a++) {
+      if (chunk.verses?.[String(a)]) verses.push(a);
+    }
+    if (!verses.length) return null;
+
+    return {
+      sNum: parsed.sNum,
+      surahName,
+      chunk,
+      available: verses,
+      selected: new Set(verses)
+    };
+  }
+
+  function renderKajianPreview(preview) {
+    const box = document.getElementById("rtKajianPreview");
+    const titleEl = document.getElementById("rtKajianPreviewTitle");
+    const chipsEl = document.getElementById("rtKajianPreviewChips");
+    if (!box || !titleEl || !chipsEl) return;
+
+    if (!preview) {
+      kajianPendingPreview = null;
+      box.classList.add("hidden");
+      chipsEl.replaceChildren();
+      return;
+    }
+
+    kajianPendingPreview = preview;
+    const listText = [...preview.selected].sort((a, b) => a - b).join("-");
+    titleEl.textContent = `QS. ${preview.surahName} (${preview.sNum}:${listText || "pilih ayat"})`;
+    chipsEl.replaceChildren();
+
+    preview.available.forEach((aNum) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "rt-kajian-chip" + (preview.selected.has(aNum) ? " is-selected" : "");
+      chip.textContent = `Ayat ${aNum}`;
+      chip.addEventListener("click", () => {
+        if (preview.selected.has(aNum) && preview.selected.size > 1) {
+          preview.selected.delete(aNum);
+        } else {
+          preview.selected.add(aNum);
+        }
+        renderKajianPreview(preview);
+      });
+      chipsEl.appendChild(chip);
+    });
+
+    box.classList.remove("hidden");
+  }
+
+  function previewToEntry(preview) {
+    const nums = [...preview.selected].sort((a, b) => a - b);
+    const arParts = [];
+    const trParts = [];
+    nums.forEach((a) => {
+      const v = preview.chunk.verses?.[String(a)];
+      if (!v) return;
+      arParts.push(`${v.arab_uthmani || ""} (${a})`.trim());
+      trParts.push(`[${a}] ${v.terjemahan || ""}`.trim());
+    });
+    const refRange = nums.length === 1 ? `${nums[0]}` : `${nums[0]}-${nums[nums.length - 1]}`;
+    const arJoined = arParts.join(" ");
+    return {
+      ref: `QS. ${preview.surahName} (${preview.sNum}:${refRange})`,
+      arabic: typeof formatArabicVerseNumbers === "function" ? formatArabicVerseNumbers(arJoined) : arJoined,
+      translation: trParts.join(" "),
+      note: ""
+    };
+  }
     const startA = Number(rangeMatch[2]);
     const endA = Number(rangeMatch[3]);
     if (startA > endA || endA - startA > 14) {
@@ -1866,7 +1977,34 @@ function toPad3(n) {
         }, 1200);
       }
     };
+let previewTimer = null;
+    addRefInput?.addEventListener("input", () => {
+      clearTimeout(previewTimer);
+      const val = (addRefInput.value || "").trim();
+      if (!val) {
+        renderKajianPreview(null);
+        return;
+      }
+      previewTimer = setTimeout(async () => {
+        const prev = await buildKajianPreview(val);
+        renderKajianPreview(prev);
+      }, 220);
+    });
 
+    document.getElementById("btnConfirmKajianPreview")?.addEventListener("click", () => {
+      if (!kajianPendingPreview || !kajianPendingPreview.selected.size) return;
+      const entry = previewToEntry(kajianPendingPreview);
+      const cur = loadSheet();
+      const exists = cur.items.some((x) => x.ref === entry.ref);
+      if (!exists) {
+        cur.items.push(entry);
+        saveSheet(cur);
+      }
+      renderModalList(cur);
+      renderKajianPreview(null);
+      if (addRefInput) addRefInput.value = "";
+      setAddStatus(exists ? `${entry.ref} sudah ada di Lembar Kajian.` : `Masuk: ${entry.ref}`);
+    });
     addRefBtn?.addEventListener("click", handleAddRef);
     addRefInput?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
