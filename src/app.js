@@ -1380,3 +1380,61 @@ function mountTenantAudioExtrasToMurottal() {
   if (document.body) attach();
   else document.addEventListener("DOMContentLoaded", attach, { once: true });
 })();
+
+// RT_ARABIC_INDIC_FINAL_SYNC
+(() => {
+  const INDIC_MAP = {
+    "0": "٠", "1": "١", "2": "٢", "3": "٣", "4": "٤",
+    "5": "٥", "6": "٦", "7": "٧", "8": "٨", "9": "٩"
+  };
+
+  function toIndicDigits(str) {
+    return String(str || "").replace(/[0-9]/g, (d) => INDIC_MAP[d] || d);
+  }
+
+  function normalizeArabicVerseText(raw) {
+    return String(raw || "")
+      .replace(/^\uFEFF/, "")
+      .replace(/\(\s*([0-9]+)\s*\)/g, (_m, d) => "\uFD3E" + toIndicDigits(d) + "\uFD3F")
+      .replace(/([\uFD3E\uFD3F﴿﴾])\s*([0-9٠-٩]+)\s*([\uFD3E\uFD3F﴿﴾])/g, (_m, _o, d, _c) => "\uFD3E" + toIndicDigits(d) + "\uFD3F")
+      .replace(/۝\s*([0-9٠-٩]+)/g, (_m, d) => "۝" + toIndicDigits(d));
+  }
+
+  function syncArabicContainers(root = document) {
+    const targets = root.querySelectorAll('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
+    targets.forEach((el) => {
+      if (el.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const prev = node.nodeValue;
+        if (!prev) continue;
+        const next = normalizeArabicVerseText(prev);
+        if (next !== prev) node.nodeValue = next;
+      }
+    });
+  }
+
+  window.__RT_SYNC_ARABIC_NUMS__ = () => syncArabicContainers(document);
+
+  let timer = null;
+  const scheduleSync = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => syncArabicContainers(document), 30);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scheduleSync, { once: true });
+  } else {
+    scheduleSync();
+  }
+
+  const startObserver = () => {
+    if (!document.body) return;
+    const observer = new MutationObserver(() => scheduleSync());
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+
+  if (document.body) startObserver();
+  else document.addEventListener("DOMContentLoaded", startObserver, { once: true });
+})();
