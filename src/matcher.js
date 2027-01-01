@@ -171,6 +171,33 @@ function diversifyBySurah(entries) {
   return ordered;
 }
 
+function __rtTopicScore(entry, rawQuery) {
+  const q = String(rawQuery || "").trim().toLowerCase();
+  if (!q) return 0;
+  const terms = q.split(/\s+/).filter(Boolean);
+  const tags = Array.isArray(entry?.tags) ? entry.tags.map(t => String(t).toLowerCase()) : [];
+  const note = String(entry?.note || entry?.catatan || "").toLowerCase();
+  const judul = String(entry?.judul || "").toLowerCase();
+  const situasi = String(entry?.situasi || "").toLowerCase();
+  const id = String(entry?.id || "").toLowerCase();
+  const isWave = id.startsWith("wave-");
+
+  let s = 0;
+  if (tags.includes(q)) s += 120;
+  if (judul.includes(q) || situasi.includes(q)) s += 70;
+  if (note.includes(q)) s += 55;
+
+  for (const term of terms) {
+    if (tags.includes(term)) s += 45;
+    else if (tags.some(t => t.includes(term))) s += 22;
+    if (situasi.includes(term) || judul.includes(term)) s += 20;
+    if (note.includes(term)) s += 16;
+  }
+
+  // Gelombang A-Z hanya jadi tie-breaker kecil agar tidak mengalahkan topik
+  if (s > 0 && isWave) s -= 6;
+  return s;
+}
 export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex = {}, options = {}) {
   const q = normalizeText(query);
   const rawTokens = q.split(/\s+/).filter(Boolean);
@@ -261,4 +288,5 @@ export function matchLocalSituations(query, entries = [], limit = 5, aliasIndex 
   if (ranked.length > 0) { const exact = ranked.filter(r => r.score >= 45); return exact.length >= limit ? exact.slice(0, limit) : diversifyBySurah(ranked); }
   return buildFallbackCandidates(entries, limit);
 }
+
 
