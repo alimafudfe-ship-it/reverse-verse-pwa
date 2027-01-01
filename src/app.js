@@ -1340,3 +1340,74 @@ function mountTenantAudioExtrasToMurottal() {
     setTimeout(hideMaqamUi, 1200);
   });
 })();
+
+// RT_ARABIC_VERSE_NUMBERS
+(() => {
+  const toIndicDigits = (numStr) =>
+    String(numStr || "").replace(/\d/g, (d) => ""[Number(d)]);
+
+  const convertArabicContainers = (root = document) => {
+    const targets = root.querySelectorAll(
+      '.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview'
+    );
+
+    targets.forEach((container) => {
+      if (container.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
+
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !/\d/.test(node.nodeValue)) continue;
+        const parentEl = node.parentElement;
+        if (parentEl && parentEl.closest("script, style, select, option, input, textarea")) continue;
+        textNodes.push(node);
+      }
+
+      textNodes.forEach((tn) => {
+        const orig = tn.nodeValue;
+        let next = orig
+          .replace(/\(\s*(\d+)\s*\)/g, (_, n) => `${toIndicDigits(n)}`)
+          .replace(/\[\s*(\d+)\s*\]/g, (_, n) => `${toIndicDigits(n)}`)
+          .replace(/\s*(\d+)/g, (_, n) => `${toIndicDigits(n)}`);
+
+        // Jika masih ada angka Latin berdiri sendiri di dalam blok Arab (di luar QS. X:Y)
+        if (next === orig && !/\bQS\.?\s*\d+:\d+/i.test(orig)) {
+          next = orig.replace(/\d+/g, (m) => toIndicDigits(m));
+        }
+
+        if (next !== orig) {
+          tn.nodeValue = next;
+        }
+      });
+    });
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    convertArabicContainers(document);
+
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "characterData" && m.target?.parentElement) {
+          const host = m.target.parentElement.closest('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview');
+          if (host) convertArabicContainers(host);
+        }
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) {
+            if (n.matches?.('.arabic, [lang="ar"], [dir="rtl"], #murottalVersePreview')) {
+              convertArabicContainers(n);
+            } else if (n.querySelectorAll) {
+              convertArabicContainers(n);
+            }
+          }
+        });
+      }
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  });
+})();
