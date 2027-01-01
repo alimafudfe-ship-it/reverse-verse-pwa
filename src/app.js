@@ -1953,35 +1953,40 @@ function mountTenantAudioExtrasToMurottal() {
     };
 
     const handleAddRef = async () => {
-  const sSel = document.querySelector('#rtKajianPicker select[aria-label="Pilih Surah"]');
-  const a1Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Awal"]');
-  const a2Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Akhir"]');
-  const typedRaw = normalizeQueryDigits(addRefInput?.value || "");
-  const pickerRaw = (sSel && a1Sel)
-    ? (a2Sel && Number(a2Sel.value) > Number(a1Sel.value)
-        ? `${sSel.value}:${a1Sel.value}-${a2Sel.value}`
-        : `${sSel.value}:${a1Sel.value}`)
-    : "";
-  const raw = typedRaw || pickerRaw;
-  if (addRefInput && raw) addRefInput.value = raw;
-  if (!raw) return setAddStatus("Pilih surah/ayat dulu.", true);
-  if (addRefBtn) addRefBtn.disabled = true;
-  try {
-    const parsed = parseKajianQuery(raw);
-    if (!parsed) throw new Error("Format harus surah:ayat (mis. 2:3-5).");
-    const entry = await fetchVerseForKajian(raw);
-    const expectedRef = `(${parsed.sNum}:`;
-    if (!String(entry?.ref || "").includes(expectedRef)) {
-      throw new Error(`Hasil tidak cocok: diminta ${raw}, dapat ${entry?.ref || "-"}`);
-    }
-    const exists = pushEntryToActive(entry);
-    setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
-  } catch (err) {
-    setAddStatus(err?.message || "Gagal mengambil ayat.", true);
-  } finally {
-    if (addRefBtn) addRefBtn.disabled = false;
-  }
-};
+      const sSel = document.querySelector('#rtKajianPicker select[aria-label="Pilih Surah"]');
+      const a1Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Awal"]');
+      const a2Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Akhir"]');
+
+      const rawInput = normalizeQueryDigits(addRefInput?.value || "");
+      const pickerRef = (sSel && a1Sel)
+        ? (a2Sel && Number(a2Sel.value) > Number(a1Sel.value)
+            ? `${sSel.value}:${a1Sel.value}-${a2Sel.value}`
+            : `${sSel.value}:${a1Sel.value}`)
+        : "";
+
+      const raw = rawInput || pickerRef;
+      if (!raw) return setAddStatus("Pilih surah/ayat dulu.", true);
+      if (addRefInput) addRefInput.value = raw;
+
+      if (addRefBtn) addRefBtn.disabled = true;
+      try {
+        const parsed = parseKajianQuery(raw);
+        if (!parsed) throw new Error("Format harus surah:ayat (mis. 2:4 atau 2:3-5).");
+
+        const entry = await fetchVerseForKajian(raw);
+        const expected = `(${parsed.sNum}:`;
+        if (!String(entry?.ref || "").includes(expected)) {
+          throw new Error(`Hasil tidak cocok: diminta ${raw}, dapat ${entry?.ref || "-"}`);
+        }
+
+        const exists = pushEntryToActive(entry);
+        setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
+      } catch (err) {
+        setAddStatus(err?.message || "Gagal mengambil ayat.", true);
+      } finally {
+        if (addRefBtn) addRefBtn.disabled = false;
+      }
+    };
 
     addRefInput?.addEventListener("input", () => {
       clearTimeout(kajianPreviewTimer);
@@ -2128,3 +2133,4 @@ function mountAllSurahAyatPickers() {
     });
   }
 }
+
