@@ -1998,13 +1998,48 @@ function mountTenantAudioExtrasToMurottal() {
       }
     };
 
-    let previewTimer = null;
-    addRefInput?.addEventListener("input", () => {
-      clearTimeout(previewTimer);
-      const val = (addRefInput.value || "").trim();
-      if (!val) return renderKajianPreview(null);
-      previewTimer = setTimeout(async () => renderKajianPreview(await buildKajianPreview(val)), 220);
-    });
+// Tambahan state filter di dalam initLembarKajian()
+let kajianFilterQuery = "";
+
+const getFilteredItems = (sheet) => {
+  const q = kajianFilterQuery.trim().toLowerCase();
+  if (!q) return sheet.items.map((item, idx) => ({ item, idx }));
+  return sheet.items
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) =>
+      `${item.ref || ""} ${item.translation || ""} ${item.note || ""}`
+        .toLowerCase()
+        .includes(q)
+    );
+};
+
+// Di renderModalList(sheet), ganti loop sheet.items.forEach(...) dengan:
+const rows = getFilteredItems(sheet);
+if (!rows.length) {
+  const empty = document.createElement("div");
+  empty.className = "rt-kajian-empty";
+  empty.textContent = kajianFilterQuery.trim()
+    ? `Tidak ada ayat cocok dengan "${kajianFilterQuery.trim()}" di lembar ini.`
+    : 'Belum ada ayat tersimpan di lembar ini. Cari ayat lalu klik "+ Simpan ke Lembar Kajian".';
+  listEl.appendChild(empty);
+  return;
+}
+
+rows.forEach(({ item, idx }) => {
+  // ...render kartu seperti biasa, pakai idx untuk Hapus & catatan...
+});
+
+// Di listener input addRefInput:
+addRefInput?.addEventListener("input", () => {
+  clearTimeout(previewTimer);
+  const val = (addRefInput.value || "").trim();
+  kajianFilterQuery = val;
+  const store = loadStore();
+  renderModalList(getActiveSheet(store));
+
+  if (!val) return renderKajianPreview(null);
+  previewTimer = setTimeout(async () => renderKajianPreview(await buildKajianPreview(val)), 220);
+});
 
     document.getElementById("btnConfirmKajianPreview")?.addEventListener("click", () => {
       if (!kajianPendingPreview?.selected.size) return;
