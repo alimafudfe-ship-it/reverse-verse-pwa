@@ -243,7 +243,7 @@ async function renderActiveVerse() {
   el.ref.textContent = `QS. ${formatSurahNameID(curSurah, entry.surah)} (${entry.id})`;
   syncVersePagerUI();
   el.counter.textContent = `${state.activeIndex + 1} / ${state.candidates.length}`;
-  el.arabic.textContent = entry.arab_uthmani || "(Teks Arab belum tersedia di chunk)";
+  el.arabic.textContent = entry.arab_uthmani ? formatArabicVerseNumbers(entry.arab_uthmani) : "(Teks Arab belum tersedia di chunk)";
   el.translation.textContent = entry.terjemahan || "(Terjemahan belum tersedia di chunk)";
   if (entry.note) {
     el.note.textContent = entry.note;
