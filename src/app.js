@@ -1395,7 +1395,7 @@ function mountTenantAudioExtrasToMurottal() {
   function enhanceArabicElement(el) {
     if (!el || el.closest("#rtAudioExtras, #rtAudioExtrasMurottal")) return;
 
-    const pattern = /(?:[\uFD3E\uFD3F]\s*([0-9-]+)\s*[\uFD3E\uFD3F]|\(\s*([0-9-]+)\s*\)|\s*([0-9-]+))/g;
+    const pattern = /(?:[\uFD3E\uFD3F]\s*([0-9\u0660-\u0669]+)\s*[\uFD3E\uFD3F]|\(\s*([0-9\u0660-\u0669]+)\s*\)|\u06DD\s*([0-9\u0660-\u0669]+))/g;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     let node;
