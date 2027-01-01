@@ -1343,6 +1343,7 @@ function mountTenantAudioExtrasToMurottal() {
 
 
 
+
 // RT_ARABIC_VERSE_NUMBERS
 (() => {
   const DIGIT_MAP = {
@@ -1364,22 +1365,16 @@ function mountTenantAudioExtrasToMurottal() {
         const orig = node.nodeValue;
         if (!orig) continue;
 
-        let next = orig.replace(/\(\s*([0-9]+)\s*\)/g, function (_match, digits) {
-          return "\uFD3E" + toIndic(digits) + "\uFD3F";
-        });
-
-        next = next.replace(/\s*([0-9]+)/g, function (_match, digits) {
-          return "" + toIndic(digits);
-        });
-
-        // Perbaiki sisa "undefined" yang sempat muncul di sela teks Arab akibat patch sebelumnya
-        if (/\s+undefined(?=\s|$)/i.test(next) && /[\u0600-\u06FF]/.test(next)) {
-          let idx = 0;
-          next = next.replace(/\s+undefined(?=\s|$)/gi, function () {
-            idx += 1;
-            return " \uFD3E" + toIndic(idx) + "\uFD3F";
+        let next = orig
+          .replace(/\(\s*([0-9]+)\s*\)/g, function (_m, d) {
+            return "\uFD3E" + toIndic(d) + "\uFD3F";
+          })
+          .replace(/(\uFD3E|)\s*([0-9]+)\s*(\uFD3F|)/g, function (_m, open, d, close) {
+            return open + toIndic(d) + close;
+          })
+          .replace(/\s*([0-9]+)/g, function (_m, d) {
+            return "" + toIndic(d);
           });
-        }
 
         if (next !== orig) {
           node.nodeValue = next;
