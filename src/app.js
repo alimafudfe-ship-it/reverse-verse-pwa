@@ -2041,7 +2041,7 @@ function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
   if (!inputEl || document.getElementById(id)) return;
   const wrap = document.createElement("div");
   wrap.id = id;
-  wrap.style.cssText = compact
+  wrap.style.cssText = (id === "rtSearchPicker" ? "display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;width:100%;margin-bottom:4px;" : (compact ? "display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:8px;" : "display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:8px;")); if (false) compact
     ? "display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:8px;"
     : "display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:8px;";
 
@@ -2135,6 +2135,7 @@ function mountAllSurahAyatPickers() {
     });
   }
 }
+
 
 
 
