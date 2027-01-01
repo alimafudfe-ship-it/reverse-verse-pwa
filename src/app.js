@@ -759,7 +759,8 @@ function initTenantConfig() {
       if (!cfg || typeof cfg !== "object") return;
       applyTenantBanner(cfg);
       applyTenantAudioOptions(cfg);
-      applyTenantSetupCta(cfg);
+      applyTenantSetupCta(cfg);
+
     })
     .catch(() => {});
 }
@@ -1375,6 +1376,10 @@ function mountTenantAudioExtrasToMurottal() {
           .replace(/\s*([0-9]+)/g, function (_m, d) {
             return "" + toIndic(d);
           });
+
+          next = next
+          .replace(/^\uFEFF/, "")
+          .replace(/\uFD3F([٠-٩]+)\uFD3E/g, "\uFD3E$1\uFD3F");
 
         if (next !== orig) {
           node.nodeValue = next;
