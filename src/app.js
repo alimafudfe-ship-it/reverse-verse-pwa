@@ -1945,20 +1945,31 @@ function mountTenantAudioExtrasToMurottal() {
     };
 
     const handleAddRef = async () => {
-      const raw = (addRefInput?.value || "").trim();
-      if (!raw) return setAddStatus("Pilih surah/ayat atau ketik surah:ayat dulu.", true);
-      if (addRefBtn) addRefBtn.disabled = true;
-      try {
-        const entry = await fetchVerseForKajian(raw);
-        const expectedS = String(raw.split(":")[0] || "").trim(); if (expectedS && !new RegExp("\\(" + expectedS + ":").test(entry?.ref || "")) throw new Error("Surah tidak cocok (" + raw + " vs " + entry?.ref + ")");
-        const exists = pushEntryToActive(entry);
-        setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
-      } catch (err) {
-        setAddStatus(err?.message || "Gagal mengambil ayat.", true);
-      } finally {
-        if (addRefBtn) addRefBtn.disabled = false;
-      }
-    };
+  const sSel = document.querySelector('#rtKajianPicker select[aria-label="Pilih Surah"]');
+  const a1Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Awal"]');
+  const a2Sel = document.querySelector('#rtKajianPicker select[aria-label="Ayat Akhir"]');
+  const raw = (sSel && a1Sel)
+    ? (a2Sel && Number(a2Sel.value) > Number(a1Sel.value)
+        ? `${sSel.value}:${a1Sel.value}-${a2Sel.value}`
+        : `${sSel.value}:${a1Sel.value}`)
+    : (addRefInput?.value || "").trim();
+  if (addRefInput && raw) addRefInput.value = raw;
+  if (!raw) return setAddStatus("Pilih surah/ayat dulu.", true);
+  if (addRefBtn) addRefBtn.disabled = true;
+  try {
+    const entry = await fetchVerseForKajian(raw);
+    const expectedPrefix = `(${raw.split("-")[0]}:`;
+    if (!String(entry?.ref || "").includes(expectedPrefix)) {
+      throw new Error(`Hasil tidak cocok: diminta ${raw}, dapat ${entry?.ref || "-"}`);
+    }
+    const exists = pushEntryToActive(entry);
+    setAddStatus(exists ? `${entry.ref} sudah ada di lembar ini.` : `Masuk: ${entry.ref}`);
+  } catch (err) {
+    setAddStatus(err?.message || "Gagal mengambil ayat.", true);
+  } finally {
+    if (addRefBtn) addRefBtn.disabled = false;
+  }
+};
 
     addRefInput?.addEventListener("input", () => {
       clearTimeout(kajianPreviewTimer);
