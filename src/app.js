@@ -389,6 +389,7 @@ async function init() {
     }
     initMurottalTab();
     initSituasiExport();
+    mountAllSurahAyatPickers();
     if (aliasRes && aliasRes.ok) {
       aliasIndex = await aliasRes.json();
     }
@@ -1845,6 +1846,7 @@ function mountTenantAudioExtrasToMurottal() {
   }
 
   function openModal() {
+    mountAllSurahAyatPickers();
     const backdrop = document.getElementById("rtKajianBackdrop");
     if (!backdrop) return;
     const store = loadStore();
@@ -2056,3 +2058,101 @@ function mountTenantAudioExtrasToMurottal() {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLembarKajian, { once: true });
   else initLembarKajian();
 })();
+
+// RT_SURAH_AYAT_PICKER_BOTH
+function createSurahAyatPicker({ id, inputEl, onPick, compact = false }) {
+  if (!inputEl || document.getElementById(id)) return;
+  const wrap = document.createElement("div");
+  wrap.id = id;
+  wrap.style.cssText = compact
+    ? "display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:8px;"
+    : "display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:8px;";
+
+  const surahSel = document.createElement("select");
+  surahSel.setAttribute("aria-label", "Pilih Surah");
+  surahSel.style.cssText = "flex:2 1 190px;min-height:40px;";
+
+  const startSel = document.createElement("select");
+  startSel.setAttribute("aria-label", "Ayat Awal");
+  startSel.style.cssText = "flex:1 1 92px;min-height:40px;";
+
+  const endSel = document.createElement("select");
+  endSel.setAttribute("aria-label", "Ayat Akhir");
+  endSel.style.cssText = "flex:1 1 92px;min-height:40px;";
+
+  const metaEntries = Object.entries(surahMeta || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
+  const list = metaEntries.length
+    ? metaEntries
+    : SURAH_NAMES_ID.map((name, i) => [String(i + 1), { name, verses: 7 }]);
+
+  list.forEach(([num, meta]) => {
+    const opt = document.createElement("option");
+    opt.value = String(num);
+    opt.textContent = `${num}. ${formatSurahNameID(num, meta?.name || "")}`;
+    surahSel.appendChild(opt);
+  });
+
+  const syncValue = (shouldTrigger = true) => {
+    const s = surahSel.value;
+    const a1 = Number(startSel.value || 1);
+    const a2 = Math.min(a1 + 14, Math.max(a1, Number(endSel.value || a1)));
+    const ref = a1 === a2 ? `${s}:${a1}` : `${s}:${a1}-${a2}`;
+    inputEl.value = ref;
+    inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+    if (shouldTrigger && typeof onPick === "function") onPick(ref);
+  };
+
+  const fillAyat = (shouldTrigger = false) => {
+    const total = Math.max(1, Number(surahMeta?.[surahSel.value]?.verses || 7));
+    const prevStart = Math.min(total, Math.max(1, Number(startSel.value || 1)));
+    startSel.replaceChildren();
+    endSel.replaceChildren();
+    for (let i = 1; i <= total; i++) {
+      const o1 = document.createElement("option");
+      o1.value = String(i);
+      o1.textContent = `Ayat ${i}`;
+      startSel.appendChild(o1);
+
+      const o2 = document.createElement("option");
+      o2.value = String(i);
+      o2.textContent = `s.d. ${i}`;
+      endSel.appendChild(o2);
+    }
+    startSel.value = String(prevStart);
+    endSel.value = String(prevStart);
+    syncValue(shouldTrigger);
+  };
+
+  surahSel.addEventListener("change", () => fillAyat(true));
+  startSel.addEventListener("change", () => {
+    if (Number(endSel.value) < Number(startSel.value)) endSel.value = startSel.value;
+    syncValue(true);
+  });
+  endSel.addEventListener("change", () => syncValue(true));
+
+  wrap.append(surahSel, startSel, endSel);
+  inputEl.parentElement?.insertBefore(wrap, inputEl);
+  fillAyat(false);
+}
+
+function mountAllSurahAyatPickers() {
+  const searchInput = document.getElementById("situationInput");
+  const searchForm = document.getElementById("searchForm");
+  if (searchInput && searchForm) {
+    createSurahAyatPicker({
+      id: "rtSearchPicker",
+      inputEl: searchInput,
+      compact: false,
+      onPick: (ref) => runSearch(ref)
+    });
+  }
+
+  const kajianInput = document.getElementById("kajianAddRefInput");
+  if (kajianInput) {
+    createSurahAyatPicker({
+      id: "rtKajianPicker",
+      inputEl: kajianInput,
+      compact: true
+    });
+  }
+}
