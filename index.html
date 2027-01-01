@@ -854,6 +854,18 @@ body.rt-kiosk-mode .rt-setup-cta { display: none !important; }
     padding: 6px 10px;
     font-size: 0.86rem;
   }
+  .rt-kajian-quick-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rt-kajian-quick-add input {
+  flex: 1 1 210px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
 }
 </style>
   </head>
@@ -970,6 +982,11 @@ body.rt-kiosk-mode .rt-setup-cta { display: none !important; }
           <input type="text" id="kajianDateInput" placeholder="Contoh: Jumat, 1 Jan 2027" />
         </label>
       </div>
+      <div class="rt-kajian-quick-add">
+  <input type="text" id="kajianAddRefInput" placeholder="Ambil ayat langsung: mis. 2:255 atau 1:1-7" />
+  <button type="button" id="btnAddRefToKajian" class="rt-btn-kajian">+ Ambil Ayat</button>
+  <button type="button" id="btnAddActiveToKajian">Pakai Ayat Aktif</button>
+</div>
       <div id="rtKajianList"></div>
     </div>
     <div class="rt-kajian-footer">
