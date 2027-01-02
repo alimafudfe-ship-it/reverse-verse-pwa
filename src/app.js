@@ -2259,6 +2259,8 @@ function mountAllSurahAyatPickers() {
   const HADITH_URL = "./data/hadith-sahih-bm.json";
   let hadithEntries = [];
   let lastQuery = "";
+  let rendering = false;
+  let debounceTimer = null;
 
   const inputEl = document.getElementById("situationInput");
   const formEl = document.getElementById("searchForm");
@@ -2298,36 +2300,56 @@ function mountAllSurahAyatPickers() {
   }
 
   function renderHadithBox() {
-    const box = document.getElementById("hadithBox");
-    const refEl = document.getElementById("hadithRef");
-    const arEl = document.getElementById("hadithArabic");
-    const trEl = document.getElementById("hadithTranslation");
-    if (!box || !refEl || !arEl || !trEl) return;
+    if (rendering) return;
+    rendering = true;
+    try {
+      const box = document.getElementById("hadithBox");
+      const refEl = document.getElementById("hadithRef");
+      const arEl = document.getElementById("hadithArabic");
+      const trEl = document.getElementById("hadithTranslation");
+      if (!box || !refEl || !arEl || !trEl) return;
 
-    const hit = pickHadith(lastQuery);
-    if (!hit) {
-      box.classList.add("hidden");
-      return;
+      const hit = pickHadith(lastQuery);
+      if (!hit) {
+        if (!box.classList.contains("hidden")) box.classList.add("hidden");
+        return;
+      }
+      const num = hit.number ? ` No. ${hit.number}` : "";
+      const nextRef = `Hadis Sahih  ${hit.collection || "Bukhari/Muslim"}${num}`;
+      const nextAr = hit.arab || "";
+      const nextTr = hit.translation || "";
+      if (refEl.textContent !== nextRef) refEl.textContent = nextRef;
+      if (arEl.textContent !== nextAr) arEl.textContent = nextAr;
+      const arHidden = !hit.arab;
+      if (arEl.classList.contains("hidden") !== arHidden) arEl.classList.toggle("hidden", arHidden);
+      if (trEl.textContent !== nextTr) trEl.textContent = nextTr;
+      if (box.classList.contains("hidden")) box.classList.remove("hidden");
+    } finally {
+      queueMicrotask(() => { rendering = false; });
     }
-    const num = hit.number ? ` No. ${hit.number}` : "";
-    refEl.textContent = `Hadis Sahih  ${hit.collection || "Bukhari/Muslim"}${num}`;
-    arEl.textContent = hit.arab || "";
-    arEl.classList.toggle("hidden", !hit.arab);
-    trEl.textContent = hit.translation || "";
-    box.classList.remove("hidden");
   }
+
+  const scheduleRender = () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(renderHadithBox, 120);
+  };
 
   fetch(HADITH_URL)
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       hadithEntries = Array.isArray(data?.entries) ? data.entries : [];
-      renderHadithBox();
+      scheduleRender();
     })
     .catch(() => {});
 
   const card = document.getElementById("resultCard");
   if (card) {
-    const obs = new MutationObserver(() => renderHadithBox());
-    obs.observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    const obs = new MutationObserver((mutations) => {
+      const touchedHadith = mutations.some((m) => m.target && m.target.closest && m.target.closest("#hadithBox"));
+      if (touchedHadith) return;
+      scheduleRender();
+    });
+    obs.observe(card, { childList: true, attributes: true, attributeFilter: ["class"] });
   }
 })();
+
