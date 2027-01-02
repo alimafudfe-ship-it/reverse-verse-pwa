@@ -1,0 +1,22 @@
+﻿{
+  "entries": [
+    {
+      "id": "bukhari-sabar-template",
+      "collection": "Shahih Al-Bukhari",
+      "number": "",
+      "tags": ["sabar", "butuh sabar", "ujian", "cobaan"],
+      "arab": "",
+      "translation": "",
+      "note": "Isi matan & terjemahan terverifikasi dari Shahih Al-Bukhari."
+    },
+    {
+      "id": "muslim-rezeki-template",
+      "collection": "Shahih Muslim",
+      "number": "",
+      "tags": ["rezeki", "gelisah rezeki", "tawakal", "syukur"],
+      "arab": "",
+      "translation": "",
+      "note": "Isi matan & terjemahan terverifikasi dari Shahih Muslim."
+    }
+  ]
+}
