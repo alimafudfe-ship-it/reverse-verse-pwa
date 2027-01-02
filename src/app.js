@@ -2253,3 +2253,81 @@ function mountAllSurahAyatPickers() {
   }
 })();
 
+
+// RT_HADITH_BM_SUPPORT
+(() => {
+  const HADITH_URL = "./data/hadith-sahih-bm.json";
+  let hadithEntries = [];
+  let lastQuery = "";
+
+  const inputEl = document.getElementById("situationInput");
+  const formEl = document.getElementById("searchForm");
+  const chipsEl = document.getElementById("quickChips");
+
+  const captureQuery = () => {
+    const q = String(inputEl?.value || "").trim().toLowerCase();
+    if (q && !/^\d{1,3}:\d{1,3}(-\d{1,3})?$/.test(q)) lastQuery = q;
+  };
+
+  formEl?.addEventListener("submit", captureQuery, true);
+  chipsEl?.addEventListener("click", (e) => {
+    const chip = e.target.closest("button.chip");
+    if (chip?.dataset?.query) lastQuery = String(chip.dataset.query).trim().toLowerCase();
+  }, true);
+
+  function pickHadith(query) {
+    if (!hadithEntries.length) return null;
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return null;
+    const tokens = q.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
+    const scored = hadithEntries
+      .map((h) => {
+        const tags = Array.isArray(h.tags) ? h.tags.map((t) => String(t).toLowerCase()) : [];
+        const hay = `${h.collection || ""} ${h.translation || ""} ${h.note || ""} ${tags.join(" ")}`.toLowerCase();
+        let score = 0;
+        if (tags.some((t) => q.includes(t) || t.includes(q))) score += 5;
+        tokens.forEach((tok) => {
+          if (tags.includes(tok)) score += 3;
+          else if (hay.includes(tok)) score += 1;
+        });
+        return { h, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score);
+    return scored[0]?.h || null;
+  }
+
+  function renderHadithBox() {
+    const box = document.getElementById("hadithBox");
+    const refEl = document.getElementById("hadithRef");
+    const arEl = document.getElementById("hadithArabic");
+    const trEl = document.getElementById("hadithTranslation");
+    if (!box || !refEl || !arEl || !trEl) return;
+
+    const hit = pickHadith(lastQuery);
+    if (!hit) {
+      box.classList.add("hidden");
+      return;
+    }
+    const num = hit.number ? ` No. ${hit.number}` : "";
+    refEl.textContent = `Hadis Sahih  ${hit.collection || "Bukhari/Muslim"}${num}`;
+    arEl.textContent = hit.arab || "";
+    arEl.classList.toggle("hidden", !hit.arab);
+    trEl.textContent = hit.translation || "";
+    box.classList.remove("hidden");
+  }
+
+  fetch(HADITH_URL)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      hadithEntries = Array.isArray(data?.entries) ? data.entries : [];
+      renderHadithBox();
+    })
+    .catch(() => {});
+
+  const card = document.getElementById("resultCard");
+  if (card) {
+    const obs = new MutationObserver(() => renderHadithBox());
+    obs.observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+})();
