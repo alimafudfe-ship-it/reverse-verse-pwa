@@ -2903,9 +2903,6 @@ function mountAllSurahAyatPickers() {
   obs.observe(document.getElementById("resultCard") || document.body, { childList: true, subtree: true });
 })();
 /* RT_HADITH_V2_STANDALONE_END */
-<<<<<<< HEAD
 
 
-=======
->>>>>>> parent of 2c0de6a (fix(rt): perbaiki audio extras, angka arab, sw cache, dan css cetak)
 
