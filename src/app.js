@@ -2348,7 +2348,7 @@ function mountAllSurahAyatPickers() {
       const arHidden = !nextAr;
       if (arEl.classList.contains("hidden") !== arHidden) arEl.classList.toggle("hidden", arHidden);
       if (trEl.textContent !== nextTr) trEl.textContent = nextTr;
-      if (box.classList.contains("hidden")) box.classList.remove("hidden");
+      if (box.classList.contains("hidden")) box.classList.remove("hidden"); box.style.removeProperty("display");
     } finally {
       queueMicrotask(() => { rendering = false; });
     }
@@ -2666,7 +2666,7 @@ function mountAllSurahAyatPickers() {
     pager.children[3].style.display = hasPrevNext ? "inline-block" : "none";
     pager.children[4].style.display = hasPrevNext ? "inline-block" : "none";
 
-    box.classList.remove("hidden");
+    box.classList.remove("hidden"); box.style.removeProperty("display");
     box.innerHTML = `<div style="font-weight:600;">${escapeHtml(title)}</div>${arabHtml}${trHtml}${srcHtml}`;
     box.appendChild(pager);
   }
@@ -2718,7 +2718,7 @@ function mountAllSurahAyatPickers() {
         pager.children[2].style.display = "none";
         pager.children[3].style.display = "none";
         pager.children[4].style.display = "none";
-        box.classList.remove("hidden");
+        box.classList.remove("hidden"); box.style.removeProperty("display");
         box.innerHTML = `<div style="font-size:13px;opacity:.8;">Belum ada hadis terverifikasi khusus untuk QS. ${activeRef.surah}:${activeRef.ayat}.</div>`;
         box.appendChild(pager);
         return;
@@ -2772,3 +2772,6 @@ function mountAllSurahAyatPickers() {
   obs.observe(target, { childList: true, subtree: true, characterData: true });
 })();
 /* RT_HADITH_SURAH_MATCHER_END */
+
+/* RT_HADITH_BOX_VIS_GUARD */
+(function(){const o=new MutationObserver(()=>{const b=document.getElementById("hadithBox");if(!b)return;if(b.innerHTML&&b.innerHTML.trim().length>20&&b.classList.contains("hidden")){b.classList.remove("hidden");b.style.removeProperty("display");}});o.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"]});})();
