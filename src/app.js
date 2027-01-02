@@ -1,3 +1,35 @@
+
+(function attachNikahHelpers(g) {
+  if (typeof g.isNikahContext !== "function") {
+    g.isNikahContext = function isNikahContext() {
+      try {
+        const q = String(document.getElementById("situationInput")?.value || "").toLowerCase();
+        const refText = String(document.getElementById("verseRef")?.textContent || "").toLowerCase();
+        const nikahRefs = [
+          "2:221","2:222","2:223","2:226","2:228","2:232","2:235",
+          "4:3","4:4","4:19","4:20","4:21","4:22","4:23","4:24","4:25","4:127",
+          "24:32","24:33","30:21","33:37","33:49","65:1","65:4"
+        ];
+        const hitRef = nikahRefs.some((r) => refText.includes("(" + r + ")") || refText.includes(r));
+        return /\b(nikah|menikah|pernikahan|jodoh|walimah|mahar|pasangan|keluarga|poligami|talak|iddah|mahram)\b/.test(q) || hitRef;
+      } catch (_) {
+        return false;
+      }
+    };
+  }
+  if (typeof g.filterNikahFallback !== "function") {
+    g.filterNikahFallback = function filterNikahFallback(list) {
+      if (!Array.isArray(list)) return [];
+      return list.filter((e) => {
+        const tags = Array.isArray(e.tags) ? e.tags.map((t) => String(t).toLowerCase()) : [];
+        if (tags.includes("nikah") || tags.includes("mapped-ref")) return true;
+        const hay = `${e.source_ref || ""} ${e.note || ""} ${e.judul || ""} ${e.translation || ""}`.toLowerCase();
+        return /\b(nikah|menikah|pernikahan|walimah|mahar|mitsaqan|iddah|mahram)\b/.test(hay);
+      });
+    };
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
+
 ﻿function __rtClearDefaultRefInput() {
   const el = document.getElementById("situationInput");
   if (!el) return;
@@ -2863,8 +2895,8 @@ async function syncHadith() {
     }
     /* RT_30_21_TAFSIR_HINT */
     let combined = state.forceTafsir ? exactTafsir : exactMain;
-    if (!combined.length && (typeof isNikahContext === "function" && isNikahContext())) {
-      combined = filterNikahFallback(state.entries).slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
+    if (!combined.length && (typeof isNikahContext === "function" && globalThis.isNikahContext())) {
+      combined = globalThis.filterNikahFallback(state.entries).slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
     }
     if (!combined.length) {
       const msg = state.forceTafsir
