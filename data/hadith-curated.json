@@ -1,4 +1,203 @@
 {
   "description": "Kurasi manual pasangan ayat Al-Qur'an dan hadis yang sudah diverifikasi.",
-  "entries": []
+  "entries": [
+    {
+      "id": "bukhari-nikah-5063",
+      "collection": "Shahih Al-Bukhari",
+      "number": "50635064",
+      "surah": 30,
+      "ayat": 21,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "anjuran"
+      ],
+      "arabic": "تزوجوا الولود الودود فإني مكاثر بكم الأمم",
+      "translation": "Nikahilah oleh kalian wanita-wanita yang (berpotensi) melahirkan banyak anak dan penyayang, karena sungguh aku membanggakan jumlah kalian di hadapan umat-umat (lain)."
+    },
+    {
+      "id": "bukhari-nikah-5065",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5065",
+      "surah": 24,
+      "ayat": 32,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "iffah"
+      ],
+      "arabic": "يا معشر الشباب من استطاع منكم الباءة فليتزوج فإنه أغض للبصر وأحصن للفرج",
+      "translation": "Wahai para pemuda, barangsiapa di antara kalian yang sudah mampu baa'ah, maka hendaknya ia menikah. Karena itu lebih menundukkan pandangan dan lebih menjaga kemaluan."
+    },
+    {
+      "id": "bukhari-nikah-5066",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5066",
+      "surah": 24,
+      "ayat": 33,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "puasa"
+      ],
+      "arabic": "ومن لم يستطع فعليه بالصوم فإنه له وجاء",
+      "translation": "Dan barangsiapa yang belum mampu, maka hendaknya ia berpuasa, karena puasa itu menjadi perisai/penekan baginya."
+    },
+    {
+      "id": "bukhari-nikah-5070",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5070",
+      "surah": 4,
+      "ayat": 100,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "niat"
+      ],
+      "arabic": "إنما الأعمال بالنيات وإنما لكل امرئ ما نوى",
+      "translation": "Sesungguhnya setiap amal itu tergantung pada niatnya, dan setiap orang hanya mendapatkan sesuai dengan apa yang ia niatkan."
+    },
+    {
+      "id": "bukhari-nikah-5071",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5071",
+      "surah": 24,
+      "ayat": 32,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "mahar"
+      ],
+      "arabic": "اذهب فقد ملكتكها بما معك من القرآن",
+      "translation": "Pergilah, sungguh aku telah menikahkanmu dengannya (dengan mahar) berupa Al-Qur'an yang engkau hafal."
+    },
+    {
+      "id": "bukhari-nikah-5082",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5082",
+      "surah": 4,
+      "ayat": 3,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "pasangan"
+      ],
+      "arabic": "تنكح المرأة لأربع: لمالها ولحسبها وجمالها ولدينها فاظفر بذات الدين تربت يداك",
+      "translation": "Wanita itu dinikahi karena empat perkara: karena hartanya, karena keturunannya, karena kecantikannya, dan karena agamanya. Maka pilihlah yang beragama, niscaya engkau beruntung."
+    },
+    {
+      "id": "bukhari-nikah-5083",
+      "collection": "Shahih Al-Bukhari",
+      "number": "50835086",
+      "surah": 4,
+      "ayat": 25,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "keluarga"
+      ],
+      "arabic": "أيما رجل كانت عنده وليدة فأدبها فأحسن تأديبها وعلمها فأحسن تعليمها ثم أعتقها وتزوجها فله أجران",
+      "translation": "Siapa saja yang memiliki budak wanita lalu ia mendidiknya dengan baik dan mengajarinya dengan baik, kemudian memerdekakannya dan menikahinya, maka baginya dua pahala."
+    },
+    {
+      "id": "bukhari-nikah-5107",
+      "collection": "Shahih Al-Bukhari",
+      "number": "51075111",
+      "surah": 4,
+      "ayat": 23,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "mahram"
+      ],
+      "arabic": "لا يجمع بين المرأة وعمتها ولا بين المرأة وخالتها",
+      "translation": "Tidak boleh menghimpun (dalam pernikahan) seorang wanita bersama bibi dari pihak ayah maupun bibi dari pihak ibu secara bersamaan."
+    },
+    {
+      "id": "bukhari-nikah-5125",
+      "collection": "Shahih Al-Bukhari",
+      "number": "51255126",
+      "surah": 24,
+      "ayat": 32,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "khitbah"
+      ],
+      "arabic": "انظر إليها فإنه أحرى أن يؤدم بينكما",
+      "translation": "Anjuran melihat calon pasangan sebelum akad agar lebih langgeng dan sesuai di antara kalian."
+    },
+    {
+      "id": "bukhari-nikah-5136",
+      "collection": "Shahih Al-Bukhari",
+      "number": "51365139",
+      "surah": 4,
+      "ayat": 19,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "rida",
+        "wali"
+      ],
+      "arabic": "لا تنكح الأيم حتى تستأمر ولا تنكح البكر حتى تستأذن",
+      "translation": "Janda tidak dinikahkan sampai dimintai persetujuannya, dan perawan tidak dinikahkan sampai dimintai izinnya (diamnya bisa menjadi tanda ridanya)."
+    },
+    {
+      "id": "bukhari-nikah-5148",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5148",
+      "surah": 4,
+      "ayat": 4,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "mahar"
+      ],
+      "arabic": "التمس ولو خاتما من حديد",
+      "translation": "Carilah (mahar) sesuai kemampuan, walaupun hanya sekadar cincin dari besi."
+    },
+    {
+      "id": "bukhari-nikah-5155",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5155",
+      "surah": 30,
+      "ayat": 21,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "doa"
+      ],
+      "arabic": "بارك الله لك وبارك عليك وجمع بينكما في خير",
+      "translation": "Semoga Allah memberkahimu, melimpahkan berkah atasmu, dan mengumpulkan kalian berdua dalam kebaikan."
+    },
+    {
+      "id": "bukhari-nikah-5165",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5165",
+      "surah": 2,
+      "ayat": 223,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "doa",
+        "adab"
+      ],
+      "arabic": "بسم الله اللهم جنبنا الشيطان وجنب الشيطان ما رزقتنا",
+      "translation": "Dengan nama Allah, ya Allah jauhkanlah kami dari setan dan jauhkanlah setan dari rezeki (keturunan) yang Engkau karuniakan kepada kami."
+    },
+    {
+      "id": "bukhari-nikah-5167",
+      "collection": "Shahih Al-Bukhari",
+      "number": "5167 & 5169",
+      "surah": 30,
+      "ayat": 21,
+      "tags": [
+        "nikah",
+        "kurasi",
+        "walimah"
+      ],
+      "arabic": "أولم ولو بشاة",
+      "translation": "Adakanlah walimah (pesta pernikahan) meskipun hanya dengan seekor kambing."
+    }
+  ]
 }
