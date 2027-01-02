@@ -2266,36 +2266,59 @@ function mountAllSurahAyatPickers() {
   const formEl = document.getElementById("searchForm");
   const chipsEl = document.getElementById("quickChips");
 
+  const normalizeQuery = (raw) => {
+    const q = String(raw || "").trim().toLowerCase();
+    if (!q || /^\d{1,3}:\d{1,3}(-\d{1,3})?$/.test(q)) return "";
+    return q;
+  };
+
   const captureQuery = () => {
-    const q = String(inputEl?.value || "").trim().toLowerCase();
-    if (q && !/^\d{1,3}:\d{1,3}(-\d{1,3})?$/.test(q)) lastQuery = q;
+    const q = normalizeQuery(inputEl?.value);
+    if (q) {
+      lastQuery = q;
+      scheduleRender();
+    }
   };
 
   formEl?.addEventListener("submit", captureQuery, true);
+  inputEl?.addEventListener("input", () => {
+    const q = normalizeQuery(inputEl.value);
+    if (q) lastQuery = q;
+  }, { passive: true });
   chipsEl?.addEventListener("click", (e) => {
     const chip = e.target.closest("button.chip");
-    if (chip?.dataset?.query) lastQuery = String(chip.dataset.query).trim().toLowerCase();
+    const q = normalizeQuery(chip?.dataset?.query || chip?.textContent);
+    if (q) {
+      lastQuery = q;
+      scheduleRender();
+    }
   }, true);
 
   function pickHadith(query) {
-    if (!hadithEntries.length) return null;
-    const q = String(query || "").trim().toLowerCase();
+    const validEntries = hadithEntries.filter(
+      (h) => h && ((h.arab && String(h.arab).trim()) || (h.translation && String(h.translation).trim()))
+    );
+    if (!validEntries.length) return null;
+
+    const q = normalizeQuery(query);
     if (!q) return null;
+
     const tokens = q.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
     const scored = validEntries
       .map((h) => {
         const tags = Array.isArray(h.tags) ? h.tags.map((t) => String(t).toLowerCase()) : [];
         const hay = `${h.collection || ""} ${h.translation || ""} ${h.note || ""} ${tags.join(" ")}`.toLowerCase();
         let score = 0;
-        if (tags.some((t) => q.includes(t) || t.includes(q))) score += 5;
+        if (tags.some((t) => t === q || q.includes(t) || t.includes(q))) score += 8;
         tokens.forEach((tok) => {
-          if (tags.includes(tok)) score += 3;
+          if (tags.includes(tok)) score += 4;
           else if (hay.includes(tok)) score += 1;
         });
         return { h, score };
       })
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score);
+
     return scored[0]?.h || null;
   }
 
@@ -2309,18 +2332,20 @@ function mountAllSurahAyatPickers() {
       const trEl = document.getElementById("hadithTranslation");
       if (!box || !refEl || !arEl || !trEl) return;
 
-      const hit = pickHadith(lastQuery);
+      const activeQuery = normalizeQuery(inputEl?.value) || lastQuery;
+      const hit = pickHadith(activeQuery);
       if (!hit) {
         if (!box.classList.contains("hidden")) box.classList.add("hidden");
         return;
       }
       const num = hit.number ? ` No. ${hit.number}` : "";
       const nextRef = `Hadis Sahih  ${hit.collection || "Bukhari/Muslim"}${num}`;
-      const nextAr = hit.arab || "";
-      const nextTr = hit.translation || "";
+      const nextAr = String(hit.arab || "").trim();
+      const nextTr = String(hit.translation || "").trim();
+
       if (refEl.textContent !== nextRef) refEl.textContent = nextRef;
       if (arEl.textContent !== nextAr) arEl.textContent = nextAr;
-      const arHidden = !hit.arab;
+      const arHidden = !nextAr;
       if (arEl.classList.contains("hidden") !== arHidden) arEl.classList.toggle("hidden", arHidden);
       if (trEl.textContent !== nextTr) trEl.textContent = nextTr;
       if (box.classList.contains("hidden")) box.classList.remove("hidden");
@@ -2331,7 +2356,7 @@ function mountAllSurahAyatPickers() {
 
   const scheduleRender = () => {
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(renderHadithBox, 120);
+    debounceTimer = setTimeout(renderHadithBox, 80);
   };
 
   fetch(HADITH_URL)
@@ -2352,5 +2377,4 @@ function mountAllSurahAyatPickers() {
     obs.observe(card, { childList: true, attributes: true, attributeFilter: ["class"] });
   }
 })();
-
 
