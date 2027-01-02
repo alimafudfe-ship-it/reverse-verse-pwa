@@ -2895,8 +2895,8 @@ async function syncHadith() {
     }
     /* RT_30_21_TAFSIR_HINT */
     let combined = state.forceTafsir ? exactTafsir : exactMain;
-    if (!combined.length && (typeof isNikahContext === "function" && globalThis.isNikahContext())) {
-      combined = globalThis.filterNikahFallback(state.entries).slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
+    if (!combined.length && (typeof globalThis.isNikahContext === "function" && globalThis.isNikahContext())) {
+      combined = (typeof globalThis.filterNikahFallback === "function" ? globalThis.filterNikahFallback(state.entries) : []).slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
     }
     if (!combined.length) {
       const msg = state.forceTafsir
