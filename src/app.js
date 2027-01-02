@@ -2856,6 +2856,14 @@ async function syncHadith() {
   }
 
   function renderCurrent(box) {
+    /* RT_V2_RENDER_ARAB_PATCH */
+    if (box && Array.isArray(state.matched) && state.matched.length) {
+      const __cur = state.matched[state.index] || state.matched[0];
+      const __map = window.__RT_ARAB_MAP__ || {};
+      const __hit = __map[String(__cur.id || "")] || __map[String(__cur.number || "")] || __map[String((__cur.surah || "") + ":" + (__cur.ayat || ""))] || "";
+      const __ar = String(__cur.arab || __cur.arabic || __cur.matan || __hit || "").trim();
+      if (__ar && !__cur.arab) __cur.arab = __ar;
+    }
     if (!box || !state.matched.length) return;
     const item = state.matched[state.index] || state.matched[0];
     const modeLabel = item._fromTafsir ? "Tafsir Bukhari (Lazy)" : (item.verified ? "Terverifikasi  Cocok Surah:Ayat" : "Cocok Surah:Ayat");
@@ -2972,6 +2980,15 @@ async function syncHadith() {
   ]).then(([curated, main]) => {
     const cList = Array.isArray(curated && curated.entries) ? curated.entries.filter(hasContent).map((e) => Object.assign({}, e, { verified: true })) : [];
     const mList = Array.isArray(main && main.entries) ? main.entries.filter(hasContent) : [];
+    const __map = {};
+    cList.concat(mList).forEach((e) => {
+      const txt = String(e.arab || e.arabic || e.matan || "").trim();
+      if (!txt) return;
+      if (e.id) __map[String(e.id)] = txt;
+      if (e.number) __map[String(e.number)] = txt;
+      if (e.surah && e.ayat) __map[String(e.surah) + ":" + String(e.ayat)] = txt;
+    });
+    window.__RT_ARAB_MAP__ = Object.assign({}, window.__RT_ARAB_MAP__ || {}, __map);
     state.entries = cList.concat(mList);
     state.loaded = true;
     syncHadith();
