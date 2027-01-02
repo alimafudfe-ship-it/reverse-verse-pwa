@@ -6,5 +6,3 @@ apply_wave_g.py
 __pycache__/
 *.py[cod]
 apply_wave_g.py
-
-_backup_*

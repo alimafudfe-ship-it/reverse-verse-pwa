@@ -920,17 +920,75 @@ function applyTenantAudioOptions(cfg) {
 
   box.classList.add("is-active");
   mountTenantAudioExtrasToMurottal();
-  const boxes = Array.from(document.querySelectorAll(".rt-audio-extras"));
   boxes.forEach((b) => {
-    if (b === box || b.id === "rtAudioExtrasMurottal") {
+    if (b === box) {
       b.classList.add("is-active");
       return;
     }
     const clone = box.cloneNode(true);
-    clone.id = `${b.id || "rtAudioExtras"}-inner`;
+    clone.id = `${b.id}-inner`;
+    const cQari = clone.querySelector("select#rtQariSelect");
+    const cMaqam = clone.querySelector("select#rtMaqamSelect");
+    if (cQari) {
+      cQari.removeAttribute("id");
+      cQari.value = window.__RT_TENANT__.selectedQari;
+      cQari.addEventListener("change", () => {
+        window.__RT_TENANT__.selectedQari = cQari.value;
+        const mainQ = document.getElementById("rtQariSelect");
+        if (mainQ) mainQ.value = cQari.value;
+        const mAudio = document.getElementById("murottalAudio");
+        const sNum = Number(window.__RT_CURRENT_SURAH__ || document.getElementById("murottalSurahSelect")?.value || 2);
+        const aNum = Number(window.__RT_CURRENT_AYAH__ || document.getElementById("murottalStartAyat")?.value || 1);
+        if (mAudio && typeof rtBuildQariUrl === "function") {
+          const wasPlaying = !mAudio.paused;
+          const fb = `${AUDIO_CDN_BASE}/${String(sNum).padStart(3, "0")}${String(aNum).padStart(3, "0")}.mp3`;
+          mAudio.src = rtBuildQariUrl(sNum, aNum, fb);
+          mAudio.load();
+          if (wasPlaying) mAudio.play().catch(() => {});
+        }
+      });
+    }
+    if (cMaqam) {
+      cMaqam.removeAttribute("id");
+      cMaqam.value = window.__RT_TENANT__.selectedMaqam;
+      cMaqam.addEventListener("change", () => {
+        window.__RT_TENANT__.selectedMaqam = cMaqam.value;
+        const mainM = document.getElementById("rtMaqamSelect");
+        if (mainM) mainM.value = cMaqam.value;
+        const mAudio = document.getElementById("murottalAudio");
+        if (typeof rtPlayTenantSelection === "function") rtPlayTenantSelection(mAudio);
+      });
+    }
     b.replaceChildren(...clone.childNodes);
     b.classList.add("is-active");
   });
+  boxes.forEach((b) => {
+    if (b === box) {
+      b.classList.add("is-active");
+      return;
+    }
+    const clone = box.cloneNode(true);
+    clone.id = `${b.id}-inner`;
+    const cQari = clone.querySelector("select#rtQariSelect");
+    const cMaqam = clone.querySelector("select#rtMaqamSelect");
+    if (cQari) {
+      cQari.removeAttribute("id");
+      cQari.value = window.__RT_TENANT__.selectedQari;
+      cQari.addEventListener("change", () => {
+        window.__RT_TENANT__.selectedQari = cQari.value;
+        const mainQ = document.getElementById("rtQariSelect");
+        if (mainQ) mainQ.value = cQari.value;
+        const mAudio = document.getElementById("murottalAudio");
+        const sNum = Number(window.__RT_CURRENT_SURAH__ || document.getElementById("murottalSurahSelect")?.value || 2);
+        const aNum = Number(window.__RT_CURRENT_AYAH__ || document.getElementById("murottalStartAyat")?.value || 1);
+        if (mAudio && typeof rtBuildQariUrl === "function") {
+          const wasPlaying = !mAudio.paused;
+          const fb = `${AUDIO_CDN_BASE}/${String(sNum).padStart(3, "0")}${String(aNum).padStart(3, "0")}.mp3`;
+          mAudio.src = rtBuildQariUrl(sNum, aNum, fb);
+          mAudio.load();
+          if (wasPlaying) mAudio.play().catch(() => {});
+        }
+      });
     }
     if (cMaqam) {
       cMaqam.removeAttribute("id");
@@ -1185,8 +1243,7 @@ function mountTenantAudioExtrasToMurottal() {
     });
   });
 })();
-// RT_AUDIO_SRC_QARI_INTERCEPTOR dinonaktifkan (pakai rtBuildQariUrl langsung)
-// RT_HIDE_EMPTY_MAQAM
+// RT_AUDIO_SRC_QARI_INTERCEPTOR dinonaktifkan (pakai rtBuildQariUrl langsung)// RT_HIDE_EMPTY_MAQAM
 (() => {
   const hideMaqamUi = () => {
     const t = window.__RT_TENANT__;
@@ -1236,7 +1293,7 @@ function mountTenantAudioExtrasToMurottal() {
 
 // RT_ARABIC_INDIC_FINAL_SYNC
 (() => {
-  const INDIC_MAP = { "0": "", "1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "", "-": "" };
+  const INDIC_MAP = { "0": "", "1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "" };
 
   function toIndicDigits(str) {
     return String(str || "").replace(/[0-9-]/g, (d) => INDIC_MAP[d] || d);
@@ -2037,7 +2094,9 @@ function mountAllSurahAyatPickers() {
 
   function attachNormalizer(audioEl) {
     if (!audioEl || nodesByEl.has(audioEl)) return;
-    // crossOrigin dibiarkan sesuai bawaan elemen agar audio tidak gagal CORS
+    if (!audioEl.crossOrigin) {
+      audioEl.crossOrigin = "anonymous";
+    }
 
     const bind = () => {
       if (nodesByEl.has(audioEl)) return;
@@ -2164,7 +2223,37 @@ function mountAllSurahAyatPickers() {
     return scored[0]?.h || null;
   }
 
-  function renderHadithBox() { return; }
+  function renderHadithBox() {
+    if (rendering) return;
+    rendering = true;
+    try {
+      const box = document.getElementById("hadithBox");
+      const refEl = document.getElementById("hadithRef");
+      const arEl = document.getElementById("hadithArabic");
+      const trEl = document.getElementById("hadithTranslation");
+      if (!box || !refEl || !arEl || !trEl) return;
+
+      const activeQuery = normalizeQuery(inputEl?.value) || lastQuery;
+      const hit = pickHadith(activeQuery);
+      if (!hit) {
+        if (!box.classList.contains("hidden")) box.classList.add("hidden");
+        return;
+      }
+      const num = hit.number ? ` No. ${hit.number}` : "";
+      const nextRef = `Hadis Sahih  ${hit.collection || "Bukhari/Muslim"}${num}`;
+      const nextAr = String(hit.arab || "").trim();
+      const nextTr = String(hit.translation || "").trim();
+
+      if (refEl.textContent !== nextRef) refEl.textContent = nextRef;
+      if (arEl.textContent !== nextAr) arEl.textContent = nextAr;
+      const arHidden = !nextAr;
+      if (arEl.classList.contains("hidden") !== arHidden) arEl.classList.toggle("hidden", arHidden);
+      if (trEl.textContent !== nextTr) trEl.textContent = nextTr;
+      if (box.classList.contains("hidden")) box.classList.remove("hidden"); box.style.removeProperty("display");
+    } finally {
+      queueMicrotask(() => { rendering = false; });
+    }
+  }
 
   const scheduleRender = () => {
     clearTimeout(debounceTimer);
@@ -2179,8 +2268,411 @@ function mountAllSurahAyatPickers() {
     })
     .catch(() => {});
 
-  // Observer hadis dipusatkan ke RT_HADITH_V2_STANDALONE
+  const card = document.getElementById("resultCard");
+  if (card) {
+    const obs = new MutationObserver((mutations) => {
+      const touchedHadith = mutations.some((m) => m.target && m.target.closest && m.target.closest("#hadithBox"));
+      if (touchedHadith) return;
+      scheduleRender();
+    });
+    obs.observe(card, { childList: true, attributes: true, attributeFilter: ["class"] });
+  }
 })();
+
+/* RT_HADITH_SURAH_MATCHER_START */
+(function () {
+  if (window.__RT_HADITH_SURAH_MATCHER__) return;
+  window.__RT_HADITH_SURAH_MATCHER__ = true;
+
+  const state = {
+    entries: [],
+    tafsirEntries: [],
+    loaded: false,
+    tafsirLoaded: false,
+    tafsirLoading: false,
+    forceTafsir: false,
+    showFullSanad: false,
+    matched: [],
+    index: 0,
+    lastKey: "",
+    syncTimer: null
+  };
+
+  function hasContent(e) {
+    if (!e || typeof e !== "object") return false;
+    const a = typeof e.arab === "string" ? e.arab.trim() : "";
+    const t = typeof e.translation === "string" ? e.translation.trim() : "";
+    return Boolean(a || t);
+  }
+
+  function parseRefText(txt) {
+    const s = String(txt || "");
+    const m = s.match(/\(\s*(\d{1,3})\s*:\s*(\d{1,3})\s*\)/) || s.match(/\b(\d{1,3})\s*:\s*(\d{1,3})\b/);
+    if (!m) return null;
+    const surah = Number(m[1]);
+    const ayat = Number(m[2]);
+    if (!Number.isFinite(surah) || !Number.isFinite(ayat)) return null;
+    return { surah, ayat };
+  }
+
+  function getActiveVerseRef() {
+    const selectors = [
+      "#refBadge", "#ayatRef", "#verseRef", "#activeRef",
+      ".verse-ref", ".ayat-ref", "[data-ref]"
+    ];
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (!el) continue;
+      const parsed = parseRefText(el.getAttribute("data-ref") || el.textContent);
+      if (parsed) return parsed;
+    }
+    const card = document.querySelector("#resultCard, #verseCard, .result-card, main");
+    if (card) {
+      const parsed = parseRefText(card.textContent.slice(0, 260));
+      if (parsed) return parsed;
+    }
+    return null;
+  }
+
+  function getQueryText() {
+    const inp = document.querySelector("#queryInput, #searchInput, input[type='search'], input[type='text']");
+    return String(inp ? inp.value : "").trim().toLowerCase();
+  }
+
+  function scoreEntry(e, activeRef, query) {
+    let score = 0;
+    const eSurah = Number(e.surah || 0);
+    const eAyat  = Number(e.ayat || 0);
+    const isExact = Boolean(activeRef && eSurah === activeRef.surah && eAyat === activeRef.ayat);
+    const isSurah = Boolean(activeRef && eSurah === activeRef.surah);
+
+    if (e.verified && isExact) score += 6000;
+    else if (e.verified && isSurah) score += 1200;
+
+    if (isExact) score += 1500;
+    else if (isSurah) score += 80;
+
+    const hay = [
+      e.kondisi_az || "",
+      e.source_ref || "",
+      e.note || "",
+      Array.isArray(e.tags) ? e.tags.join(" ") : ""
+    ].join(" ").toLowerCase();
+
+    if (query) {
+      const terms = query.split(/\s+/).filter(Boolean);
+      for (const term of terms) {
+        if (hay.includes(term)) score += isExact ? 40 : 5;
+      }
+    }
+    return score;
+  }
+
+  function cleanTranslationText(raw) {
+    return String(raw || "")
+      .replace(/\[([^\]]+)\]/g, "$1")
+      .replace(/\.\s*:/g, ":")
+      .replace(/\s*:\s*:/g, ":")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function splitTranslationSanad(cleaned) {
+    const quoteIdx = cleaned.search(/["]/);
+    if (quoteIdx > 25 && quoteIdx < 420) {
+      return {
+        sanad: cleaned.slice(0, quoteIdx).replace(/[:\s-]+$/, "").trim(),
+        matan: cleaned.slice(quoteIdx).trim()
+      };
+    }
+    const m = cleaned.match(/^(.*?(?:berkata|bersabda|meriwayatkan)[^:：]*[:：])\s*(.+)$/i);
+    if (m && m[1].length < 420) {
+      return {
+        sanad: m[1].replace(/[:：]+$/, "").trim(),
+        matan: m[2].trim()
+      };
+    }
+    return { sanad: "", matan: cleaned };
+  }
+
+  function splitArabSanad(rawArab) {
+    const s = String(rawArab || "").replace(/\s{2,}/g, " ").trim();
+    const quoteMatch = s.match(/["]([^"]{12,})["]/);
+    if (quoteMatch) {
+      const start = s.indexOf(quoteMatch[0]);
+      const end = start + quoteMatch[0].length;
+      return {
+        sanadPrefix: s.slice(0, start).trim(),
+        matan: quoteMatch[1].trim(),
+        sanadSuffix: s.slice(end).trim()
+      };
+    }
+    const qalMatch = s.match(/(قال(?:\s+رسول\s+الله[^:：.-]{0,40})?\s*[:：-]?\s*)(.+)$/);
+    if (qalMatch) {
+      const idx = s.indexOf(qalMatch[1]);
+      return {
+        sanadPrefix: s.slice(0, idx + qalMatch[1].length).trim(),
+        matan: qalMatch[2].trim(),
+        sanadSuffix: ""
+      };
+    }
+    return { sanadPrefix: "", matan: s, sanadSuffix: "" };
+  }
+
+  async function ensureTafsirLoaded() {
+    if (state.tafsirLoaded || state.tafsirLoading) return;
+    state.tafsirLoading = true;
+    try {
+      const r = await fetch("./data/hadith-tafsir-bukhari.json");
+      if (r.ok) {
+        const d = await r.json();
+        state.tafsirEntries = Array.isArray(d && d.entries) ? d.entries.filter(hasContent) : [];
+        state.tafsirLoaded = true;
+      }
+    } catch (_) {}
+    state.tafsirLoading = false;
+  }
+
+  function ensurePager(box) {
+    let pager = box.querySelector("[data-rt-hadith-pager]");
+    if (pager) return pager;
+    pager = document.createElement("div");
+    pager.setAttribute("data-rt-hadith-pager", "1");
+    pager.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px;";
+
+    const tafsirBtn = document.createElement("button");
+    tafsirBtn.type = "button";
+    tafsirBtn.setAttribute("data-rt-tafsir-btn", "1");
+    tafsirBtn.textContent = "Muat Tafsir Bukhari";
+    tafsirBtn.style.cssText = "padding:4px 10px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#0f766e;cursor:pointer;";
+
+    const sanadBtn = document.createElement("button");
+    sanadBtn.type = "button";
+    sanadBtn.setAttribute("data-rt-sanad-btn", "1");
+    sanadBtn.textContent = "Tampilkan Sanad Lengkap";
+    sanadBtn.style.cssText = "padding:4px 10px;border-radius:8px;border:1px solid #d97706;background:#fffbeb;color:#92400e;cursor:pointer;margin-right:auto;";
+
+    const prev = document.createElement("button");
+    prev.type = "button";
+    prev.textContent = "Prev Hadis";
+    prev.style.cssText = "padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;";
+
+    const info = document.createElement("span");
+    info.setAttribute("data-rt-hadith-counter", "1");
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.textContent = "Next Hadis";
+    next.style.cssText = "padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;";
+
+    sanadBtn.addEventListener("click", () => {
+      state.showFullSanad = !state.showFullSanad;
+      renderCurrent(box);
+    });
+
+    tafsirBtn.addEventListener("click", async () => {
+      state.forceTafsir = !state.forceTafsir;
+      if (state.forceTafsir && !state.tafsirLoaded) {
+        tafsirBtn.textContent = "Memuat Tafsir...";
+        await ensureTafsirLoaded();
+      }
+      state.index = 0;
+      syncHadith();
+    });
+
+    prev.addEventListener("click", () => {
+      if (!state.matched.length) return;
+      state.index = (state.index - 1 + state.matched.length) % state.matched.length;
+      renderCurrent(box);
+    });
+    next.addEventListener("click", () => {
+      if (!state.matched.length) return;
+      state.index = (state.index + 1) % state.matched.length;
+      renderCurrent(box);
+    });
+
+    pager.append(sanadBtn, tafsirBtn, prev, info, next);
+    return pager;
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderCurrent(box) {
+    if (!box || !state.matched.length) return;
+    const item = state.matched[state.index] || state.matched[0];
+    const activeRef = getActiveVerseRef();
+    const isExact = activeRef && Number(item.surah) === activeRef.surah && Number(item.ayat) === activeRef.ayat;
+    const isSurah = activeRef && Number(item.surah) === activeRef.surah;
+    const modeLabel = item._fromTafsir
+      ? "Tafsir Bukhari (Lazy)"
+      : (item.verified
+          ? (isExact ? "Terverifikasi  Cocok Surah:Ayat" : "Terverifikasi")
+          : (isExact ? "Cocok Surah:Ayat" : (isSurah ? "Cocok Surah" : "Fallback Topik A-Z")));
+
+    const title = `${item.collection || "Hadis Sahih"} No. ${item.number || "-"} (${modeLabel})`.trim();
+
+    const arabParts = splitArabSanad(item.arab || "");
+    const hasArabSanad = Boolean(arabParts.sanadPrefix || arabParts.sanadSuffix);
+    const arabHtml = item.arab
+      ? `<div dir="rtl" style="font-size:1.35rem;line-height:2.05;margin:8px 0;">` +
+        (state.showFullSanad && arabParts.sanadPrefix
+          ? `<span style="opacity:.72;font-size:1.05rem;">${escapeHtml(arabParts.sanadPrefix)} </span>`
+          : "") +
+        `<span>${escapeHtml(arabParts.matan)}</span>` +
+        (state.showFullSanad && arabParts.sanadSuffix
+          ? `<div style="opacity:.72;font-size:.95rem;margin-top:6px;">${escapeHtml(arabParts.sanadSuffix)}</div>`
+          : "") +
+        `</div>`
+      : "";
+
+    const cleanedTr = cleanTranslationText(item.translation || "");
+    const trParts = splitTranslationSanad(cleanedTr);
+    const hasTrSanad = Boolean(trParts.sanad);
+    const trHtml = cleanedTr
+      ? `<div style="margin:8px 0;line-height:1.7;">` +
+        (state.showFullSanad && trParts.sanad
+          ? `<div style="font-size:.88rem;opacity:.78;margin-bottom:6px;padding:6px 10px;border-left:3px solid #d97706;background:rgba(217,119,6,.06);">${escapeHtml(trParts.sanad)}</div>`
+          : "") +
+        `<div>${escapeHtml(trParts.matan)}</div>` +
+        `</div>`
+      : "";
+
+    const srcHtml = item.source_ref
+      ? `<div style="font-size:12px;opacity:.75;margin-top:6px;">${escapeHtml(cleanTranslationText(item.source_ref))}</div>`
+      : "";
+
+    const pager = ensurePager(box);
+    const counter = pager.querySelector("[data-rt-hadith-counter]");
+    if (counter) counter.textContent = `${state.index + 1}/${state.matched.length}`;
+
+    const sBtn = pager.querySelector("[data-rt-sanad-btn]");
+    if (sBtn) {
+      sBtn.style.display = (hasArabSanad || hasTrSanad) ? "inline-block" : "none";
+      sBtn.textContent = state.showFullSanad ? "Ringkas Sanad" : "Tampilkan Sanad Lengkap";
+    }
+
+    const tBtn = pager.querySelector("[data-rt-tafsir-btn]");
+    if (tBtn) {
+      tBtn.textContent = state.forceTafsir ? "Kembali ke Hadis Utama" : "Muat Tafsir Bukhari";
+    }
+
+    const hasPrevNext = state.matched.length > 1;
+    pager.children[2].style.display = hasPrevNext ? "inline-block" : "none";
+    pager.children[3].style.display = hasPrevNext ? "inline-block" : "none";
+    pager.children[4].style.display = hasPrevNext ? "inline-block" : "none";
+
+    box.classList.remove("hidden"); box.style.removeProperty("display");
+    box.innerHTML = `<div style="font-weight:600;">${escapeHtml(title)}</div>${arabHtml}${trHtml}${srcHtml}`;
+    box.appendChild(pager);
+  }
+
+  async function syncHadith() {
+    if (!state.loaded) return;
+    const box = document.getElementById("hadithBox");
+    if (!box) return;
+
+    const activeRef = getActiveVerseRef();
+    const query = getQueryText();
+    const key = `${activeRef ? activeRef.surah + ":" + activeRef.ayat : "none"}|${query}|${state.forceTafsir ? "T" : "M"}`;
+
+    const mainRanked = state.entries
+      .map((e, i) => ({ e, i, s: scoreEntry(e, activeRef, query) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => (b.s - a.s) || (a.i - b.i))
+      .map((x) => x.e);
+
+    const hasExactMain = Boolean(
+      activeRef && mainRanked.some((e) => Number(e.surah) === activeRef.surah && Number(e.ayat) === activeRef.ayat)
+    );
+
+    if (state.forceTafsir || (!hasExactMain && activeRef)) {
+      await ensureTafsirLoaded();
+    }
+
+    const tafsirRanked = state.tafsirLoaded
+      ? state.tafsirEntries
+          .map((e, i) => ({ e: Object.assign({}, e, { _fromTafsir: true }), i, s: scoreEntry(e, activeRef, query) }))
+          .filter((x) => x.s > 0)
+          .sort((a, b) => (b.s - a.s) || (a.i - b.i))
+          .map((x) => x.e)
+      : [];
+
+    const exactOnly = mainRanked.filter((e) => activeRef && Number(e.surah) === activeRef.surah && Number(e.ayat) === activeRef.ayat);
+    const curatedExact = exactOnly.filter((e) => e.verified);
+    const combined = state.forceTafsir
+      ? (tafsirRanked.length ? tafsirRanked : (exactOnly.length ? exactOnly : []))
+      : (curatedExact.length ? curatedExact : (exactOnly.length ? exactOnly : (tafsirRanked.length ? tafsirRanked : [])));
+
+    if (!combined.length) {
+      if (activeRef && !state.forceTafsir) {
+        const pager = ensurePager(box);
+        const tBtn = pager.querySelector("[data-rt-tafsir-btn]");
+        if (tBtn) tBtn.textContent = "Muat Tafsir Bukhari";
+        const sBtn = pager.querySelector("[data-rt-sanad-btn]");
+        if (sBtn) sBtn.style.display = "none";
+        pager.children[2].style.display = "none";
+        pager.children[3].style.display = "none";
+        pager.children[4].style.display = "none";
+        box.classList.remove("hidden"); box.style.removeProperty("display");
+        box.innerHTML = `<div style="font-size:13px;opacity:.8;">Belum ada hadis terverifikasi khusus untuk QS. ${activeRef.surah}:${activeRef.ayat}.</div>`;
+        box.appendChild(pager);
+        return;
+      }
+      box.classList.add("hidden");
+      return;
+    }
+
+    if (key !== state.lastKey) {
+      state.lastKey = key;
+      state.index = 0;
+    }
+    state.matched = combined;
+    renderCurrent(box);
+  }
+
+  function scheduleSync() {
+    clearTimeout(state.syncTimer);
+    state.syncTimer = setTimeout(syncHadith, 80);
+  }
+
+  Promise.all([
+    fetch("./data/hadith-curated.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch("./data/hadith-sahih-bm.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  ])
+    .then(([curated, main]) => {
+      const cList = Array.isArray(curated && curated.entries)
+        ? curated.entries.filter(hasContent).map((e) => Object.assign({}, e, { verified: true }))
+        : [];
+      const mList = Array.isArray(main && main.entries) ? main.entries.filter(hasContent) : [];
+      state.entries = cList.concat(mList);
+      state.loaded = true;
+      syncHadith();
+    })
+    .catch(() => {});
+
+  window.addEventListener("hashchange", scheduleSync);
+  document.addEventListener("click", (ev) => {
+    if (ev.target && ev.target.closest("button, [role='button'], .chip, .pill")) {
+      scheduleSync();
+    }
+  });
+
+  const target = document.getElementById("resultCard") || document.body;
+  const obs = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.target && m.target.closest && m.target.closest("#hadithBox")) return;
+    }
+    scheduleSync();
+  });
+  obs.observe(target, { childList: true, subtree: true, characterData: true });
+})();
+/* RT_HADITH_SURAH_MATCHER_END */
 
 /* RT_HADITH_BOX_VIS_GUARD */
 (function(){const o=new MutationObserver(()=>{const b=document.getElementById("hadithBox");if(!b)return;if(b.innerHTML&&b.innerHTML.trim().length>20&&b.classList.contains("hidden")){b.classList.remove("hidden");b.style.removeProperty("display");}});o.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"]});})();
@@ -2411,5 +2903,9 @@ function mountAllSurahAyatPickers() {
   obs.observe(document.getElementById("resultCard") || document.body, { childList: true, subtree: true });
 })();
 /* RT_HADITH_V2_STANDALONE_END */
+<<<<<<< HEAD
 
+
+=======
+>>>>>>> parent of 2c0de6a (fix(rt): perbaiki audio extras, angka arab, sw cache, dan css cetak)
 
