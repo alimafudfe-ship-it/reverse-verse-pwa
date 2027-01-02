@@ -2282,7 +2282,7 @@ function mountAllSurahAyatPickers() {
     const q = String(query || "").trim().toLowerCase();
     if (!q) return null;
     const tokens = q.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
-    const scored = hadithEntries
+    const scored = validEntries
       .map((h) => {
         const tags = Array.isArray(h.tags) ? h.tags.map((t) => String(t).toLowerCase()) : [];
         const hay = `${h.collection || ""} ${h.translation || ""} ${h.note || ""} ${tags.join(" ")}`.toLowerCase();
@@ -2352,4 +2352,5 @@ function mountAllSurahAyatPickers() {
     obs.observe(card, { childList: true, attributes: true, attributeFilter: ["class"] });
   }
 })();
+
 
