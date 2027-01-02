@@ -2896,7 +2896,22 @@ async function syncHadith() {
     /* RT_30_21_TAFSIR_HINT */
     let combined = state.forceTafsir ? exactTafsir : exactMain;
     if (!combined.length && (typeof globalThis.isNikahContext === "function" && globalThis.isNikahContext())) {
-      combined = (typeof globalThis.filterNikahFallback === "function" ? globalThis.filterNikahFallback(state.entries) : []).slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
+      const pool = state.forceTafsir
+        ? ((state.tafsirEntries && state.tafsirEntries.length) ? state.tafsirEntries : (state.entries || []))
+        : (state.entries || []);
+      const fbFn = typeof globalThis.filterNikahFallback === "function" ? globalThis.filterNikahFallback : null;
+      let fb = fbFn ? fbFn(pool) : [];
+      if (!Array.isArray(fb) || !fb.length) {
+        fb = [{
+          collection: state.forceTafsir ? "Catatan Tafsir (Konteks Nikah)" : "Kurasi Ruang Tadabbur",
+          number: "30:21",
+          surah: 30,
+          ayat: 21,
+          translation: "Di antara tanda kekuasaan Allah adalah menciptakan pasangan agar tenteram (sakinah), penuh mawaddah dan rahmah; dalam pernikahan juga berlaku prinsip mu'asyarah bil ma'ruf.",
+          tags: ["nikah", "fallback"]
+        }];
+      }
+      combined = fb.slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
     }
     if (!combined.length) {
       const msg = state.forceTafsir
