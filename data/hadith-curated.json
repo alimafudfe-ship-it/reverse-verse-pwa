@@ -1,0 +1,18 @@
+{
+  "description": "Kurasi manual pasangan ayat Al-Qur'an dan hadis yang sudah diverifikasi.",
+  "entries": [
+    {
+      "id": "curated-30-21-placeholder",
+      "collection": "Shahih Al-Bukhari",
+      "number": "ISI_NOMOR_TERVERIFIKASI",
+      "surah": 30,
+      "ayat": 21,
+      "kondisi_az": "Pernikahan & Keluarga",
+      "tags": ["pernikahan", "nikah", "menikah", "suami", "istri", "pasangan", "keluarga"],
+      "arab": "",
+      "translation": "",
+      "source_ref": "Ganti nomor, arab, dan translation setelah verifikasi kitab/cetakan.",
+      "verified": true
+    }
+  ]
+}

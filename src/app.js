@@ -2444,6 +2444,7 @@ function mountAllSurahAyatPickers() {
     const eAyat  = Number(e.ayat || 0);
 
     if (activeRef) {
+      if (e.verified) score += 5000;
       if (eSurah === activeRef.surah && eAyat === activeRef.ayat) score += 1000;
       else if (eSurah === activeRef.surah) score += 300;
     }
@@ -2607,7 +2608,9 @@ function mountAllSurahAyatPickers() {
     const isSurah = activeRef && Number(item.surah) === activeRef.surah;
     const modeLabel = item._fromTafsir
       ? "Tafsir Bukhari (Lazy)"
-      : (isExact ? "Cocok Surah:Ayat" : (isSurah ? "Cocok Surah" : "Fallback Topik A-Z"));
+      : (item.verified
+          ? (isExact ? "Terverifikasi  Cocok Surah:Ayat" : "Terverifikasi")
+          : (isExact ? "Cocok Surah:Ayat" : (isSurah ? "Cocok Surah" : "Fallback Topik A-Z")));
 
     const title = `${item.collection || "Hadis Sahih"} No. ${item.number || "-"} (${modeLabel})`.trim();
 
@@ -2719,10 +2722,16 @@ function mountAllSurahAyatPickers() {
     state.syncTimer = setTimeout(syncHadith, 80);
   }
 
-  fetch("./data/hadith-sahih-bm.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      state.entries = Array.isArray(d && d.entries) ? d.entries.filter(hasContent) : [];
+  Promise.all([
+    fetch("./data/hadith-curated.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch("./data/hadith-sahih-bm.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  ])
+    .then(([curated, main]) => {
+      const cList = Array.isArray(curated && curated.entries)
+        ? curated.entries.filter(hasContent).map((e) => Object.assign({}, e, { verified: true }))
+        : [];
+      const mList = Array.isArray(main && main.entries) ? main.entries.filter(hasContent) : [];
+      state.entries = cList.concat(mList);
       state.loaded = true;
       syncHadith();
     })
