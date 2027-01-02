@@ -6,3 +6,10 @@ apply_wave_g.py
 __pycache__/
 *.py[cod]
 apply_wave_g.py
+
+.bak*/
+.bak*
+.backup*/
+_backup*/
+*.bak_*
+data/hadith-audit-report.json
