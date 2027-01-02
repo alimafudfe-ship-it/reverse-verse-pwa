@@ -1185,7 +1185,34 @@ function mountTenantAudioExtrasToMurottal() {
     });
   });
 })();
-// RT_AUDIO_SRC_QARI_INTERCEPTOR dinonaktifkan
+// RT_AUDIO_SRC_QARI_INTERCEPTOR dinonaktifkan (pakai rtBuildQariUrl langsung)
+// RT_HIDE_EMPTY_MAQAM
+(() => {
+  const hideMaqamUi = () => {
+    const t = window.__RT_TENANT__;
+    const hasCurated = Array.isArray(t?.maqamat) && t.maqamat.some(
+      (m) => m && m.mode === "playlist" && Array.isArray(m.items) && m.items.length > 0
+    );
+    if (hasCurated) return;
+
+    document.querySelectorAll('select[id^="rtMaqamSelect"]').forEach((sel) => {
+      const wrap = sel.closest("label") || sel.parentElement;
+      if (wrap) wrap.style.display = "none";
+      else sel.style.display = "none";
+    });
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    hideMaqamUi();
+    setTimeout(hideMaqamUi, 300);
+    setTimeout(hideMaqamUi, 1200);
+  });
+})();
+
+
+
+
+
 // RT_ARABIC_VERSE_NUMBERS
 (() => {
   window.__RT_CONVERT_ARABIC_NUMS__ = () => {
@@ -2384,6 +2411,5 @@ function mountAllSurahAyatPickers() {
   obs.observe(document.getElementById("resultCard") || document.body, { childList: true, subtree: true });
 })();
 /* RT_HADITH_V2_STANDALONE_END */
-
 
 
