@@ -2332,7 +2332,7 @@ function mountAllSurahAyatPickers() {
 
   function hasContent(e) {
     if (!e || typeof e !== "object") return false;
-    const a = typeof e.arab === "string" ? e.arab.trim() : "";
+    const a = typeof (e.arab || e.arabic || e.matan) === "string" ? String(e.arab || e.arabic || e.matan).trim() : "";
     const t = typeof e.translation === "string" ? e.translation.trim() : "";
     return Boolean(a || t);
   }
@@ -2759,7 +2759,7 @@ async function syncHadith() {
 
   function hasContent(e) {
     if (!e || typeof e !== "object") return false;
-    const a = typeof e.arab === "string" ? e.arab.trim() : "";
+    const a = typeof (e.arab || e.arabic || e.matan) === "string" ? String(e.arab || e.arabic || e.matan).trim() : "";
     const t = typeof e.translation === "string" ? e.translation.trim() : "";
     return Boolean(a || t);
   }
@@ -2860,7 +2860,8 @@ async function syncHadith() {
     const item = state.matched[state.index] || state.matched[0];
     const modeLabel = item._fromTafsir ? "Tafsir Bukhari (Lazy)" : (item.verified ? "Terverifikasi  Cocok Surah:Ayat" : "Cocok Surah:Ayat");
     const title = (item.collection || "Hadis Sahih") + " No. " + (item.number || "-") + " (" + modeLabel + ")";
-    const arabHtml = item.arab ? "<div dir=\"rtl\" style=\"font-size:1.35rem;line-height:2.05;margin:8px 0;\">" + esc(item.arab) + "</div>" : "";
+    const arabText = (item.arab || item.arabic || item.matan || "").trim();
+    const arabHtml = arabText ? "<div dir=\"rtl\" style=\"font-size:1.35rem;line-height:2.05;margin:8px 0;\">" + esc(arabText) + "</div>" : "";
     const tr = clean(item.translation || "");
     const trHtml = tr ? "<div style=\"margin:8px 0;line-height:1.7;\">" + esc(tr) + "</div>" : "";
     const srcHtml = item.source_ref ? "<div style=\"font-size:12px;opacity:.75;margin-top:6px;\">" + esc(clean(item.source_ref)) + "</div>" : "";
