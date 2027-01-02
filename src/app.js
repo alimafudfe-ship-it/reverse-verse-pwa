@@ -2385,7 +2385,11 @@ function mountAllSurahAyatPickers() {
 
   const state = {
     entries: [],
+    tafsirEntries: [],
     loaded: false,
+    tafsirLoaded: false,
+    tafsirLoading: false,
+    forceTafsir: false,
     matched: [],
     index: 0,
     lastKey: "",
@@ -2401,7 +2405,7 @@ function mountAllSurahAyatPickers() {
 
   function parseRefText(txt) {
     const s = String(txt || "");
-    const m = s.match(/\(\s*(\d{1,3})\s*:\s*(\d{1,3})\s*\)/) || s.match(/\b(\d{1,3})\s*:\s*(\d{1,3})\b/);
+    const m = s.match(/(s*(d{1,3})s*:s*(d{1,3})s*)/) || s.match(/(d{1,3})s*:s*(d{1,3})/);
     if (!m) return null;
     const surah = Number(m[1]);
     const ayat = Number(m[2]);
@@ -2451,7 +2455,7 @@ function mountAllSurahAyatPickers() {
     ].join(" ").toLowerCase();
 
     if (query) {
-      const terms = query.split(/\s+/).filter(Boolean);
+      const terms = query.split(/s+/).filter(Boolean);
       for (const term of terms) {
         if (hay.includes(term)) score += 25;
       }
@@ -2459,12 +2463,32 @@ function mountAllSurahAyatPickers() {
     return score;
   }
 
+  async function ensureTafsirLoaded() {
+    if (state.tafsirLoaded || state.tafsirLoading) return;
+    state.tafsirLoading = true;
+    try {
+      const r = await fetch("./data/hadith-tafsir-bukhari.json");
+      if (r.ok) {
+        const d = await r.json();
+        state.tafsirEntries = Array.isArray(d && d.entries) ? d.entries.filter(hasContent) : [];
+        state.tafsirLoaded = true;
+      }
+    } catch (_) {}
+    state.tafsirLoading = false;
+  }
+
   function ensurePager(box) {
     let pager = box.querySelector("[data-rt-hadith-pager]");
     if (pager) return pager;
     pager = document.createElement("div");
     pager.setAttribute("data-rt-hadith-pager", "1");
-    pager.style.cssText = "display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:12px;";
+    pager.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:8px;font-size:12px;";
+
+    const tafsirBtn = document.createElement("button");
+    tafsirBtn.type = "button";
+    tafsirBtn.setAttribute("data-rt-tafsir-btn", "1");
+    tafsirBtn.textContent = "Muat Tafsir Bukhari";
+    tafsirBtn.style.cssText = "padding:4px 10px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#0f766e;cursor:pointer;margin-right:auto;";
 
     const prev = document.createElement("button");
     prev.type = "button";
@@ -2479,6 +2503,16 @@ function mountAllSurahAyatPickers() {
     next.textContent = "Next Hadis";
     next.style.cssText = "padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;";
 
+    tafsirBtn.addEventListener("click", async () => {
+      state.forceTafsir = !state.forceTafsir;
+      if (state.forceTafsir && !state.tafsirLoaded) {
+        tafsirBtn.textContent = "Memuat Tafsir...";
+        await ensureTafsirLoaded();
+      }
+      state.index = 0;
+      syncHadith();
+    });
+
     prev.addEventListener("click", () => {
       if (!state.matched.length) return;
       state.index = (state.index - 1 + state.matched.length) % state.matched.length;
@@ -2490,8 +2524,16 @@ function mountAllSurahAyatPickers() {
       renderCurrent(box);
     });
 
-    pager.append(prev, info, next);
+    pager.append(tafsirBtn, prev, info, next);
     return pager;
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function renderCurrent(box) {
@@ -2500,11 +2542,11 @@ function mountAllSurahAyatPickers() {
     const activeRef = getActiveVerseRef();
     const isExact = activeRef && Number(item.surah) === activeRef.surah && Number(item.ayat) === activeRef.ayat;
     const isSurah = activeRef && Number(item.surah) === activeRef.surah;
-    const modeLabel = isExact
-      ? "Cocok Surah:Ayat"
-      : (isSurah ? "Cocok Surah" : "Fallback Topik A-Z");
+    const modeLabel = item._fromTafsir
+      ? "Tafsir Bukhari (Lazy)"
+      : (isExact ? "Cocok Surah:Ayat" : (isSurah ? "Cocok Surah" : "Fallback Topik A-Z"));
 
-    const title = `Hadis Sahih ${item.collection || ""} No. ${item.number || "-"} (${modeLabel})`.trim();
+    const title = `${item.collection || "Hadis Sahih"} No. ${item.number || "-"} (${modeLabel})`.trim();
     const arabHtml = item.arab
       ? `<div dir="rtl" style="font-size:1.35rem;line-height:2;margin:8px 0;">${escapeHtml(item.arab)}</div>`
       : "";
@@ -2518,37 +2560,57 @@ function mountAllSurahAyatPickers() {
     const pager = ensurePager(box);
     const counter = pager.querySelector("[data-rt-hadith-counter]");
     if (counter) counter.textContent = `${state.index + 1}/${state.matched.length}`;
-    pager.style.display = state.matched.length > 1 ? "flex" : "none";
+    const tBtn = pager.querySelector("[data-rt-tafsir-btn]");
+    if (tBtn) {
+      tBtn.textContent = state.forceTafsir ? "Kembali ke Hadis Utama" : "Muat Tafsir Bukhari";
+    }
+
+    const hasPrevNext = state.matched.length > 1;
+    pager.children[1].style.display = hasPrevNext ? "inline-block" : "none";
+    pager.children[2].style.display = hasPrevNext ? "inline-block" : "none";
+    pager.children[3].style.display = hasPrevNext ? "inline-block" : "none";
 
     box.classList.remove("hidden");
     box.innerHTML = `<div style="font-weight:600;">${escapeHtml(title)}</div>${arabHtml}${trHtml}${srcHtml}`;
     box.appendChild(pager);
   }
 
-  function escapeHtml(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function syncHadith() {
+  async function syncHadith() {
     if (!state.loaded) return;
     const box = document.getElementById("hadithBox");
     if (!box) return;
 
     const activeRef = getActiveVerseRef();
     const query = getQueryText();
-    const key = `${activeRef ? activeRef.surah + ":" + activeRef.ayat : "none"}|${query}`;
+    const key = `${activeRef ? activeRef.surah + ":" + activeRef.ayat : "none"}|${query}|${state.forceTafsir ? "T" : "M"}`;
 
-    const ranked = state.entries
+    const mainRanked = state.entries
       .map((e, i) => ({ e, i, s: scoreEntry(e, activeRef, query) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => (b.s - a.s) || (a.i - b.i))
       .map((x) => x.e);
 
-    if (!ranked.length) {
+    const hasExactMain = Boolean(
+      activeRef && mainRanked.some((e) => Number(e.surah) === activeRef.surah && Number(e.ayat) === activeRef.ayat)
+    );
+
+    if (state.forceTafsir || (!hasExactMain && activeRef)) {
+      await ensureTafsirLoaded();
+    }
+
+    const tafsirRanked = state.tafsirLoaded
+      ? state.tafsirEntries
+          .map((e, i) => ({ e: Object.assign({}, e, { _fromTafsir: true }), i, s: scoreEntry(e, activeRef, query) }))
+          .filter((x) => x.s > 0)
+          .sort((a, b) => (b.s - a.s) || (a.i - b.i))
+          .map((x) => x.e)
+      : [];
+
+    const combined = state.forceTafsir
+      ? (tafsirRanked.length ? tafsirRanked : mainRanked)
+      : (hasExactMain ? mainRanked : (tafsirRanked.length ? tafsirRanked : mainRanked));
+
+    if (!combined.length) {
       box.classList.add("hidden");
       return;
     }
@@ -2557,7 +2619,7 @@ function mountAllSurahAyatPickers() {
       state.lastKey = key;
       state.index = 0;
     }
-    state.matched = ranked;
+    state.matched = combined;
     renderCurrent(box);
   }
 
@@ -2569,8 +2631,7 @@ function mountAllSurahAyatPickers() {
   fetch("./data/hadith-sahih-bm.json")
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
-      const list = Array.isArray(d && d.entries) ? d.entries.filter(hasContent) : [];
-      state.entries = list;
+      state.entries = Array.isArray(d && d.entries) ? d.entries.filter(hasContent) : [];
       state.loaded = true;
       syncHadith();
     })
