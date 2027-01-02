@@ -120,6 +120,61 @@ const el = {
   reportBtn: document.getElementById("reportBtn")
 };
 
+/* RT_MOBILE_AUDIO_FALLBACK */
+function rtBuildFallbackAudioUrls(surah, ayat, primaryUrl) {
+  const sNum = Math.max(1, Math.min(114, Number(surah || 1)));
+  const aNum = Math.max(1, Number(ayat || 1));
+  const sPad = String(sNum).padStart(3, "0");
+  const aPad = String(aNum).padStart(3, "0");
+  const list = [];
+  if (primaryUrl) list.push(primaryUrl);
+  list.push("https://everyayah.com/data/Alafasy_128kbps/" + sPad + aPad + ".mp3");
+  list.push("https://cdn.islamic.network/quran/audio/128/ar.alafasy/" + (sNum * 0 === 0 ? "" : "") + aNum + ".mp3");
+  // Format islamic.network memakai nomor ayat global jika tersedia; fallback kedua pakai everyayah mirror
+  const unique = [];
+  for (const u of list) {
+    if (u && !u.includes("cdn.islamic.network") && !unique.includes(u)) unique.push(u);
+  }
+  return unique;
+}
+
+function rtDescribeMediaError(audio) {
+  const err = audio && audio.error;
+  if (!err) return "play-rejected";
+  const map = {
+    1: "MEDIA_ERR_ABORTED",
+    2: "MEDIA_ERR_NETWORK",
+    3: "MEDIA_ERR_DECODE",
+    4: "MEDIA_ERR_SRC_NOT_SUPPORTED"
+  };
+  return (map[err.code] || "ERR_" + err.code) + (err.message ? ": " + err.message : "");
+}
+
+function rtAttachMobileAudioGuards(audioEl, onFailStatus, getContextMeta) {
+  if (!audioEl || audioEl.dataset.rtAudioGuarded === "1") return;
+  audioEl.dataset.rtAudioGuarded = "1";
+  audioEl.preload = "none";
+  audioEl.crossOrigin = "anonymous";
+
+  audioEl.addEventListener("error", () => {
+    const meta = typeof getContextMeta === "function" ? getContextMeta() : {};
+    const urls = rtBuildFallbackAudioUrls(meta.surah, meta.ayat, audioEl.currentSrc || audioEl.src);
+    const idx = Number(audioEl.dataset.rtFallbackIdx || "0");
+    if (idx + 1 < urls.length) {
+      audioEl.dataset.rtFallbackIdx = String(idx + 1);
+      audioEl.src = urls[idx + 1];
+      audioEl.load();
+      if (audioEl.dataset.rtWantPlay === "1") {
+        audioEl.play().catch(() => {});
+      }
+      return;
+    }
+    if (typeof onFailStatus === "function") {
+      onFailStatus("Audio gagal (" + rtDescribeMediaError(audioEl) + ")");
+    }
+  });
+}
+
 const setStatus = (m, err = false) => {
   el.status.textContent = m;
   el.status.classList.toggle("error", err);
@@ -322,7 +377,7 @@ async function renderActiveVerse() {
   }
 
   const url = state.rangeAudioQueue.length ? state.rangeAudioQueue[0] : buildAudioUrl(entry);
-  if (el.audio.src !== url) el.audio.src = url;
+  if (el.audio.src !== url) { el.audio.dataset.rtFallbackIdx = "0"; el.audio.src = url; el.audio.load(); }
   el.audio.loop = state.isLooping;
   el.audio.playbackRate = Number(el.rateSelect.value);
   el.playBtn.textContent = "Putar Audio";
@@ -472,6 +527,7 @@ el.chips.addEventListener("click", (e) => {
   el.input.value = b.dataset.query;
   runSearch(b.dataset.query);
 });
+rtAttachMobileAudioGuards(el.audio, (msg) => setStatus(msg, true), () => ({ surah: window.__RT_CURRENT_SURAH__ || 1, ayat: 1 }));
 el.playBtn.addEventListener("click", async () => {
   if (el.audio.paused) {
     try {
@@ -628,6 +684,7 @@ function initMurottalTab() {
   const audioEl = document.getElementById("murottalAudio");
 
   if (!panelMurottal || !audioEl) return;
+  rtAttachMobileAudioGuards(audioEl, (msg) => { if (statusEl) statusEl.textContent = msg; }, () => ({ surah: Number(selectSurah?.value || 2), ayat: Number(inputAyat?.value || 1) }));
 
   const entries = Object.entries(surahMeta || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
   if (selectSurah && entries.length) {
