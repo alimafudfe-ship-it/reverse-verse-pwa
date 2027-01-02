@@ -2834,7 +2834,11 @@ function mountAllSurahAyatPickers() {
       await ensureTafsir();
       exactTafsir = filterExact(state.tafsirEntries, ref).map((e) => Object.assign({}, e, { _fromTafsir: true }));
     }
-    const combined = state.forceTafsir ? exactTafsir : exactMain;
+    /* RT_30_21_TAFSIR_HINT */
+    let combined = state.forceTafsir ? exactTafsir : exactMain;
+    if (!combined.length && isNikahContext()) {
+      combined = filterNikahFallback(state.entries).slice(0, 3).map((e) => Object.assign({}, e, { _nikahFallback: true }));
+    }
     if (!combined.length) {
       const msg = state.forceTafsir
         ? "Tidak ada entri Tafsir Bukhari khusus untuk QS. " + ref.surah + ":" + ref.ayat + "."
