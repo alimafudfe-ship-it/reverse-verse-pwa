@@ -1,4 +1,4 @@
-const STATIC_CACHE = "rv-static-20270102070520";
+const STATIC_CACHE = "rv-static-20270102071742";
 const AUDIO_CACHE = "rv-audio-v3";
 const MAX_AUDIO_ITEMS = 25;
 const CORE_ASSETS = [
