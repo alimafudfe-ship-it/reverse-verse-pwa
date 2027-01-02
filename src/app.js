@@ -2442,12 +2442,14 @@ function mountAllSurahAyatPickers() {
     let score = 0;
     const eSurah = Number(e.surah || 0);
     const eAyat  = Number(e.ayat || 0);
+    const isExact = Boolean(activeRef && eSurah === activeRef.surah && eAyat === activeRef.ayat);
+    const isSurah = Boolean(activeRef && eSurah === activeRef.surah);
 
-    if (activeRef) {
-      if (e.verified) score += 5000;
-      if (eSurah === activeRef.surah && eAyat === activeRef.ayat) score += 1000;
-      else if (eSurah === activeRef.surah) score += 300;
-    }
+    if (e.verified && isExact) score += 6000;
+    else if (e.verified && isSurah) score += 1200;
+
+    if (isExact) score += 1500;
+    else if (isSurah) score += 80;
 
     const hay = [
       e.kondisi_az || "",
@@ -2459,7 +2461,7 @@ function mountAllSurahAyatPickers() {
     if (query) {
       const terms = query.split(/\s+/).filter(Boolean);
       for (const term of terms) {
-        if (hay.includes(term)) score += 25;
+        if (hay.includes(term)) score += isExact ? 40 : 5;
       }
     }
     return score;
@@ -2700,11 +2702,27 @@ function mountAllSurahAyatPickers() {
           .map((x) => x.e)
       : [];
 
+    const exactOnly = mainRanked.filter((e) => activeRef && Number(e.surah) === activeRef.surah && Number(e.ayat) === activeRef.ayat);
+    const curatedExact = exactOnly.filter((e) => e.verified);
     const combined = state.forceTafsir
-      ? (tafsirRanked.length ? tafsirRanked : mainRanked)
-      : (hasExactMain ? mainRanked : (tafsirRanked.length ? tafsirRanked : mainRanked));
+      ? (tafsirRanked.length ? tafsirRanked : (exactOnly.length ? exactOnly : []))
+      : (curatedExact.length ? curatedExact : (exactOnly.length ? exactOnly : (tafsirRanked.length ? tafsirRanked : [])));
 
     if (!combined.length) {
+      if (activeRef && !state.forceTafsir) {
+        const pager = ensurePager(box);
+        const tBtn = pager.querySelector("[data-rt-tafsir-btn]");
+        if (tBtn) tBtn.textContent = "Muat Tafsir Bukhari";
+        const sBtn = pager.querySelector("[data-rt-sanad-btn]");
+        if (sBtn) sBtn.style.display = "none";
+        pager.children[2].style.display = "none";
+        pager.children[3].style.display = "none";
+        pager.children[4].style.display = "none";
+        box.classList.remove("hidden");
+        box.innerHTML = `<div style="font-size:13px;opacity:.8;">Belum ada hadis terverifikasi khusus untuk QS. ${activeRef.surah}:${activeRef.ayat}.</div>`;
+        box.appendChild(pager);
+        return;
+      }
       box.classList.add("hidden");
       return;
     }
