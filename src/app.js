@@ -2549,9 +2549,9 @@ function mountAllSurahAyatPickers() {
 
     const title = `${item.collection || "Hadis Sahih"} No. ${item.number || "-"} (${modeLabel})`.trim();
 
-    const arabParts = splitArabSanad((item.arab || item.arabic || item.matan || "") || item.arabic || item.matan || "");
+    const arabParts = splitArabSanad(((item.arab || item.arabic || item.matan || "") || item.arabic || item.matan || "") || item.arabic || item.matan || "");
     const hasArabSanad = Boolean(arabParts.sanadPrefix || arabParts.sanadSuffix);
-    const arabHtml = (item.arab || item.arabic || item.matan || "")
+    const arabHtml = ((item.arab || item.arabic || item.matan || "") || item.arabic || item.matan || "")
       ? `<div dir="rtl" style="font-size:1.35rem;line-height:2.05;margin:8px 0;">` +
         (state.showFullSanad && arabParts.sanadPrefix
           ? `<span style="opacity:.72;font-size:1.05rem;">${escapeHtml(arabParts.sanadPrefix)} </span>`
